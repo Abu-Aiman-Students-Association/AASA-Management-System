@@ -487,12 +487,12 @@ test("administrator login supports OTP and Supabase WebAuthn passkeys without by
 const idCenterCardIntegrityMigration = await readFile(new URL("../supabase/migrations/20261130100000_prevent_duplicate_active_member_cards.sql", import.meta.url), "utf8");
 
 test("ID Centre prevents concurrent duplicate active cards at both RPC and database boundaries", () => {
-  assert.match(idCenterCardIntegrityMigration, /create unique index if not exists aasa_member_cards_one_active_per_member[\\s\\S]*where status = 'active'/i);
-  assert.match(idCenterCardIntegrityMigration, /from public\\.aasa_members m[\\s\\S]*for update/i);
-  assert.match(idCenterCardIntegrityMigration, /aasa_has_permission\\('cards\\.issue'\\)/);
-  assert.match(idCenterCardIntegrityMigration, /aasa_has_permission\\('cards\\.issue'\\)[\\s\\S]*?Only active members with a verified photograph may receive a card/i);
-  assert.match(idCenterCardIntegrityMigration, /membership\\.card\\.issue/);
-  assert.match(idCenterCardIntegrityMigration, /revoke all on function public\\.aasa_issue_member_card\\(uuid\\) from public, anon, authenticated/i);
-  assert.match(idCenterCardIntegrityMigration, /grant execute on function public\\.aasa_issue_member_card\\(uuid\\) to authenticated/i);
-  assert.match(idCenterCardIntegrityMigration, /having count\\(\\*\\) > 1[\\s\\S]*?raise exception/i);
+  assert.match(idCenterCardIntegrityMigration, /create unique index if not exists aasa_member_cards_one_active_per_member[\s\S]*where status = 'active'/i);
+  assert.match(idCenterCardIntegrityMigration, /from public\.aasa_members m[\s\S]*for update/i);
+  assert.match(idCenterCardIntegrityMigration, /aasa_has_permission\('cards\.issue'\)/);
+  assert.match(idCenterCardIntegrityMigration, /aasa_has_permission\('cards\.issue'\)[\s\S]*?Only active members with a verified photograph may receive a card/i);
+  assert.match(idCenterCardIntegrityMigration, /membership\.card\.issue/);
+  assert.match(idCenterCardIntegrityMigration, /revoke all on function public\.aasa_issue_member_card\(uuid\) from public, anon, authenticated/i);
+  assert.match(idCenterCardIntegrityMigration, /grant execute on function public\.aasa_issue_member_card\(uuid\) to authenticated/i);
+  assert.match(idCenterCardIntegrityMigration, /having count\(\*\) > 1[\s\S]*?raise exception/i);
 });
