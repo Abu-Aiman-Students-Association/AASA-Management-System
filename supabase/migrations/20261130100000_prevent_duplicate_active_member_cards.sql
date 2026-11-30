@@ -62,9 +62,15 @@ begin
   v_num := 'AASA-' || extract(year from now())::text || '-' ||
     upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 10));
 
-  insert into public.aasa_member_cards(member_id, card_number, issued_by)
-  values (p_member_id, v_num, auth.uid())
-  returning * into v_card;
+  begin
+    insert into public.aasa_member_cards(member_id, card_number, issued_by)
+    values (p_member_id, v_num, auth.uid())
+    returning * into v_card;
+  exception
+    when unique_violation then
+      raise exception 'This member already has an active card'
+        using errcode = '23505';
+  end;
 
   insert into public.aasa_audit_log(actor_user_id, action_key, entity_type, entity_id, details)
   values (
@@ -76,10 +82,6 @@ begin
   );
 
   return v_card;
-exception
-  when unique_violation then
-    raise exception 'This member already has an active card'
-      using errcode = '23505';
 end;
 $function$;
 
