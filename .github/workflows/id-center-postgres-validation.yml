@@ -1,0 +1,38 @@
+name: AASA ID Center PostgreSQL validation
+
+on:
+  push:
+    branches:
+      - feature/id-center-enterprise-upgrade
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  postgres-integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: aasa_id_center_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d aasa_id_center_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: aasa_id_center_test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run PostgreSQL RPC, eligibility, permission, audit and race tests
+        run: bash tests/id-center/run-postgres-tests.sh
