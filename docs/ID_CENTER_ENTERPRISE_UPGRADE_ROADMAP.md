@@ -130,3 +130,26 @@ Complete Phase 1 as a read-only investigation of the current `main` implementati
 - Inspect audit-event coverage and grants/RLS on card and member records.
 - Confirm edge-function deployment configuration, gateway protections and public endpoint behaviour.
 - Then publish a complete findings matrix and a minimal, ordered implementation plan. Until this evidence is collected, Phase 1 remains **in progress**.
+
+
+## Phase 1 — Database migration review (read-only, partial evidence)
+
+### Confirmed migration evidence
+
+1. Migration `20261104100300_separate_id_center_read_access.sql` creates/updates the `cards.read` permission and uses it in the `aasa_member_cards` SELECT RLS policy. The migration also creates `aasa_list_id_center_members()`, `aasa_issue_member_card(uuid)` and `aasa_revoke_member_card(uuid)`.
+2. The three RPCs are declared SECURITY DEFINER with an empty search_path. Their execute grants are revoked from PUBLIC/anon/authenticated and then granted to authenticated. The list RPC checks authenticated identity and `cards.read`; issue checks `cards.issue`; revoke checks `cards.revoke`.
+3. Issue RPC checks active membership and a non-empty photo path, then checks for an existing active card before inserting. It records an audit event. Revoke changes an active card to revoked and records an audit event.
+4. Migration `20261104100700_reduce_id_center_member_lookup_fields.sql` narrows the list RPC output compared with its earlier version, but it still returns email, phone, address, nationality, residence, LGA, ward and occupation to the authorised ID Center reader.
+5. Migration `20261029150000_member_card_public_verification.sql` defines a private SECURITY DEFINER verifier with empty search_path and a public invoker wrapper callable by anon/authenticated. It calculates validity using both card and member status and exposes only the limited verification columns. The currently inspected frontend Edge Function uses a separate service-role lookup path; both verification paths must be kept consistent and the deployed route must be confirmed.
+6. The migration directory currently contains no obvious migration that creates the base `aasa_member_cards` table or its original indexes/constraints. The exact base table DDL and any externally-applied schema changes therefore remain unverified from this repository snapshot.
+
+### Findings requiring resolution before implementation
+
+- **High — race condition risk to verify:** the issue RPC performs a SELECT-then-INSERT check for an existing active card. In the inspected function body there is no explicit row lock or advisory lock. Unless a database unique/partial unique index independently prevents two active cards for one member, concurrent issue requests could both pass the check. The relevant table DDL/index definitions were not found in the inspected migration set, so this is a risk to verify, not a confirmed exploit.
+- **High — card-number and QR-token uniqueness unverified:** the issue RPC generates a card number from a UUID fragment and relies on the table default for qr_token. The unique constraints/default expressions were not visible in the migrations inspected.
+- **Medium — ID Center lookup limit:** the member lookup RPC returns at most 500 members. The frontend also loads at most 1,000 card rows. This will not scale to a large institution without server-side search, pagination and aggregate metrics.
+- **Medium — privacy minimisation:** authorised ID Center lookup currently returns contact and residential details, and the physical card reverse side prints several of them. Separate the credential's display attributes from the confidential membership profile.
+- **Medium — verification path duplication:** a SQL public verification RPC and a service-role Edge Function both exist in source. Confirm which is deployed/used, retire or consolidate the unused path only after compatibility review, and ensure both paths return identical safe outcomes.
+- **Outstanding — database truth:** no live Supabase catalog inspection was performed. RLS, grants, table constraints, token defaults, triggers and actual production migration state cannot be certified from source migrations alone.
+
+**Phase 1 status remains IN PROGRESS.** Do not deploy schema or application changes until the base table DDL/indexes and actual production database state are inspected. Next implementation should begin with a reviewed database invariant for one active card per member and unique card/QR tokens, then add tests for concurrent issuance and permission-denied operations. Preserve current card history and QR compatibility.
