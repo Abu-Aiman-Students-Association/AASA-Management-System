@@ -94,3 +94,39 @@ The upgrade is complete only when:
 ## Immediate next task
 
 Complete Phase 1 as a read-only investigation of the current `main` implementation and connected database evidence. Do not alter production data, apply migrations, or deploy during this baseline. Record each finding with file/migration/RPC/test evidence, then propose the smallest safe implementation sequence.
+
+
+## Phase 1 — Initial source inspection (read-only)
+
+**Inspection scope:** main frontend source, public verification Edge Function, package scripts and implementation-status documentation. No database connection, production data, migration, deployment or application code change was performed in this inspection.
+
+### Confirmed from source
+
+| Area | Evidence | Finding |
+|---|---|---|
+| Admin ID Center | src/IDCenterModule.tsx | Lists cards and members; calls issue/revoke RPCs; creates a five-minute signed photo URL for card preview; QR token is embedded in the verification URL. |
+| Public route | src/App.tsx | A ?verify= route renders the public verification component without requiring the admin portal. |
+| Public verification UI | src/VerifyMemberCard.tsx | Calls the aasa-public-card-verification Edge Function; displays member name, member number, membership category, card reference and issue date only after a valid response. |
+| Public verification function | supabase/functions/aasa-public-card-verification/index.ts | Looks up an active card by QR token, then confirms the linked member is active; returns a deliberately limited set of member/card fields and sets Cache-Control: no-store. |
+| Card print layout | src/IDCenterModule.tsx | Current reverse side prints nationality, country/state of residence, LGA, ward, occupation, phone and residential address. This is excessive personal information for a portable card and creates avoidable exposure if a card is lost or photographed. Recommend removing these fields from the physical card and retaining them only in permission-controlled member records. |
+| Public function boundary | supabase/functions/aasa-public-card-verification/index.ts | Uses the Supabase service-role key server-side and does not expose it to the browser in this file. CORS currently allows all origins; because the endpoint is intentionally public and token-gated, review abuse controls and rate limiting rather than assuming CORS is an access-control mechanism. |
+| Build scripts | package.json | npm run build runs TypeScript project build and Vite production build. No dedicated test script is declared in this package manifest. |
+
+### Findings and risk classification
+
+1. **High — physical-card privacy:** the current printed reverse side includes contact and residential/location details. This should be reduced to the minimum approved credential fields before broad issuance.
+2. **Needs database evidence — QR token strength and lifecycle:** the frontend validates UUID syntax, but that does not prove token entropy, secure generation, uniqueness, or rotation/revocation behaviour. Inspect the table defaults and issuing RPC.
+3. **Needs database evidence — duplicate prevention:** the UI calculates eligibility from the first 1,000 cards returned and hides members with an active card. This is a presentation safeguard only; a database uniqueness constraint/transactional invariant must be verified.
+4. **Needs operational evidence — abuse protection:** the public verification function performs a service-role lookup and has no visible rate limiter in this function source. Confirm whether gateway-level protection or another shared control exists before concluding the endpoint is unprotected.
+5. **Positive source finding — public response minimisation:** the Edge Function returns only member number, name, membership type, card number and issue date; it does not return contact details, address, photo or storage paths.
+6. **Positive source finding — live status check:** public verification checks both card status and current member status before returning a valid result.
+7. **Outstanding — RPC/database security:** the SQL definitions, grants, RLS policies, constraints, indexes, audit triggers and migration history for aasa_member_cards, aasa_issue_member_card, aasa_revoke_member_card and aasa_list_id_center_members have not yet been independently inspected. No claim is made that database-level protections have passed.
+8. **Outstanding — runtime verification:** no live positive/negative role tests, browser tests, rate-limit tests, backup/restore rehearsal or production deployment test has been run in this phase.
+
+### Next Phase 1 evidence required
+
+- Locate and inspect the exact migrations and definitions for the four ID Center database objects/RPCs.
+- Verify database uniqueness, one-active-card-per-member enforcement, token generation and permission checks.
+- Inspect audit-event coverage and grants/RLS on card and member records.
+- Confirm edge-function deployment configuration, gateway protections and public endpoint behaviour.
+- Then publish a complete findings matrix and a minimal, ordered implementation plan. Until this evidence is collected, Phase 1 remains **in progress**.
