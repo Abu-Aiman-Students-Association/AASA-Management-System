@@ -10,6 +10,9 @@ on:
       - "docs/ID_CENTER_ACTIVE_CARD_INVARIANT_PROPOSAL.md"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   postgres-integration:
     runs-on: ubuntu-latest
