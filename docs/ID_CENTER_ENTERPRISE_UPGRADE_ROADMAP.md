@@ -153,3 +153,47 @@ Complete Phase 1 as a read-only investigation of the current `main` implementati
 - **Outstanding — database truth:** no live Supabase catalog inspection was performed. RLS, grants, table constraints, token defaults, triggers and actual production migration state cannot be certified from source migrations alone.
 
 **Phase 1 status remains IN PROGRESS.** Do not deploy schema or application changes until the base table DDL/indexes and actual production database state are inspected. Next implementation should begin with a reviewed database invariant for one active card per member and unique card/QR tokens, then add tests for concurrent issuance and permission-denied operations. Preserve current card history and QR compatibility.
+
+
+## Phase 1 — Live Supabase catalog verification (read-only, 2026-12-06)
+
+**Connected project:** `AASA-Management-System` (`pedmroseihpaflbzqgkf`), region `eu-west-1`, PostgreSQL 17.11, status `ACTIVE_HEALTHY`. Queries in this section were read-only SELECT/catalog inspections. No data, schema, policies, functions, migrations or deployments were changed.
+
+### Confirmed live `public.aasa_member_cards` schema
+
+- Columns: `id` UUID PK default `gen_random_uuid()`; `member_id` UUID NOT NULL; `card_number` TEXT NOT NULL; `qr_token` UUID NOT NULL default `gen_random_uuid()`; `status` TEXT NOT NULL default `active`; `issued_by` UUID NOT NULL; `issued_at` timestamptz NOT NULL default `now()`; nullable `revoked_by`, `revoked_at`, `card_template_version`, `card_file_path`; and `created_at` timestamptz NOT NULL default `now()`.
+- Constraints: primary key on `id`; UNIQUE on `card_number`; UNIQUE on `qr_token`; FK `member_id` → `aasa_members(id)` ON DELETE RESTRICT; issuer/revoker FKs to `auth.users`; status check limited to active/revoked/expired; and a check requiring revoked timestamp and actor when status is revoked.
+- Indexes: unique indexes for card number, QR token and primary key; supporting `(member_id,status)` index.
+- RLS is enabled. Live SELECT policies include `cards.read` permission and a member-own-card policy. A DELETE policy exists for the platform super-admin bootstrap permission; no direct INSERT/UPDATE policies were found in the catalog query, consistent with RPC-based writes.
+
+### Live RPC security evidence
+
+- `aasa_issue_member_card(uuid)`, `aasa_revoke_member_card(uuid)`, and `aasa_list_id_center_members()` are SECURITY DEFINER with `search_path = ''`; catalog privilege checks show authenticated EXECUTE=true, anon=false, PUBLIC=false.
+- `aasa_verify_member_card(uuid)` is SECURITY INVOKER; anon/authenticated execute is enabled for public verification.
+- The live issue RPC confirms active-member/photo eligibility and checks for an existing active card before inserting. It has no explicit lock around that check.
+- Live card counts at inspection: 45 active and 2 revoked (47 total). A read-only duplicate scan found no member with more than one active card at that moment.
+- The current database therefore confirms unique card numbers and QR tokens, but **does not show a unique partial index or constraint for one active card per member**. The observed absence of duplicates does not prevent a race during concurrent issuance.
+
+### Security advisor findings observed
+
+- Supabase security advisor reported one anonymous-executable SECURITY DEFINER function: `public.aasa_verify_payment_receipt(uuid)`. This is outside the ID Center feature scope but requires separate review of its response fields, token handling and authorization before treating the wider AASA API as security-cleared.
+- Advisor also reports 33 authenticated-executable SECURITY DEFINER functions, including the three ID Center RPCs. This is not automatically a vulnerability: each function must enforce its own authorization, which the ID Center issue/revoke/list definitions visibly check. The remaining functions require a broader separate review.
+- Advisor reported leaked-password protection disabled in Supabase Auth; this is an account-level hardening item outside the ID Center schema change.
+- A table-list advisory flags RLS disabled on three `private` legacy mapping tables. A direct catalog privilege check found no anon/authenticated SELECT/INSERT/UPDATE/DELETE grants on those tables. They are not directly exposed through those roles in the inspected grants, but enabling RLS still requires dependency and service-role review; no automatic change was made.
+- Security advisor also reports five RLS-enabled tables with no policies: `private.super_admin_bootstrap`, `public.aasa_member_number_counters`, `public.aasa_member_number_history`, `public.aasa_secret_ballots`, and `public.aasa_vote_receipts`. These may be intentionally service-role/RPC-only. Review ownership, grants and function access before adding policies.
+
+### Updated findings and decision
+
+1. **Confirmed medium/high — missing DB invariant for one active card per member:** current data has no duplicate active cards, but the database does not enforce the invariant. The current SELECT-then-INSERT RPC can race. Proposed fix: after checking current active-card data and confirming intended business rules, add a partial unique index on `member_id WHERE status='active'` (or an equivalent transactionally safe design), then handle unique-violation responses cleanly. This is a proposed change only; it has NOT been applied.
+2. **Positive — card number and QR token uniqueness:** both have live unique constraints; QR UUID has a database default.
+3. **Positive — card status consistency:** check constraints require valid statuses and revoked metadata.
+4. **Positive — no current duplicate active cards:** live duplicate query returned zero rows.
+5. **Medium — list and UI caps remain:** member RPC limit 500 and frontend card fetch limit 1,000 still need server-side pagination/search.
+6. **Medium — privacy and duplicated verification concerns remain:** previously documented PII and two verification paths still require product-level review.
+7. **Separate security follow-up:** inspect `aasa_verify_payment_receipt(uuid)` because the advisor flags it as anon-executable SECURITY DEFINER; do not conflate this finding with ID Center verification.
+
+### Phase 1 status and next safe step
+
+Phase 1 live catalog verification is now substantially evidenced, but not fully accepted: no authenticated negative/positive RPC tests, concurrency test, browser test, deployed Edge Function configuration/rate-limit test, or backup/restore rehearsal has been performed. No production mutation has occurred.
+
+Next step is to prepare a narrowly scoped migration proposal for the one-active-card-per-member invariant, including preflight duplicate check, safe failure/rollback plan, RPC error handling and regression/concurrency tests. Review the migration on the feature branch and obtain explicit approval before applying it to production.
