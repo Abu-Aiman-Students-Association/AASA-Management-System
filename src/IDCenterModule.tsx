@@ -9,7 +9,7 @@ type Member = {
   state_of_residence: string | null; local_government_area: string | null; ward: string | null;
   occupation: string | null;
 };
-type Card = { id: string; member_id: string; card_number: string; qr_token: string; status: string; issued_at: string; revoked_at: string | null };
+type Card = { id: string; member_id: string; card_number: string; qr_token: string; status: string; issued_at: string; revoked_at: string | null; design_template?: "executive_navy" | "heritage_green" | "minimal_cream" };
 type Preview = { member: Member; card: Card; photoUrl: string; qrUrl: string };
 const capitals: Record<string,string> = { Abia:"Umuahia",Adamawa:"Yola","Akwa Ibom":"Uyo",Anambra:"Awka",Bauchi:"Bauchi",Bayelsa:"Yenagoa",Benue:"Makurdi",Borno:"Maiduguri","Cross River":"Calabar",Delta:"Asaba",Ebonyi:"Abakaliki",Edo:"Benin City",Ekiti:"Ado-Ekiti",Enugu:"Enugu","Federal Capital Territory (FCT)":"Abuja",Gombe:"Gombe",Imo:"Owerri",Jigawa:"Dutse",Kaduna:"Kaduna",Kano:"Kano",Katsina:"Katsina",Kebbi:"Birnin Kebbi",Kogi:"Lokoja",Kwara:"Ilorin",Lagos:"Ikeja",Nasarawa:"Lafia",Niger:"Minna",Ogun:"Abeokuta",Ondo:"Akure",Osun:"Osogbo",Oyo:"Ibadan",Plateau:"Jos",Rivers:"Port Harcourt",Sokoto:"Sokoto",Taraba:"Jalingo",Yobe:"Damaturu",Zamfara:"Gusau" };
 const memberPhotoBucket = (path: string) => path.startsWith("members/") || path.startsWith("applications/") ? "aasa-member-photos" : "aasa-documents";
@@ -22,6 +22,8 @@ export default function IDCenterModule({ lang, canIssue, canRevoke }: { lang: "e
   const [error,setError] = useState("");
   const [notice,setNotice] = useState("");
   const [preview,setPreview] = useState<Preview|null>(null);
+  const [selectedDesign,setSelectedDesign] = useState<"executive_navy"|"heritage_green"|"minimal_cream">("executive_navy");
+  const [savingDesign,setSavingDesign] = useState(false);
   const t = {
     en:{intro:"Issue, manage, print and verify official AASA membership identity cards.",total:"Total cards",active:"Active cards",revoked:"Revoked / expired",eligible:"Members eligible",register:"OFFICIAL ID REGISTER",search:"Search member name, member number or card number…",all:"All card statuses",activeFilter:"Active",revokedFilter:"Revoked",expired:"Expired",member:"Member",memberNo:"ID number",cardNo:"Card number",issued:"Issued",status:"Status",actions:"Actions",issue:"Issue ID card",view:"View / print",revoke:"Revoke card",none:"No ID card records found.",refresh:"Refresh",print:"Print membership card",close:"Close",confirm:"Revoke this identity card? The QR verification will no longer show it as valid.",loadError:"Could not load ID records. Check membership read permissions.",issuedNotice:"Identity card issued.",revokedNotice:"Identity card revoked.",eligibleNote:"Active members without an active ID card",front:"OFFICIAL MEMBERSHIP CARD",back:"AASA · MEMBER VERIFICATION",verify:"VERIFY MEMBERSHIP",scan:"Scan to confirm current membership status against the official AASA register.",details:"MEMBER DETAILS",notGovernment:"This card belongs to the named member. Not a government-issued identity document.",activeMember:"ACTIVE MEMBER",notActive:"NOT ACTIVE",memberType:"MEMBERSHIP TYPE",nationality:"NATIONALITY",country:"COUNTRY",state:"STATE",capital:"STATE CAPITAL",lga:"LGA",ward:"WARD",occupation:"OCCUPATION",phone:"PHONE",address:"ADDRESS",noPhoto:"PHOTO"},
     ha:{intro:"Samar da katin shaidar memba na AASA, sarrafawa, bugawa da tabbatarwa.",total:"Jimillar katuna",active:"Katuna masu aiki",revoked:"An soke / sun ƙare",eligible:"Membobin da suka cancanta",register:"JERIN KATUNAN SHAIDA",search:"Nemi suna, lambar memba ko lambar kati…",all:"Dukkan matsayi",activeFilter:"Mai aiki",revokedFilter:"An soke",expired:"Ya ƙare",member:"Memba",memberNo:"Lambar shaida",cardNo:"Lambar kati",issued:"An bayar",status:"Matsayi",actions:"Ayyuka",issue:"Bayar da katin shaida",view:"Duba / buga",revoke:"Soke kati",none:"Ba a sami katin shaida ba.",refresh:"Sabunta",print:"Buga katin memba",close:"Rufe",confirm:"A soke wannan kati? QR ɗinsa ba zai sake nuna shi a matsayin ingantacce ba.",loadError:"An kasa loda bayanan kati. Duba izinin karanta membobi.",issuedNotice:"An bayar da katin shaida.",revokedNotice:"An soke katin shaida.",eligibleNote:"Membobin da suke aiki amma ba su da kati mai aiki",front:"KATIN SHAIDAR MEMBA",back:"AASA · TABBATAR DA MEMBA",verify:"TABBATAR DA MEMBA",scan:"Duba QR domin tabbatar da matsayin membobinsa a rajistar AASA ta hukuma.",details:"BAYANAN MEMBA",notGovernment:"Katin na wanda aka rubuta sunansa ne. Ba katin shaidar gwamnati ba ne.",activeMember:"MEMBA MAI AIKI",notActive:"BA YA AIKI",memberType:"NAU'IN MEMBA",nationality:"ƘASA",country:"Ƙasar zama",state:"JIHA",capital:"BABBAR BIRNI",lga:"KARAMAR HUKUMA",ward:"UNGUWA",occupation:"SANA'A",phone:"WAYA",address:"ADIRESHI",noPhoto:"HOTO"},
@@ -31,7 +33,7 @@ export default function IDCenterModule({ lang, canIssue, canRevoke }: { lang: "e
     setError("");
     const [m,c] = await Promise.all([
       supabase.rpc("aasa_list_id_center_members"),
-      supabase.from("aasa_member_cards").select("id,member_id,card_number,qr_token,status,issued_at,revoked_at").order("issued_at",{ascending:false}).limit(1000)
+      supabase.from("aasa_member_cards").select("id,member_id,card_number,qr_token,status,issued_at,revoked_at,design_template").order("issued_at",{ascending:false}).limit(1000)
     ]);
     if(m.error) throw m.error;
     if(c.error) throw c.error;
@@ -72,9 +74,24 @@ export default function IDCenterModule({ lang, canIssue, canRevoke }: { lang: "e
       if(member.photo_path){const {data,error:e}=await supabase.storage.from(memberPhotoBucket(member.photo_path)).createSignedUrl(member.photo_path,300);if(e)throw e;photoUrl=data.signedUrl;}
       const verifyUrl=new URL(import.meta.env.BASE_URL,window.location.origin);verifyUrl.searchParams.set("verify",card.qr_token);
       const qrUrl=await QRCode.toDataURL(verifyUrl.toString(),{width:512,margin:4,errorCorrectionLevel:"M"});
+      setSelectedDesign(card.design_template ?? "heritage_green");
       setPreview({member,card,photoUrl,qrUrl});
     } catch(e){setError(e instanceof Error?e.message:"Could not prepare card preview.");}
     finally{setBusy(false);}
+  }
+  async function saveDesign() {
+    if(!preview) return;
+    setSavingDesign(true); setError(""); setNotice("");
+    try {
+      const { error: updateError } = await supabase.from("aasa_member_cards")
+        .update({ design_template: selectedDesign }).eq("id", preview.card.id);
+      if(updateError) throw updateError;
+      setPreview(current => current ? { ...current, card: { ...current.card, design_template: selectedDesign } } : current);
+      setCards(current => current.map(card => card.id === preview.card.id ? { ...card, design_template: selectedDesign } : card));
+      setNotice("Card design preference saved for this member.");
+    } catch(e) {
+      setError(e instanceof Error ? e.message : "Could not save card design preference.");
+    } finally { setSavingDesign(false); }
   }
   const date=(value:string)=>new Date(value).toLocaleDateString();
   return <div className="aasa-module-work">
@@ -91,12 +108,12 @@ export default function IDCenterModule({ lang, canIssue, canRevoke }: { lang: "e
     </section>
     {canIssue&&<section className="aasa-panel"><div className="aasa-section-heading"><div><p className="aasa-kicker">ISSUANCE · ACTIVE MEMBERS ONLY</p><h3>{t.eligible}</h3></div></div><div className="aasa-table-wrap"><table className="aasa-table"><thead><tr><th>{t.member}</th><th>{t.memberNo}</th><th>{t.status}</th><th>{t.actions}</th></tr></thead><tbody>{members.filter(m=>m.status==="active"&&!cards.some(c=>c.member_id===m.id&&c.status==="active")).map(m=><tr key={m.id}><td><strong>{m.full_name}</strong></td><td>{m.member_number}</td><td><span className="aasa-pill active">{m.status}</span></td><td>{m.photo_path?<button type="button" className="aasa-primary" disabled={busy} onClick={()=>void issue(m)}>{t.issue}</button>:<span className="aasa-muted">Upload member photo first</span>}</td></tr>)}</tbody></table></div>{eligible===0&&<p className="aasa-muted">{t.eligibleNote}: 0</p>}</section>}
     {notice&&<p className="aasa-notice" role="status">{notice}</p>}{error&&<p className="aasa-error" role="alert">{error}</p>}
-    {preview&&<div className="aasa-card-overlay" role="dialog" aria-modal="true" aria-label="Membership card preview"><div className="aasa-card-dialog"><div className="aasa-card-actions"><strong>{t.view}</strong><button type="button" className="aasa-secondary" onClick={()=>setPreview(null)}>{t.close}</button></div><div className="aasa-card-sheet">
+    {preview&&<div className="aasa-card-overlay" role="dialog" aria-modal="true" aria-label="Membership card preview"><div className="aasa-card-dialog"><div className="aasa-card-actions"><strong>{t.view}</strong><label className="aasa-card-design-picker">Card design <select value={selectedDesign} onChange={e=>setSelectedDesign(e.target.value as typeof selectedDesign)}><option value="executive_navy">Executive Navy</option><option value="heritage_green">Heritage Green</option><option value="minimal_cream">Minimal Cream</option></select></label><button type="button" className="aasa-secondary" onClick={()=>setPreview(null)}>{t.close}</button></div><div className={"aasa-card-sheet aasa-design-" + selectedDesign}>
       <article className="aasa-print-card aasa-card-front"><div className="aasa-card-front-header"><img src={import.meta.env.BASE_URL+"aasa-logo.svg"} alt="Official AASA crest"/><div className="aasa-card-brand"><strong>ABU-AIMAN STUDENTS’ ASSOCIATION</strong><span>رابطة طلاب مدرسة أبوأيمن لتحفيظ القرآن الكريم والدراسات الإسلامية</span><small>العلم نور</small></div><span className="aasa-card-kind">MEMBER</span><div className="aasa-card-national-emblem-wrap"><img className="aasa-card-national-emblem" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Coat_of_arms_of_Nigeria.svg" alt="Coat of Arms of the Federal Republic of Nigeria"/></div></div>
       <div className="aasa-card-front-main">{preview.photoUrl?<img className="aasa-member-photo" src={preview.photoUrl} alt={preview.member.full_name}/>:<div className="aasa-member-photo aasa-photo-placeholder">{t.noPhoto}</div>}<div className="aasa-card-identity"><small className="aasa-card-eyebrow">{t.front}</small><h2>{preview.member.full_name}</h2><small className="aasa-card-id-label">{t.memberNo}</small><p className="aasa-card-member-number">{preview.member.member_number}</p><div className="aasa-card-meta"><span><small>{t.memberType}</small><b>{preview.member.membership_type.toUpperCase()}</b></span><span><small>{t.issued}</small><b>{date(preview.card.issued_at)}</b></span></div></div></div>
       <div className="aasa-card-front-footer"><strong className={preview.member.status==="active"&&preview.card.status==="active"?"is-active":"is-inactive"}>{preview.member.status==="active"&&preview.card.status==="active"?t.activeMember:t.notActive}</strong><span>Card No. {preview.card.card_number}</span></div></article>
       <article className="aasa-print-card aasa-card-back"><div className="aasa-card-back-header"><img src={import.meta.env.BASE_URL+"aasa-logo.svg"} alt="Official AASA crest"/><div><strong>{t.back}</strong><small>العلم نور · KNOWLEDGE IS LIGHT</small></div></div><div className="aasa-card-back-main"><div className="aasa-card-verification"><div className="aasa-card-qr-frame"><img className="aasa-card-qr" src={preview.qrUrl} alt="QR code to verify membership"/></div><div className="aasa-card-back-copy"><strong>{t.verify}</strong><p>{t.scan}</p><small>{t.memberNo}</small><b>{preview.member.member_number}</b><small>{t.cardNo}</small><b>{preview.card.card_number}</b></div></div>
       <div className="aasa-card-member-details"><strong className="aasa-card-details-title">{t.details}</strong><div className="aasa-card-details-grid">{[[t.nationality,preview.member.nationality],[t.country,preview.member.country_of_residence],[t.state,preview.member.state_of_residence],[t.capital,preview.member.country_of_residence==="Nigeria"?capitals[preview.member.state_of_residence||""]:null],[t.lga,preview.member.local_government_area],[t.ward,preview.member.ward],[t.occupation,preview.member.occupation],[t.phone,preview.member.phone],[t.address,preview.member.address,"address"]].filter(x=>Boolean(x[1]?.trim())).map(([label,value,extra])=><span key={String(label)} className={extra==="address"?"aasa-card-detail-address":""}><small>{label}</small><b>{value}</b></span>)}</div></div></div><footer>{t.notGovernment}</footer></article>
-    </div><button type="button" className="aasa-primary" onClick={()=>window.print()}>{t.print}</button></div></div>}
+    </div><div className="aasa-card-dialog-actions"><button type="button" className="aasa-secondary" disabled={savingDesign || selectedDesign===(preview.card.design_template ?? "heritage_green")} onClick={()=>void saveDesign()}>{savingDesign ? "Saving…" : "Save design for this member"}</button><button type="button" className="aasa-primary" onClick={()=>window.print()}>{t.print}</button></div></div></div>}
   </div>;
 }
