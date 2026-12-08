@@ -433,3 +433,30 @@
 .aasa-login-home .aasa-portal-member-card>strong{color:#86662d}
 @media(max-width:850px){.aasa-login-home .aasa-portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.aasa-login-home .aasa-portal-grid{grid-template-columns:1fr}}
+
+
+/* AASA ID Center: selectable persistent member-card themes */
+.aasa-card-design-picker{display:flex;align-items:center;gap:8px;color:#607368;font-size:10px;font-weight:800}
+.aasa-card-design-picker select{min-height:36px;border:1px solid #dce7df;border-radius:8px;background:#fff;padding:7px 9px;color:#263e30;font:inherit}
+.aasa-card-dialog-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:12px}
+.aasa-design-executive_navy .aasa-print-card{border-color:#d6b76a;background:#f1f0e9;color:#101d35}
+.aasa-design-executive_navy .aasa-card-front:before,.aasa-design-executive_navy .aasa-card-back:before{border-color:#d6b76a;opacity:.45}
+.aasa-design-executive_navy .aasa-card-front-header,.aasa-design-executive_navy .aasa-card-back-header{background:linear-gradient(112deg,#101d35,#1d3152)}
+.aasa-design-executive_navy .aasa-card-front-main{background:linear-gradient(130deg,#f8f7f1,#e9edf2)}
+.aasa-design-executive_navy .aasa-card-identity h2,.aasa-design-executive_navy .aasa-card-details-title{color:#101d35}
+.aasa-design-executive_navy .aasa-card-member-number,.aasa-design-executive_navy .aasa-card-back-copy>strong{color:#287c78}
+.aasa-design-executive_navy .aasa-card-front-footer{background:#101d35}
+.aasa-design-executive_navy .aasa-card-back{background:linear-gradient(135deg,#f7f6ef,#e8edf0)!important}
+.aasa-design-heritage_green .aasa-print-card{border-color:#d5b96e;background:#fff;color:#183a2b}
+.aasa-design-heritage_green .aasa-card-front-header,.aasa-design-heritage_green .aasa-card-back-header,.aasa-design-heritage_green .aasa-card-front-footer{background:linear-gradient(112deg,#0e3528,#1b6246)}
+.aasa-design-minimal_cream .aasa-print-card{border-color:#b8aa8a;background:#fbf7ec;color:#39352c;box-shadow:none}
+.aasa-design-minimal_cream .aasa-card-front:before,.aasa-design-minimal_cream .aasa-card-back:before{border:2px solid #b8aa8a;opacity:.55}
+.aasa-design-minimal_cream .aasa-card-front-header,.aasa-design-minimal_cream .aasa-card-back-header{background:#e8dfc9;color:#39352c}
+.aasa-design-minimal_cream .aasa-card-brand span,.aasa-design-minimal_cream .aasa-card-back-header small{color:#5f5849}
+.aasa-design-minimal_cream .aasa-card-brand small,.aasa-design-minimal_cream .aasa-card-kind{color:#806a3c}
+.aasa-design-minimal_cream .aasa-card-front-main{background:#fbf7ec}
+.aasa-design-minimal_cream .aasa-card-identity h2,.aasa-design-minimal_cream .aasa-card-details-title,.aasa-design-minimal_cream .aasa-card-back-copy>strong{color:#39352c}
+.aasa-design-minimal_cream .aasa-card-member-number{color:#806a3c}
+.aasa-design-minimal_cream .aasa-card-front-footer{background:#39352c}
+.aasa-design-minimal_cream .aasa-card-back{background:#f5efdf!important}
+@media(max-width:620px){.aasa-card-actions{align-items:flex-start;flex-wrap:wrap}.aasa-card-design-picker{width:100%;justify-content:space-between}.aasa-card-design-picker select{flex:1;max-width:220px}.aasa-card-dialog-actions>*{flex:1}}
