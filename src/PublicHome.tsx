@@ -206,7 +206,7 @@ export default function PublicHome() {
       <div className="aasa-footer-main">
         <a className="aasa-site-brand aasa-footer-brand" href="#top"><img src={import.meta.env.BASE_URL + "aasa-logo.svg"} alt="AASA crest" /><span><strong>AASA</strong><small>ABU-AIMAN STUDENTS’ ASSOCIATION</small></span></a>
         <div className="aasa-footer-contact"><span className="aasa-section-label">{t.contactTag}</span><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div>
-        <div className="aasa-footer-links"><a href="?portal=member">{t.memberLogin}</a><a href="?register">{t.register}</a><a href="?verify=">{t.verify}</a><a href="?portal=super-admin">{t.admin}</a></div>
+        <div className="aasa-footer-links"><a href="?portal=member">{t.memberLogin}</a><a href="?register">{t.register}</a><a href="?portal=super-admin">{t.admin}</a></div>
       </div>
       <div className="aasa-footer-bottom"><span>© {new Date().getFullYear()} {t.rights}</span><span>{t.footerNote}</span><a href="#top">{t.top} ↑</a></div>
     </footer>
