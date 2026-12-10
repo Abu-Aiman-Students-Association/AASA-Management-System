@@ -23,7 +23,7 @@ test("administrator access is gated by database-confirmed roles", () => {
 
 test("Super Admin and Association Admin have separate role-bound login portals", () => {
   assert.match(appSource, /requestedPortal === "super-admin"/);
-  assert.match(appSource, /AdminPortalSelection/);
+  assert.match(appSource, /PublicHome/);
   assert.match(appSource, /AdminDashboard accessMode=\{adminMode\}/);
   assert.match(dashboardSource, /account\.roles\.includes\("super_admin"\)/);
   assert.match(dashboardSource, /account\.roles\.includes\("platform_admin"\)/);

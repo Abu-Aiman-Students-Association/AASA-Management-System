@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import AdminDashboard from "./AdminDashboard";
-import AdminPortalSelection from "./AdminPortalSelection";
+import PublicHome from "./PublicHome";
 import MemberLogin from "./MemberLogin";
 import MemberDashboard from "./MemberDashboard";
 import VerifyMemberCard from "./VerifyMemberCard";
@@ -134,7 +134,7 @@ export default function App() {
 
   if (params.has("verify")) return <VerifyMemberCard token={params.get("verify") || ""} />;
   if (route === "loading") return <main className="aasa-admin"><section className="aasa-content"><p className="aasa-kicker">AASA · SECURE ACCESS</p><h1>Checking your account…</h1></section></main>;
-  if (route === "choose") return <AdminPortalSelection />;
+  if (route === "choose") return <PublicHome />;
   if (route === "member_login") return <MemberLogin />;
   return route === "member" ? <MemberDashboard /> : <AdminDashboard accessMode={adminMode} />;
 }
