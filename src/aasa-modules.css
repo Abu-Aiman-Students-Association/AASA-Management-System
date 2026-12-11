@@ -41,14 +41,14 @@
 .aasa-module-work .aasa-member-form input,.aasa-module-work .aasa-member-form select,.aasa-module-work .aasa-member-form textarea,
 .aasa-module-work .aasa-register-filters input,.aasa-module-work .aasa-register-filters select,
 .aasa-module-work input:not([type=checkbox]):not([type=radio]),.aasa-module-work select,.aasa-module-work textarea{
-  width:100%;min-height:43px;padding:10px 12px;border:1px solid #d8e2dc;border-radius:9px;background:#fff;color:#243b30;font:500 13px inherit;outline:none;transition:border-color .15s,box-shadow .15s
+  width:100%;min-height:43px;padding:10px 12px;border:1px solid #d8e2dc;border-radius:9px;background:#fff;color:#243b30;font-family:inherit;font-size:13px;font-weight:500;outline:none;transition:border-color .15s,box-shadow .15s
 }
 .aasa-module-work textarea{min-height:100px;resize:vertical}
 .aasa-module-work input:focus,.aasa-module-work select:focus,.aasa-module-work textarea:focus{border-color:#579477;box-shadow:0 0 0 3px rgba(35,119,78,.11)}
 .aasa-module-work .aasa-full-span{grid-column:1/-1}
 .aasa-module-work .aasa-register-filters{display:flex;align-items:end;flex-wrap:wrap;gap:11px;margin:14px 0 16px}
 .aasa-module-work .aasa-register-filters label{display:grid;gap:6px;min-width:150px;flex:1;color:#53675b;font-size:11px;font-weight:700}
-.aasa-module-work button{font:700 12px inherit;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
+.aasa-module-work button{font-family:inherit;font-size:12px;font-weight:700;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
 .aasa-module-work button:focus-visible{outline:3px solid rgba(36,121,80,.25);outline-offset:2px}
 .aasa-module-work .aasa-primary,.aasa-module-work .aasa-secondary,.aasa-module-work .aasa-link{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:9px 15px;border-radius:9px;text-decoration:none
