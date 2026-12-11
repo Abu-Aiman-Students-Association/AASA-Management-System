@@ -1,435 +1,386 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&display=swap');
-.aasa-admin{min-height:100vh;background:#f3f6f4;color:#20352a;font-family:'DM Sans',system-ui,sans-serif}.aasa-admin *{box-sizing:border-box}.aasa-admin header{height:76px;background:white;border-bottom:1px solid #e2eae4;padding:0 clamp(16px,5vw,72px);display:flex;align-items:center;justify-content:space-between;gap:15px}.aasa-brand{display:flex;align-items:center;gap:12px}.aasa-brand-logo{width:48px;height:48px;object-fit:contain;flex:0 0 auto}.aasa-brand div{display:grid;gap:4px}.aasa-brand b{letter-spacing:.08em}.aasa-brand small{font-size:9px;color:#829087;letter-spacing:.07em}.aasa-actions{display:flex;align-items:center;gap:12px}.aasa-actions nav{display:flex;gap:3px;padding:4px;border:1px solid #e3eae5;border-radius:10px}.aasa-actions button,.aasa-link{border:0;border-radius:7px;background:transparent;padding:8px 10px;color:#567062;font-size:10px;font-weight:800}.aasa-actions button.on{background:#e9f4ec;color:#205f40}.aasa-content{width:min(1000px,100%);margin:auto;padding:48px 22px 20px}.aasa-kicker{color:#6d927b;font-size:9px;font-weight:850;letter-spacing:.17em}.aasa-content>h1{margin:8px 0 0;font:800 clamp(29px,4vw,40px)/1.15 Manrope,sans-serif;letter-spacing:-.045em}.aasa-intro{color:#74847a;font-size:12px;line-height:1.8}.aasa-panel{background:#fff;border:1px solid #e2eae4;border-radius:16px;padding:24px;box-shadow:0 10px 30px #153d2a08;margin:16px 0}.aasa-login{max-width:490px;margin:28px auto;padding:30px clamp(20px,5vw,38px)}.aasa-login-logo{display:block;width:142px;height:142px;object-fit:contain;margin:0 auto 8px}.aasa-login h2{margin:17px 0 6px;font:800 22px Manrope,sans-serif}.aasa-login p,.aasa-panel p{color:#7c8b81;font-size:11px;line-height:1.8}.aasa-login form{display:grid;gap:10px}.aasa-login label{font-size:10px;font-weight:800;color:#52675a}.aasa-login input{width:100%;min-height:44px;border:1px solid #dce6df;border-radius:9px;background:#fbfcfb;padding:10px 12px;font:inherit;font-size:12px;color:#20352a}.aasa-login input:focus{outline:3px solid #23674b22;border-color:#7fa58c}.aasa-primary{width:100%;margin-top:8px;border:0;border-radius:9px;background:#174b37;color:#fff;padding:13px 16px;font-size:11px;font-weight:800;cursor:pointer}.aasa-primary:disabled{opacity:.5;cursor:not-allowed}.aasa-link{display:block;margin-top:12px}.aasa-welcome{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:27px;border-radius:17px;background:radial-gradient(ellipse at 85% 20%,#347658 0,transparent 38%),linear-gradient(110deg,#123b2e,#1d6045);color:white}.aasa-welcome h2{margin:0;font:800 25px Manrope,sans-serif}.aasa-welcome p:last-child{font-size:11px;color:#d2e6d9}.aasa-welcome .aasa-kicker{color:#b8ddc5}.aasa-pill{border:1px solid #ead7b2;border-radius:99px;background:#fff8e9;color:#896d34;padding:9px 12px;font-size:10px;font-weight:800;text-align:center}.aasa-pill.active{border-color:#b7e1c4;background:#e8f8ed;color:#216a45}.aasa-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.aasa-stats .aasa-panel{display:grid;gap:10px}.aasa-stats small{color:#7b8c80;font-size:10px}.aasa-stats strong{font:800 15px Manrope,sans-serif;overflow-wrap:anywhere}.aasa-panel h3{font:800 16px Manrope,sans-serif}.aasa-tile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}.aasa-tile-grid div{display:grid;gap:10px;padding:16px;border:1px solid #e5ece7;border-radius:12px}.aasa-tile-grid b{font-size:12px}.aasa-tile-grid small{font-size:9px;color:#809086}.aasa-notice,.aasa-error{padding:12px 14px;border-radius:10px;font-size:11px;line-height:1.7;overflow-wrap:anywhere}.aasa-notice{border:1px solid #cfe7d4;background:#eef8f0;color:#346a49}.aasa-error{border:1px solid #f0d8d0;background:#fff4f0;color:#9e4932}.aasa-content footer{text-align:center;color:#99a69d;font-size:9px;letter-spacing:.05em;padding:28px 0 8px}.aasa-admin.rtl .aasa-login{text-align:right}.aasa-admin.rtl .aasa-notice,.aasa-admin.rtl .aasa-error{text-align:right}@media(max-width:650px){.aasa-admin header{height:65px;padding:0 13px}.aasa-brand{gap:8px}.aasa-brand-logo{width:38px;height:38px}.aasa-brand small{font-size:7px}.aasa-actions{gap:5px}.aasa-actions button{padding:6px}.aasa-content{padding:32px 14px 18px}.aasa-login{padding:22px 18px}.aasa-welcome{align-items:flex-start;flex-direction:column;padding:21px}.aasa-stats,.aasa-tile-grid{grid-template-columns:1fr}.aasa-panel{padding:18px}}
-.aasa-accounts{margin-top:22px}.aasa-section-heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.aasa-section-heading h3{margin:6px 0}.aasa-secondary{border:1px solid #d9e5dc;border-radius:9px;background:#fff;color:#285c42;padding:10px 13px;font-weight:800;cursor:pointer}.aasa-account-list{display:grid;gap:12px;margin-top:16px}.aasa-account-row{padding:16px;border:1px solid #e3ebe5;border-radius:12px;background:#fff;display:grid;gap:10px}.aasa-account-row p{margin:0;font-size:12px;color:#718176;overflow-wrap:anywhere}.aasa-account-row select{margin:0 8px;padding:7px;border:1px solid #dce6df;border-radius:7px}.aasa-account-row button{padding:9px 12px;border:1px solid #d9e5dc;border-radius:8px;background:#f5faf6;color:#285c42;font-weight:700;cursor:pointer}.aasa-account-row button:disabled{opacity:.5}.aasa-account-row small{color:#8c8064}.aasa-accounts .aasa-error{color:#a13e30}@media(max-width:600px){.aasa-section-heading{flex-direction:column}.aasa-account-row select{max-width:100%}}
+import { useEffect, useState, type FormEvent } from "react";
+import { supabase, SUPER_ADMIN_EMAIL } from "./lib/supabase";
+import AdminAccountsPanel from "./AdminAccountsPanel";
+import MembershipModule from "./MembershipModule";
+import GovernanceModule from "./GovernanceModule";
+import MeetingsModule from "./MeetingsModule";
+import FinanceModule from "./FinanceModule";
+import PaymentsModule from "./PaymentsModule";
+import WelfareModule from "./WelfareModule";
+import DocumentsModule from "./DocumentsModule";
+import ElectionsModule from "./ElectionsModule";
+import ElectionVotingModule from "./ElectionVotingModule";
+import ElectionResultsModule from "./ElectionResultsModule";
+import ProjectsModule from "./ProjectsModule";
+import IDCenterModule from "./IDCenterModule";
+import CommunicationsModule from "./CommunicationsModule";
+import ComplaintsModule from "./ComplaintsModule";
+import AlumniModule from "./AlumniModule";
 
+type Role = string;
+type Account = { id: string; email: string; roles: Role[]; permissions: string[]; status: string };
+type Section = "overview" | "membership" | "id_center" | "governance" | "elections" | "meetings" | "projects" | "finance" | "payments" | "welfare" | "complaints" | "documents" | "communications" | "administration" | "alumni" | "chapters" | "dues" | "assets" | "scholarships" | "volunteers" | "partnerships" | "surveys" | "assembly" | "constitution" | "strategy" | "publications" | "annual_reports";
+const moduleSections: { id: Section; icon: string; en: string; ha: string; ar: string; state: "available" | "planned" }[] = [
+  { id: "overview", icon: "▦", en: "Overview", ha: "Shafin Farko", ar: "نظرة عامة", state: "available" },
+  { id: "membership", icon: "♙", en: "Membership", ha: "Membobinta", ar: "العضوية", state: "available" },
+  { id: "id_center", icon: "▣", en: "ID Center", ha: "Cibiyar Katin Shaida", ar: "مركز بطاقات الهوية", state: "available" },
+  { id: "governance", icon: "♜", en: "Leadership & Committees", ha: "Shugabanci da Kwamitoci", ar: "القيادة واللجان", state: "available" },
+  { id: "elections", icon: "☑", en: "Elections", ha: "Zaɓe", ar: "الانتخابات", state: "available" },
+  { id: "meetings", icon: "▤", en: "Meetings & Events", ha: "Taro da Ayyuka", ar: "الاجتماعات والفعاليات", state: "available" },
+  { id: "projects", icon: "◈", en: "Projects & Development", ha: "Ayyuka da Ci gaba", ar: "المشاريع والتطوير", state: "available" },
+  { id: "finance", icon: "₦", en: "Finance", ha: "Kuɗaɗe", ar: "المالية", state: "available" },
+  { id: "payments", icon: "▣", en: "Payments & Receipts", ha: "Biyan Kuɗi da Rasit", ar: "المدفوعات والإيصالات", state: "available" },
+  { id: "welfare", icon: "♡", en: "Welfare Support", ha: "Tallafin Jinƙai", ar: "الرعاية والدعم", state: "available" },
+  { id: "complaints", icon: "⚑", en: "Complaints & Appeals", ha: "Korafe-korafe da Ɗaukaka Ƙara", ar: "الشكاوى والاستئنافات", state: "available" },
+  { id: "documents", icon: "▧", en: "Documents & Reports", ha: "Takardu da Rahotanni", ar: "الوثائق والتقارير", state: "available" },
+  { id: "communications", icon: "✉", en: "Announcements & Notifications", ha: "Sanarwa da Saƙonni", ar: "الإعلانات والإشعارات", state: "available" },
+  { id: "administration", icon: "⚙", en: "Administration & Security", ha: "Gudanarwa da Tsaro", ar: "الإدارة والأمان", state: "available" },
+  { id: "alumni", icon: "🎓", en: "Alumni Management", ha: "Gudanar da Tsofaffin Ɗalibai", ar: "إدارة الخريجين", state: "available" },
+  { id: "chapters", icon: "⌖", en: "Branches & Chapters", ha: "Rassa da Yankuna", ar: "الفروع والوحدات", state: "planned" },
+  { id: "dues", icon: "₦", en: "Dues & Contributions", ha: "Kuɗin Gudummawa", ar: "الاشتراكات والمساهمات", state: "planned" },
+  { id: "assets", icon: "▤", en: "Assets & Inventory", ha: "Kadarori da Kayayyaki", ar: "الأصول والمخزون", state: "planned" },
+  { id: "scholarships", icon: "✦", en: "Scholarships & Training", ha: "Tallafin Karatu da Horaswa", ar: "المنح والتدريب", state: "planned" },
+  { id: "volunteers", icon: "♡", en: "Volunteer Management", ha: "Gudanar da Masu Sa Kai", ar: "إدارة المتطوعين", state: "planned" },
+  { id: "partnerships", icon: "◇", en: "Partnerships & Sponsorships", ha: "Haɗin Gwiwa da Tallafi", ar: "الشراكات والرعاية", state: "planned" },
+  { id: "surveys", icon: "☷", en: "Surveys & Feedback", ha: "Bincike da Ra'ayoyi", ar: "الاستبيانات والتعليقات", state: "planned" },
+  { id: "assembly", icon: "▦", en: "General Assembly", ha: "Babban Taron Ƙungiya", ar: "الجمعية العمومية", state: "planned" },
+  { id: "constitution", icon: "▧", en: "Constitution & Policies", ha: "Kundin Tsarin Mulki da Dokoki", ar: "الدستور والسياسات", state: "planned" },
+  { id: "strategy", icon: "◎", en: "Strategic Planning", ha: "Tsare-tsaren Dabaru", ar: "التخطيط الاستراتيجي", state: "planned" },
+  { id: "publications", icon: "✎", en: "Publications & Media", ha: "Wallafe-wallafe da Kafofin Yaɗa Labarai", ar: "المنشورات والإعلام", state: "planned" },
+  { id: "annual_reports", icon: "▥", en: "Annual Reports", ha: "Rahotannin Shekara-shekara", ar: "التقارير السنوية", state: "planned" }
+];
+export default function AdminDashboard({ accessMode }: { accessMode: "super_admin" | "association_admin" }) {
+  const [account, setAccount] = useState<Account | null>(null);
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+  const [otp, setOtp] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const [passkeyBusy, setPasskeyBusy] = useState(false);
+  const [passkeys, setPasskeys] = useState<Array<{ id: string; friendly_name?: string; created_at: string }>>([]);
+  const [liveMetrics, setLiveMetrics] = useState<Record<string, number | null>>({});
+  const [metricsLoading, setMetricsLoading] = useState(false);
+  const [view, setView] = useState<"login" | "dashboard">("login");
+  const [section, setSection] = useState<Section>("overview");
+  const [lang, setLang] = useState<"en" | "ha" | "ar">("en");
+  const copy = {
+    en: { title: "AASA Administration", intro: "Association operations, governance and accountability", email: "Email address", send: "Send verification code", linkSent: "Enter the 8-digit code sent to your email. It expires according to the email security settings.", verify: "Verify OTP", codeLabel: "8-digit verification code", back: "Use another email", logout: "Sign out", super: "Super Admin", platform: "Platform Administrator", noRole: "No administrator role assigned", claim: "Claim initial Super Admin access", claimHint: "One-time activation for the designated, email-confirmed account only.", status: "Account status", access: "Administrator access", locked: "Administration remains locked until your role is confirmed by the database.", wait: "Please wait…", welcome: "Welcome back", overview: "Dashboard overview", overviewText: "A central workspace for AASA association administration.", available: "Available", planned: "Planned", liveModules: "Connected admin areas", plannedModules: "Modules awaiting implementation", moduleStatus: "Module status", next: "Modules will appear here when their secure workflows and data connections are implemented.", administration: "Administration & Security", accountManagement: "Administrator accounts", platformState: "Platform readiness", foundation: "Security foundation", foundationText: "Sign-in and administrator role checks are active in this interface. Backend checks remain authoritative.", coming: "Not implemented yet", comingText: "This section is part of the approved AASA scope, but its operational workflow is not connected yet. No sample records are shown." },
+    ha: { title: "Gudanarwar AASA", intro: "Ayyukan ƙungiya, shugabanci da riƙon amana", email: "Adireshin imel", send: "Aika lambar tabbatarwa", linkSent: "Shigar da lamba mai lambobi 8 da aka aika zuwa imel ɗinka. Lokacin ƙarewarta yana bin saitunan tsaron imel.", verify: "Tabbatar da OTP", codeLabel: "Lambar tabbatarwa mai lambobi 8", back: "Yi amfani da wani imel", logout: "Fita", super: "Babban Mai Gudanarwa", platform: "Mai Gudanar da Dandali", noRole: "Ba a ba da matsayin gudanarwa ba", claim: "Kunna Super Admin na farko", claimHint: "Sau ɗaya kawai ga asusun da aka ware kuma aka tabbatar da imel ɗinsa.", status: "Matsayin asusu", access: "Izinin gudanarwa", locked: "Gudanarwa yana kulle har database ya tabbatar da matsayinka.", wait: "A jira…", welcome: "Barka da dawowa", overview: "Takaitaccen dashboard", overviewText: "Wurin gudanar da ayyukan ƙungiyar AASA.", available: "Akwai", planned: "An tsara", liveModules: "Sassan gudanarwa masu aiki", plannedModules: "Sassan da ake jiran ginawa", moduleStatus: "Matsayin sashe", next: "Za a nuna sassa bayan an gina amintattun hanyoyinsu da haɗin bayanai.", administration: "Gudanarwa da Tsaro", accountManagement: "Asusun masu gudanarwa", platformState: "Shirye-shiryen dandali", foundation: "Tushen tsaro", foundationText: "Shiga da tantance matsayin mai gudanarwa suna aiki a wannan shafi. Database ne ke da ikon tabbatar da izini.", coming: "Ba a kammala ginawa ba", comingText: "Wannan sashe yana cikin tsarin AASA da aka amince da shi, amma ba a haɗa aikin sa ba tukuna. Ba a nuna bayanan gwaji ba." },
+    ar: { title: "إدارة AASA", intro: "عمليات الجمعية والحوكمة والمساءلة", email: "البريد الإلكتروني", send: "إرسال رمز التحقق", linkSent: "أدخل الرمز المكوّن من 8 أرقام المرسل إلى بريدك. تنتهي صلاحيته وفق إعدادات أمان البريد الإلكتروني.", verify: "تحقق من الرمز", codeLabel: "رمز التحقق المكوّن من 8 أرقام", back: "استخدام بريد آخر", logout: "تسجيل الخروج", super: "المشرف الأعلى", platform: "مدير المنصة", noRole: "لم يتم تعيين دور إداري", claim: "تفعيل المشرف الأعلى الأول", claimHint: "مرة واحدة فقط للحساب المحدد بعد تأكيد البريد.", status: "حالة الحساب", access: "صلاحيات الإدارة", locked: "تبقى الإدارة مقفلة حتى تؤكد قاعدة البيانات دورك.", wait: "يرجى الانتظار…", welcome: "مرحبًا بعودتك", overview: "نظرة عامة", overviewText: "مساحة مركزية لإدارة جمعية AASA.", available: "متاح", planned: "مخطط", liveModules: "أقسام الإدارة المتصلة", plannedModules: "وحدات بانتظار التنفيذ", moduleStatus: "حالة الوحدات", next: "ستظهر الوحدات عند تنفيذ مسارات العمل الآمنة وربط البيانات.", administration: "الإدارة والأمان", accountManagement: "حسابات المسؤولين", platformState: "جاهزية المنصة", foundation: "أساس الأمان", foundationText: "تسجيل الدخول والتحقق من دور المسؤول موجودان في هذه الواجهة. تظل فحوصات الخادم هي المرجع النهائي.", coming: "لم يتم التنفيذ بعد", comingText: "هذا القسم جزء من نطاق AASA المعتمد، لكن سير العمل التشغيلي غير متصل بعد. لن تُعرض سجلات تجريبية." }
+  }[lang];
+  const passkeyCopy = lang === "ha"
+    ? { signIn: "Shiga da Passkey", register: "Ƙirƙiri Passkey a wannan na’ura", title: "Tsaron shiga da Passkey", description: "Yi amfani da sawun yatsa, fuska, PIN na na’ura ko password manager.", empty: "Ba a ƙirƙiri Passkey a wannan asusun ba tukuna.", saved: "An ƙirƙiri Passkey cikin nasara.", removed: "An cire Passkey.", remove: "Cire", wait: "Ana tabbatarwa…", unsupported: "Wannan browser ko wannan adireshin bai goyi bayan Passkey ba. Yi amfani da HTTPS da browser mai WebAuthn.", confirmRemove: "Kana son cire wannan Passkey daga asusunka?" }
+    : lang === "ar"
+    ? { signIn: "تسجيل الدخول بمفتاح المرور", register: "إنشاء مفتاح مرور على هذا الجهاز", title: "أمان الدخول بمفتاح المرور", description: "استخدم البصمة أو الوجه أو رمز الجهاز أو مدير كلمات المرور.", empty: "لم يتم إنشاء مفتاح مرور لهذا الحساب بعد.", saved: "تم إنشاء مفتاح المرور بنجاح.", removed: "تم حذف مفتاح المرور.", remove: "حذف", wait: "جارٍ التحقق…", unsupported: "هذا المتصفح أو العنوان لا يدعم مفاتيح المرور. استخدم HTTPS ومتصفحًا يدعم WebAuthn.", confirmRemove: "هل تريد حذف مفتاح المرور هذا من حسابك؟" }
+    : { signIn: "Sign in with Passkey", register: "Create a passkey on this device", title: "Passkey sign-in security", description: "Use your fingerprint, face, device PIN or password manager.", empty: "No passkey has been registered for this account yet.", saved: "Passkey registered successfully.", removed: "Passkey removed.", remove: "Remove", wait: "Verifying…", unsupported: "This browser or origin does not support passkeys. Use HTTPS and a WebAuthn-capable browser.", confirmRemove: "Remove this passkey from your account?" };
+  const portalCopy = {
+    en: {
+      superTitle: "Super Admin Portal", associationTitle: "Association Admin Portal",
+      superIntro: "Secure platform-level sign-in for the designated Super Admin.",
+      associationIntro: "Secure sign-in for authorised AASA association administrators.",
+      loginHint: "Use the existing email account assigned to this administrator role. Public registration is disabled.",
+      mismatchTitle: "This account cannot enter this portal",
+      mismatchText: "Your authenticated account has a different administrator role. Use the portal assigned to your role.",
+      switchPortal: "Open the other administrator login",
+      associationRole: "Association Admin"
+    },
+    ha: {
+      superTitle: "Ƙofar Super Admin", associationTitle: "Ƙofar Association Admin",
+      superIntro: "Amintaccen shiga ga Super Admin da aka ware domin kula da dandali.",
+      associationIntro: "Amintaccen shiga ga masu gudanar da ayyukan ƙungiyar AASA da aka ba izini.",
+      loginHint: "Yi amfani da imel ɗin asusun da aka riga aka ware wa wannan matsayin gudanarwa. Ba a buɗe rajistar jama'a ba.",
+      mismatchTitle: "Ba a ba wannan asusu izinin wannan ƙofa ba",
+      mismatchText: "Matsayin asusun da ka shiga ya bambanta. Yi amfani da ƙofar da ta dace da matsayinka.",
+      switchPortal: "Buɗe ɗayan shafin shiga na masu gudanarwa",
+      associationRole: "Mai Gudanar da Ƙungiya"
+    },
+    ar: {
+      superTitle: "بوابة المشرف الأعلى", associationTitle: "بوابة مسؤول الجمعية",
+      superIntro: "دخول آمن على مستوى المنصة للمشرف الأعلى المعين.",
+      associationIntro: "دخول آمن لمسؤولي جمعية AASA المصرح لهم.",
+      loginHint: "استخدم البريد الإلكتروني للحساب المخصص لهذا الدور الإداري. التسجيل العام معطل.",
+      mismatchTitle: "هذا الحساب غير مخول لدخول هذه البوابة",
+      mismatchText: "دور الحساب الذي سجلت به مختلف. استخدم البوابة المخصصة لدورك.",
+      switchPortal: "فتح صفحة دخول المسؤول الأخرى",
+      associationRole: "مسؤول الجمعية"
+    }
+  }[lang];
+  const portalTitle = accessMode === "super_admin" ? portalCopy.superTitle : portalCopy.associationTitle;
+  const portalIntro = accessMode === "super_admin" ? portalCopy.superIntro : portalCopy.associationIntro;
+  const hasPortalRole = Boolean(account && account.status === "active" &&
+    (accessMode === "super_admin" ? (account.roles.includes("super_admin") || account.roles.includes("platform_admin")) : account.roles.includes("association_admin")));
+  const portalMismatch = Boolean(account && account.status === "active" &&
+    account.roles.some(roleKey => roleKey === "super_admin" || roleKey === "platform_admin" || roleKey === "association_admin") && !hasPortalRole);
 
-/* Operational AASA administrator workspace */
-.aasa-content{width:min(1440px,100%);padding-top:32px}.aasa-workspace{display:grid;grid-template-columns:255px minmax(0,1fr);gap:22px;align-items:start;margin-top:24px}.aasa-sidebar{background:#fff;border:1px solid #e2eae4;border-radius:16px;padding:16px 12px;position:sticky;top:16px;min-width:0}.aasa-sidebar-account{display:flex;align-items:center;gap:10px;padding:9px 8px 18px;border-bottom:1px solid #edf1ee}.aasa-avatar{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#e8f4eb;color:#205f40;font-weight:900}.aasa-sidebar-account div{min-width:0;display:grid;gap:5px}.aasa-sidebar-account strong{font-size:10px;overflow-wrap:anywhere}.aasa-sidebar-account small{font-size:9px;color:#789080}.aasa-nav-label{font-size:9px;letter-spacing:.16em;color:#91a096;font-weight:900;padding:8px 10px 2px}.aasa-sidebar nav{display:grid;gap:4px}.aasa-sidebar nav button{display:flex;align-items:center;gap:10px;text-align:start;width:100%;padding:11px 10px;border:0;border-radius:9px;background:transparent;color:#607368;font:600 11px 'DM Sans',sans-serif;cursor:pointer}.aasa-sidebar nav button:hover,.aasa-sidebar nav button.selected{background:#eaf4ed;color:#1c5a3d}.aasa-sidebar nav button.selected{font-weight:800}.aasa-nav-icon{width:20px;text-align:center;font-size:15px}.aasa-sidebar nav button i{margin-inline-start:auto;color:#c69a4b;font-style:normal}.aasa-sidebar-foot{border-top:1px solid #edf1ee;margin-top:15px;padding:15px 8px 4px;color:#73877a;font-size:9px}.aasa-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#32945d;margin-inline-end:5px}.aasa-workspace-main{min-width:0}.aasa-page-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin:4px 0 20px}.aasa-page-heading h2{font:800 clamp(23px,3vw,31px)/1.2 Manrope,sans-serif;margin:4px 0 8px;letter-spacing:-.04em}.aasa-page-heading p:not(.aasa-kicker){color:#7b8b80;font-size:11px;line-height:1.7;margin:0}.aasa-overview-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.aasa-overview-cards article{min-width:0;padding:19px;background:#fff;border:1px solid #e2eae4;border-radius:14px;display:grid;align-content:start;gap:10px;box-shadow:0 8px 22px #153d2a05}.aasa-card-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#edf6ef;color:#286847;font-size:17px}.aasa-overview-cards small{color:#718479;font-size:10px}.aasa-overview-cards strong{font:800 23px Manrope,sans-serif;overflow-wrap:anywhere}.aasa-overview-cards p{font-size:9px!important;margin:0;color:#8a988f!important;line-height:1.7}.aasa-module-panel{margin-top:16px}.aasa-module-list{display:grid;margin-top:10px}.aasa-module-list>button{display:flex;align-items:center;gap:12px;padding:14px 4px;border:0;border-bottom:1px solid #edf1ee;background:#fff;text-align:start;cursor:pointer;color:#20352a}.aasa-module-list>button:last-child{border-bottom:0}.aasa-module-icon{display:grid;place-items:center;flex:0 0 36px;height:36px;border-radius:10px;background:#f1f6f2;color:#376b4e;font-size:17px}.aasa-module-copy{display:grid;gap:5px;min-width:0;flex:1}.aasa-module-copy strong{font-size:11px}.aasa-module-copy small{font-size:9px;color:#87968c}.aasa-status-available,.aasa-status-planned{font-size:9px;font-weight:800;white-space:nowrap;border-radius:99px;padding:6px 8px}.aasa-status-available{color:#267149;background:#eaf7ee}.aasa-status-planned{color:#866a34;background:#fbf4e5}.aasa-coming-panel{text-align:center;padding:48px 24px}.aasa-coming-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 18px;border-radius:17px;background:#edf6ef;color:#286847;font-size:25px}.aasa-coming-panel h3{margin-bottom:8px}.aasa-coming-panel p{max-width:480px;margin:0 auto 18px}.aasa-coming-panel .aasa-secondary{cursor:pointer}.aasa-admin.rtl .aasa-page-heading,.aasa-admin.rtl .aasa-module-list>button{text-align:right}@media(max-width:900px){.aasa-workspace{grid-template-columns:1fr}.aasa-sidebar{position:static}.aasa-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.aasa-sidebar-foot{margin-top:10px}.aasa-overview-cards{grid-template-columns:1fr 1fr}}@media(max-width:560px){.aasa-content{padding:25px 12px 18px}.aasa-workspace{gap:14px}.aasa-sidebar nav{grid-template-columns:1fr 1fr}.aasa-sidebar nav button{font-size:10px;padding:10px 7px;gap:6px}.aasa-overview-cards{grid-template-columns:1fr}.aasa-module-list>button{gap:8px}.aasa-status-available,.aasa-status-planned{font-size:8px;padding:5px 6px}.aasa-page-heading{flex-direction:column}.aasa-coming-panel{padding:32px 18px}}
-
-.aasa-module-work{display:grid;gap:16px;margin-top:18px}.aasa-member-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:14px}.aasa-member-form label{display:grid;gap:6px;color:#52665a;font-size:11px;font-weight:700}.aasa-member-form input,.aasa-member-form select,.aasa-member-form textarea,.aasa-section-heading input,.aasa-table select{width:100%;min-width:0;border:1px solid #dce6df;border-radius:8px;background:#fbfcfb;color:#263b2f;padding:10px 11px;font:inherit;font-size:12px}.aasa-member-form input,.aasa-member-form select{min-height:39px}.aasa-member-form textarea{resize:vertical}.aasa-member-form button{align-self:end;min-height:39px}.aasa-muted{color:#819087;font-size:11px;line-height:1.75}.aasa-table-wrap{width:100%;overflow-x:auto;margin-top:14px}.aasa-table{width:100%;border-collapse:collapse;text-align:left;font-size:11px;white-space:normal}.aasa-table th{padding:11px 12px;background:#f6f9f6;color:#75877b;font-size:9px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}.aasa-table td{padding:12px;border-top:1px solid #edf1ee;color:#52665a;vertical-align:top;min-width:90px}.aasa-table td:first-child{color:#263b2f;font-weight:650}.aasa-table small{color:#8b968f;font-weight:400}.aasa-table button{white-space:nowrap;margin:2px}.aasa-section-heading input{max-width:300px}.aasa-module-work .aasa-overview-cards{margin-top:0}.aasa-module-work .aasa-overview-cards article strong{font-size:20px}.aasa-module-work .aasa-primary,.aasa-module-work .aasa-secondary,.aasa-module-work .aasa-link{cursor:pointer}.aasa-module-work button:disabled{opacity:.55;cursor:not-allowed}.aasa-module-work .aasa-link{border:0;background:transparent;color:#93613b;padding:8px}.aasa-module-work .aasa-secondary{border:1px solid #d6e4d9;border-radius:8px;background:#f7faf7;color:#28583f;padding:8px 10px;font-size:10px;font-weight:700}.aasa-module-work .aasa-primary{border:0;border-radius:8px;background:#164b3a;color:#fff;padding:10px 14px;font-size:11px;font-weight:750}.aasa-module-work .aasa-pill{display:inline-flex;align-items:center;white-space:nowrap}.aasa-module-work .aasa-section-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}@media(max-width:640px){.aasa-member-form{grid-template-columns:1fr}.aasa-section-heading{align-items:flex-start;flex-direction:column}.aasa-section-heading input{max-width:none}.aasa-table{min-width:680px}.aasa-table td{padding:10px}.aasa-member-form button{width:100%}}
-
-.aasa-vote-candidates{display:grid;gap:9px;margin:16px 0}.aasa-vote-candidates>label{display:flex;align-items:flex-start;gap:12px;border:1px solid #dfe8e1;border-radius:10px;padding:13px;background:#fbfcfb;cursor:pointer}.aasa-vote-candidates>label.selected{border-color:#397b58;background:#eff8f1;box-shadow:0 0 0 2px #397b5815}.aasa-vote-candidates input{margin-top:4px;accent-color:#1b6245}.aasa-vote-candidates strong,.aasa-vote-candidates small{display:block}.aasa-vote-candidates strong{color:#263b2f;font-size:12px}.aasa-vote-candidates small{margin-top:3px;color:#829087;font-size:10px}.aasa-vote-candidates p{margin:7px 0 0;color:#68796f;font-size:11px;line-height:1.6}
-
-
-.aasa-card-overlay{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px;background:#10271dcc;overflow:auto}.aasa-card-dialog{width:min(100%,720px);max-height:95vh;overflow:auto;background:#fff;border-radius:16px;padding:20px;box-shadow:0 24px 80px #061a1080}.aasa-card-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;color:#264734;font-size:13px}.aasa-print-card{width:min(100%,640px);margin:0 auto 16px;border:1px solid #d6e2d9;border-radius:13px;overflow:hidden;background:linear-gradient(135deg,#fff,#f4faf5);color:#203b2c;box-shadow:0 8px 25px #163b2712}.aasa-print-card-head{display:flex;align-items:center;gap:13px;padding:15px 19px;background:linear-gradient(110deg,#123d2e,#1c6245);color:#fff}.aasa-print-card-head>strong{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff80;border-radius:50%;font:800 20px Manrope,sans-serif}.aasa-print-card-head span{font-size:10px;font-weight:800;letter-spacing:.05em;line-height:1.7}.aasa-print-card-head small{color:#d7eadb;font-size:12px}.aasa-print-card-body{display:grid;grid-template-columns:90px minmax(0,1fr) 110px;gap:16px;align-items:center;padding:20px}.aasa-member-photo{width:90px;height:112px;object-fit:cover;border:1px solid #d9e5dc;border-radius:7px;background:#eef4ef}.aasa-photo-placeholder{display:grid;place-items:center;color:#8a9b8f;font-size:10px;font-weight:800}.aasa-print-card-details{min-width:0}.aasa-print-card-details h2{margin:0 0 9px;font:800 18px/1.25 Manrope,sans-serif;overflow-wrap:anywhere}.aasa-print-card-details p{margin:5px 0;color:#5c7163;font-size:10px;line-height:1.5;overflow-wrap:anywhere}.aasa-card-qr{width:110px;height:110px;object-fit:contain}.aasa-print-card>footer{padding:9px 16px;border-top:1px solid #e2ebe4;color:#74877a;font-size:8px;text-align:center}.aasa-verify-page header{position:static}.aasa-verify-page .aasa-content{padding-top:44px}.aasa-verify-card{max-width:620px;margin:0 auto}.aasa-verify-card h1{font:800 clamp(24px,4vw,34px)/1.2 Manrope,sans-serif;letter-spacing:-.04em}.aasa-verify-status{display:flex;align-items:center;gap:12px;margin:22px 0;padding:15px;border:1px solid #bfe4cb;border-radius:12px;background:#eff9f1;color:#216a45}.aasa-verify-status>span{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:#d7f0df;font-size:19px;font-weight:900}.aasa-verify-status div{display:grid;gap:5px}.aasa-verify-status strong{font-size:13px}.aasa-verify-status small{font-size:10px}.aasa-verify-card dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:0;margin:18px 0}.aasa-verify-card dt,.aasa-verify-card dd{margin:0;padding:11px 0;border-bottom:1px solid #edf1ee;font-size:11px}.aasa-verify-card dt{color:#819087}.aasa-verify-card dd{color:#2a4434;font-weight:750;overflow-wrap:anywhere}.aasa-brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#174b37;color:#fff;font:800 22px Manrope,sans-serif}
-@media(max-width:560px){.aasa-card-overlay{padding:8px}.aasa-card-dialog{padding:12px}.aasa-print-card-body{grid-template-columns:72px minmax(0,1fr);gap:11px;padding:13px}.aasa-member-photo{width:72px;height:92px}.aasa-card-qr{grid-column:1/-1;justify-self:center;width:100px;height:100px}.aasa-print-card-details h2{font-size:15px}.aasa-verify-card dl{grid-template-columns:110px minmax(0,1fr)}}
-@media print{body *{visibility:hidden!important}.aasa-card-overlay,.aasa-card-overlay *{visibility:visible!important}.aasa-card-overlay{position:static;display:block;padding:0;background:#fff;overflow:visible}.aasa-card-dialog{width:100%;max-height:none;overflow:visible;padding:0;box-shadow:none}.aasa-card-actions,.aasa-card-dialog>.aasa-primary{display:none!important}.aasa-print-card{width:100%;max-width:680px;margin:30px auto;border:1px solid #bfcfc3;box-shadow:none;break-inside:avoid}.aasa-print-card-head{-webkit-print-color-adjust:exact;print-color-adjust:exact}.aasa-print-card>footer{font-size:8px}}
-
-
-.aasa-governance-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:24px;border-radius:18px;background:radial-gradient(ellipse at 92% 15%,#2f7854 0,transparent 36%),linear-gradient(115deg,#102f25,#1b5940);color:#fff;margin:16px 0}.aasa-governance-hero h3{font:800 clamp(20px,3vw,27px)/1.2 Manrope,sans-serif;margin:7px 0}.aasa-governance-hero p:not(.aasa-kicker){max-width:620px;color:#d0e2d6;font-size:11px;line-height:1.8}.aasa-governance-hero .aasa-kicker{color:#acd3b9}.aasa-governance-hero .aasa-secondary{flex:0 0 auto}.aasa-module-work .aasa-overview-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin:16px 0}.aasa-module-work .aasa-overview-cards article{min-width:0;padding:17px;border:1px solid #e1eae3;border-radius:13px;background:linear-gradient(145deg,#fff,#f8fbf9)}.aasa-module-work .aasa-overview-cards small{display:block;color:#7b8b80;font-size:10px}.aasa-module-work .aasa-overview-cards strong{display:block;margin:10px 0 5px;color:#194a35;font:800 27px Manrope,sans-serif}.aasa-module-work .aasa-overview-cards p{margin:0;font-size:10px;color:#829087}.aasa-module-work .aasa-member-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}.aasa-module-work .aasa-member-form label{display:grid;gap:7px;align-content:start;color:#4f6658;font-size:10px;font-weight:800}.aasa-module-work .aasa-member-form input,.aasa-module-work .aasa-member-form select,.aasa-module-work .aasa-member-form textarea,.aasa-section-heading>input{width:100%;min-width:0;min-height:42px;border:1px solid #dce7df;border-radius:9px;background:#fcfdfc;padding:10px 11px;color:#253d2f;font:inherit;font-size:11px}.aasa-module-work .aasa-member-form textarea{resize:vertical}.aasa-module-work .aasa-member-form .aasa-primary{grid-column:1/-1;max-width:260px}.aasa-module-work .aasa-table-wrap{max-width:100%;overflow:auto;border:1px solid #e5ece7;border-radius:11px}.aasa-module-work .aasa-table{width:100%;border-collapse:collapse;min-width:640px;font-size:11px}.aasa-module-work .aasa-table th{background:#f5f8f5;color:#6b7e71;font-size:9px;text-align:left;letter-spacing:.06em;text-transform:uppercase}.aasa-module-work .aasa-table th,.aasa-module-work .aasa-table td{padding:12px 13px;border-bottom:1px solid #e9efeb;vertical-align:top}.aasa-module-work .aasa-table tbody tr:last-child td{border-bottom:0}.aasa-module-work .aasa-table tbody tr:hover{background:#fbfdfb}.aasa-module-work .aasa-muted{color:#849188;font-size:11px;line-height:1.8}.aasa-module-work .aasa-panel{overflow:hidden}.aasa-module-work .aasa-section-heading>input{max-width:230px}.aasa-module-work .aasa-primary{min-height:42px}.aasa-module-work .aasa-secondary{font-size:10px}.aasa-module-work .aasa-pill{display:inline-block;padding:6px 9px;font-size:9px}
-@media(max-width:620px){.aasa-governance-hero{flex-direction:column;padding:19px}.aasa-governance-hero .aasa-secondary{width:100%}.aasa-module-work .aasa-member-form{grid-template-columns:1fr}.aasa-module-work .aasa-member-form .aasa-primary{max-width:none}.aasa-module-work .aasa-section-heading{flex-direction:column}.aasa-module-work .aasa-section-heading>input{max-width:none}.aasa-module-work .aasa-overview-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-
-.aasa-live-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}.aasa-register-filters{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin:14px 0 18px}.aasa-register-filters>input,.aasa-register-filters>select,.aasa-register-filters>label input,.aasa-register-filters>label select{min-width:150px;min-height:40px;border:1px solid #dce7df;border-radius:9px;background:#fcfdfc;padding:9px 11px;color:#253d2f;font:inherit;font-size:11px}.aasa-register-filters>input{flex:1 1 240px}.aasa-register-filters>label{display:grid;gap:5px;color:#6b7e71;font-size:9px;font-weight:800}.aasa-register-filters>button{min-height:40px}.aasa-minutes-details,.aasa-table details{margin-top:8px}.aasa-minutes-details summary,.aasa-table details summary{cursor:pointer;color:#236347;font-size:10px;font-weight:800}.aasa-minutes-details textarea{display:block;width:100%;min-width:180px;margin:8px 0;border:1px solid #dce7df;border-radius:8px;padding:9px;font:inherit;font-size:11px}.aasa-results-block{padding:14px 0;border-bottom:1px solid #e6eee8}.aasa-results-block h4{margin:0 0 12px;font:800 14px Manrope,sans-serif}.aasa-result-list{display:grid;gap:7px;margin:8px 0 16px}.aasa-result-list>div{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid #e2ebe4;border-radius:9px;background:#f9fcfa;font-size:11px}.aasa-full-span{grid-column:1/-1}.aasa-case-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.aasa-case-actions select{min-height:38px;max-width:170px;border:1px solid #dce7df;border-radius:8px;padding:8px;font:inherit;font-size:10px}.aasa-account-row-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.aasa-account-controls{display:flex;align-items:end;flex-wrap:wrap;gap:10px;margin-top:12px}.aasa-account-controls label{display:grid;gap:6px;color:#62766a;font-size:10px;font-weight:800}.aasa-account-controls select{min-height:38px;border:1px solid #dce7df;border-radius:8px;padding:8px 10px;background:#fff;font:inherit;font-size:10px}.aasa-audit-json{max-width:300px;max-height:220px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8f6;padding:10px;border-radius:8px;font-size:9px}.aasa-module-work .aasa-table td select{max-width:190px;min-height:32px;margin-top:8px;border:1px solid #dce7df;border-radius:7px;padding:6px;font:inherit;font-size:10px}
-@media(max-width:760px){.aasa-live-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.aasa-register-filters{align-items:stretch}.aasa-register-filters>input,.aasa-register-filters>select,.aasa-register-filters>label{flex:1 1 100%;min-width:0}.aasa-account-controls{align-items:stretch;flex-direction:column}.aasa-account-controls>*{width:100%}.aasa-account-row-head{flex-direction:column}}
-
-
-.aasa-attendance-meeting{display:grid;gap:7px;max-width:540px;margin:12px 0;color:#4f6658;font-size:10px;font-weight:800}.aasa-attendance-meeting select,.aasa-attendance-note textarea{width:100%;min-height:40px;border:1px solid #dce7df;border-radius:9px;background:#fcfdfc;padding:10px;color:#253d2f;font:inherit;font-size:11px}.aasa-attendance-note{display:grid;gap:7px;min-width:170px}.aasa-attendance-note textarea{min-width:170px;resize:vertical}.aasa-module-work .aasa-table td details{max-width:260px}.aasa-module-work .aasa-table td details p{overflow-wrap:anywhere}
-
-
-/* AASA membership identity card — approved administrator-login crest, front and reverse */
-.aasa-card-sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;margin:0 auto 16px;max-width:980px}
-.aasa-card-sheet .aasa-print-card{position:relative;display:flex;flex-direction:column;width:100%;min-width:0;min-height:0;aspect-ratio:1.586;margin:0;border:1px solid #d5b96e;border-radius:13px;overflow:hidden;background:#fff;color:#183a2b;box-shadow:0 12px 28px #102b1d18}
-.aasa-card-front:before,.aasa-card-back:before{content:"";position:absolute;inset:0;pointer-events:none;border:5px solid #d7b65f;opacity:.34}
-.aasa-card-front-header{position:relative;z-index:1;display:flex;align-items:center;gap:9px;min-height:27%;padding:10px 12px;background:linear-gradient(112deg,#0e3528,#1b6246);color:#fff}
-.aasa-card-front-header>img,.aasa-card-back-header>img{width:42px;height:42px;flex:0 0 42px;object-fit:contain;border-radius:50%;background:#fff;padding:2px}
-.aasa-card-brand{display:grid;gap:3px;min-width:0;flex:1}
-.aasa-card-brand strong{font-size:clamp(8px,1vw,11px);font-weight:900;letter-spacing:.045em;line-height:1.25}
-.aasa-card-brand span{font-size:clamp(6px,.7vw,8px);line-height:1.3;color:#e3eee6}
-.aasa-card-brand small{font-size:9px;color:#f2d47d;font-weight:800}
-.aasa-card-kind{align-self:flex-start;border:1px solid #e7c96f;border-radius:99px;padding:4px 6px;color:#f5d987;font-size:7px;font-weight:900;letter-spacing:.12em}
-.aasa-card-front-main{position:relative;z-index:1;display:grid;grid-template-columns:26% minmax(0,1fr);gap:12px;align-items:center;flex:1;padding:10px 14px 6px;background:linear-gradient(130deg,#fff 0%,#f7faf7 68%,#edf5ef 100%)}
-.aasa-card-sheet .aasa-member-photo{width:100%;height:auto;aspect-ratio:4/5;max-height:112px;object-fit:cover;border:2px solid #d9bd70;border-radius:7px;background:#edf3ee}
-.aasa-card-sheet .aasa-photo-placeholder{display:grid;place-items:center;color:#718879;font-size:9px;font-weight:900}
-.aasa-card-identity{min-width:0}
-.aasa-card-eyebrow{display:block;margin-bottom:4px;color:#9b7935;font-size:6px;font-weight:900;letter-spacing:.15em}
-.aasa-card-identity h2{margin:0 0 4px;color:#153d2b;font:900 clamp(12px,1.5vw,18px)/1.12 Manrope,sans-serif;overflow-wrap:anywhere}
-.aasa-card-member-number{margin:0 0 8px;color:#2b6649;font-size:clamp(7px,.85vw,9px);font-weight:850;letter-spacing:.035em}
-.aasa-card-meta{display:flex;flex-wrap:wrap;gap:10px}
-.aasa-card-meta>span{display:grid;gap:3px}
-.aasa-card-meta small{color:#839087;font-size:6px;font-weight:850;letter-spacing:.08em}
-.aasa-card-meta b{color:#304d3b;font-size:clamp(7px,.8vw,9px)}
-.aasa-card-front-footer{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 13px;background:#103b2b;color:#fff;font-size:7px}
-.aasa-card-front-footer strong{font-size:7px;letter-spacing:.1em}
-.aasa-card-front-footer .is-active{color:#c8f0d2}
-.aasa-card-front-footer .is-inactive{color:#ffd2c7}
-.aasa-card-front-footer span{color:#e5d49e;font-size:6px;overflow-wrap:anywhere;text-align:right}
-.aasa-card-back{background:linear-gradient(135deg,#f8fbf8,#edf4ee)!important}
-.aasa-card-back-header{position:relative;z-index:1;display:flex;align-items:center;gap:9px;padding:10px 13px;background:#103b2b;color:#fff}
-.aasa-card-back-header>div{display:grid;gap:4px}
-.aasa-card-back-header strong{font-size:9px;letter-spacing:.08em}
-.aasa-card-back-header small{color:#e6cf8a;font-size:7px;font-weight:750}
-.aasa-card-back-main{position:relative;z-index:1;display:grid;grid-template-columns:37% minmax(0,1fr);gap:12px;align-items:center;flex:1;padding:9px 14px}
-.aasa-card-qr-frame{display:grid;place-items:center;aspect-ratio:1;background:#fff;border:1px solid #d8c17d;border-radius:8px;padding:5px}
-.aasa-card-sheet .aasa-card-qr{display:block;width:100%;height:100%;object-fit:contain}
-.aasa-card-back-copy{display:grid;gap:4px;min-width:0}
-.aasa-card-back-copy>strong{color:#15533a;font-size:9px;letter-spacing:.09em}
-.aasa-card-back-copy p{margin:0 0 3px;color:#63766a;font-size:7px;line-height:1.45}
-.aasa-card-back-copy small{color:#9b7935;font-size:6px;font-weight:900;letter-spacing:.1em}
-.aasa-card-back-copy b{color:#254a35;font-size:7px;overflow-wrap:anywhere}
-.aasa-card-back>footer{position:relative;z-index:1;padding:7px 12px;border-top:1px solid #dce7dd;color:#718276;font-size:6px;text-align:center}
-@media(max-width:700px){.aasa-card-sheet{grid-template-columns:1fr;gap:12px}.aasa-card-sheet .aasa-print-card{max-width:480px;margin:0 auto}.aasa-card-front-header>img,.aasa-card-back-header>img{width:38px;height:38px;flex-basis:38px}.aasa-card-brand strong{font-size:10px}.aasa-card-brand span{font-size:7px}.aasa-card-identity h2{font-size:16px}.aasa-card-member-number{font-size:8px}.aasa-card-meta b{font-size:8px}}
-@page{size:A4 landscape;margin:12mm}
-@media print{.aasa-card-sheet{display:grid!important;grid-template-columns:repeat(2,85.6mm)!important;gap:5mm!important;justify-content:center;align-items:start;max-width:none;margin:20mm auto 0}.aasa-card-sheet .aasa-print-card{width:85.6mm!important;height:54mm!important;min-height:54mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;border-radius:3mm;box-shadow:none;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.aasa-card-front-header{min-height:14mm;padding:2mm 3mm;gap:2mm}.aasa-card-front-header>img,.aasa-card-back-header>img{width:10mm;height:10mm;flex-basis:10mm}.aasa-card-brand strong{font-size:7pt}.aasa-card-brand span{font-size:5pt}.aasa-card-brand small{font-size:6pt}.aasa-card-kind{font-size:5pt}.aasa-card-front-main{gap:3mm;padding:2mm 3mm}.aasa-card-sheet .aasa-member-photo{max-height:25mm}.aasa-card-eyebrow{font-size:4.5pt}.aasa-card-identity h2{font-size:11pt}.aasa-card-member-number{font-size:6pt;margin-bottom:2mm}.aasa-card-meta{gap:3mm}.aasa-card-meta small{font-size:4pt}.aasa-card-meta b{font-size:5.5pt}.aasa-card-front-footer{padding:1.8mm 3mm;font-size:5pt}.aasa-card-front-footer strong{font-size:5pt}.aasa-card-front-footer span{font-size:4.5pt}.aasa-card-back-header{padding:2mm 3mm;gap:2mm}.aasa-card-back-header strong{font-size:6pt}.aasa-card-back-header small{font-size:5pt}.aasa-card-back-main{gap:3mm;padding:2mm 3mm}.aasa-card-back-copy>strong{font-size:6pt}.aasa-card-back-copy p{font-size:5pt}.aasa-card-back-copy small{font-size:4.5pt}.aasa-card-back-copy b{font-size:5pt}.aasa-card-back>footer{padding:1.5mm;font-size:4.5pt}}
-
-
-/* Member identity details on the reverse of the AASA membership card */
-.aasa-card-back-main{grid-template-columns:27% minmax(0,1fr);gap:8px;align-items:stretch}
-.aasa-card-verification{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0}
-.aasa-card-verification .aasa-card-qr-frame{width:100%;max-width:112px;margin:0 auto;padding:4px}
-.aasa-card-verification .aasa-card-back-copy{gap:3px}
-.aasa-card-verification .aasa-card-back-copy>strong{font-size:7px}
-.aasa-card-verification .aasa-card-back-copy p{font-size:6px;line-height:1.25}
-.aasa-card-verification .aasa-card-back-copy small{font-size:5px}
-.aasa-card-verification .aasa-card-back-copy b{font-size:6px}
-.aasa-card-member-details{min-width:0;align-self:center}
-.aasa-card-details-title{display:block;margin-bottom:5px;color:#15533a;font-size:8px;letter-spacing:.1em}
-.aasa-card-details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 9px}
-.aasa-card-details-grid>span{display:grid;gap:2px;min-width:0}
-.aasa-card-details-grid small{color:#9b7935;font-size:6px;font-weight:900;letter-spacing:.06em}
-.aasa-card-details-grid b{color:#254a35;font-size:7px;font-weight:750;line-height:1.2;overflow-wrap:anywhere}
-.aasa-card-details-grid .aasa-card-detail-address{grid-column:1/-1}
-@media(max-width:700px){.aasa-card-back-main{grid-template-columns:27% minmax(0,1fr);gap:8px}.aasa-card-details-grid{gap:5px 7px}}
-@media print{
-.aasa-card-back-main{grid-template-columns:25% minmax(0,1fr)!important;gap:2mm!important;padding:1.5mm 2.5mm!important}
-.aasa-card-verification{gap:1mm}
-.aasa-card-verification .aasa-card-qr-frame{width:19mm;max-width:19mm;padding:1mm}
-.aasa-card-verification .aasa-card-back-copy{gap:.5mm}
-.aasa-card-verification .aasa-card-back-copy>strong{font-size:4.8pt}
-.aasa-card-verification .aasa-card-back-copy p{font-size:4pt;line-height:1.15}
-.aasa-card-verification .aasa-card-back-copy small{font-size:3.8pt}
-.aasa-card-verification .aasa-card-back-copy b{font-size:4.2pt}
-.aasa-card-details-title{margin-bottom:1mm;font-size:5pt}
-.aasa-card-details-grid{gap:1.2mm 2mm}
-.aasa-card-details-grid small{font-size:3.7pt}
-.aasa-card-details-grid b{font-size:4.5pt;line-height:1.1}
-.aasa-card-details-grid .aasa-card-detail-address b{font-size:4pt}
+  async function refresh(user: { id: string; email?: string }) {
+    const p = await supabase.from("profiles").select("account_status").eq("user_id", user.id).maybeSingle();
+    const r = await supabase.from("user_roles").select("role_id,roles(role_key),expires_at").eq("user_id", user.id).is("revoked_at", null);
+    if (p.error) throw p.error;
+    if (r.error) throw r.error;
+    const status = p.data?.account_status ?? "pending";
+    const now = Date.now();
+    const activeRoleRows = status === "active" ? (r.data ?? []).filter((x: any) => !x.expires_at || Date.parse(x.expires_at) > now) : [];
+    const roles = activeRoleRows.map((x: any) => x.roles?.role_key).filter((x: unknown): x is string => typeof x === "string");
+    const portalRoleRows = activeRoleRows.filter((x: any) => {
+      const roleKey = x.roles?.role_key;
+      return accessMode === "super_admin"
+        ? roleKey === "super_admin" || roleKey === "platform_admin"
+        : roleKey === "association_admin";
+    });
+    const roleIds = portalRoleRows.map((x: any) => x.role_id).filter(Boolean);
+    let permissions: string[] = [];
+    if (roleIds.length) {
+      const pr = await supabase.from("role_permissions").select("role_id,permissions(permission_key)").in("role_id", roleIds);
+      if (pr.error) throw pr.error;
+      permissions = (pr.data ?? []).map((x: any) => x.permissions?.permission_key).filter((x: unknown): x is string => typeof x === "string");
+    }
+    setAccount({ id: user.id, email: user.email ?? "", roles, permissions: [...new Set(permissions)], status });
+    setView("dashboard");
+  }
+  useEffect(() => {
+    let live = true;
+    supabase.auth.getSession().then(({ data, error: e }) => {
+      if (!live) return;
+      if (e) setError(e.message);
+      else if (data.session?.user) {
+        void refresh({ id: data.session.user.id, email: data.session.user.email }).catch(e => setError(e.message));
+      }
+    });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!live) return;
+      window.setTimeout(() => {
+        if (!live) return;
+        if (session?.user) {
+          void refresh({ id: session.user.id, email: session.user.email }).catch(e => setError(e.message));
+        }
+        else { setAccount(null); setView("login"); }
+      }, 0);
+    });
+    return () => { live = false; subscription.unsubscribe(); };
+  }, [accessMode]);
+  useEffect(() => {
+    let active = true;
+    if (!account || !hasPortalRole) {
+      setPasskeys([]);
+      return () => { active = false; };
+    }
+    supabase.auth.passkey.list().then(({ data, error: listError }) => {
+      if (!active) return;
+      if (listError) setError(listError.message);
+      else setPasskeys(data ?? []);
+    }).catch(cause => {
+      if (active) setError(cause instanceof Error ? cause.message : "Could not load passkeys.");
+    });
+    return () => { active = false; };
+  }, [account?.id, hasPortalRole]);
+  async function sendCode(e: FormEvent) {
+    e.preventDefault(); setBusy(true); setError(""); setNotice("");
+    try {
+      const { error: e } = await supabase.auth.signInWithOtp({ email: email.trim().toLowerCase(), options: { shouldCreateUser: false } });
+      if (e) throw e;
+      setSent(true); setOtp(""); setNotice(copy.linkSent);
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not send code."); }
+    finally { setBusy(false); }
+  }
+  async function verifyCode(e: FormEvent) {
+    e.preventDefault(); setBusy(true); setError(""); setNotice("");
+    try {
+      const code = otp.replace(/\D/g, "");
+      if (!/^\d{8}$/.test(code)) throw new Error("Enter the complete 8-digit verification code.");
+      const { error: e } = await supabase.auth.verifyOtp({ email: email.trim().toLowerCase(), token: code, type: "email" });
+      if (e) throw e;
+      setNotice("Email verified. Checking your AASA administrator permissions…");
+    } catch (e) { setError(e instanceof Error ? e.message : "Could not verify the code."); }
+    finally { setBusy(false); }
+  }
+  async function signInWithPasskey() {
+    setPasskeyBusy(true); setError(""); setNotice("");
+    try {
+      if (!window.isSecureContext || !("PublicKeyCredential" in window)) throw new Error(passkeyCopy.unsupported);
+      const { error: passkeyError } = await supabase.auth.signInWithPasskey();
+      if (passkeyError) throw passkeyError;
+      setNotice("Passkey accepted. Checking your AASA administrator permissions…");
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not sign in with this passkey.");
+    } finally { setPasskeyBusy(false); }
+  }
+  async function registerPasskey() {
+    setPasskeyBusy(true); setError(""); setNotice("");
+    try {
+      if (!window.isSecureContext || !("PublicKeyCredential" in window)) throw new Error(passkeyCopy.unsupported);
+      const { error: passkeyError } = await supabase.auth.registerPasskey();
+      if (passkeyError) throw passkeyError;
+      const { data, error: listError } = await supabase.auth.passkey.list();
+      if (listError) throw listError;
+      setPasskeys(data ?? []);
+      setNotice(passkeyCopy.saved);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not register this passkey.");
+    } finally { setPasskeyBusy(false); }
+  }
+  async function removePasskey(passkeyId: string) {
+    if (!window.confirm(passkeyCopy.confirmRemove)) return;
+    setPasskeyBusy(true); setError(""); setNotice("");
+    try {
+      const { error: deleteError } = await supabase.auth.passkey.delete({ passkeyId });
+      if (deleteError) throw deleteError;
+      const { data, error: listError } = await supabase.auth.passkey.list();
+      if (listError) throw listError;
+      setPasskeys(data ?? []);
+      setNotice(passkeyCopy.removed);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Could not remove this passkey.");
+    } finally { setPasskeyBusy(false); }
+  }
+  async function claim() {
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const { error: e } = await supabase.rpc("claim_initial_super_admin");
+      if (e) throw e;
+      const { data, error: ue } = await supabase.auth.getUser();
+      if (ue || !data.user) throw ue ?? new Error("No authenticated account.");
+      await refresh({ id: data.user.id, email: data.user.email });
+      setNotice("Claim request completed. Role assignment was re-read from the database.");
+    } catch (e) { setError(e instanceof Error ? e.message : "The one-time claim was not completed."); }
+    finally { setBusy(false); }
+  }
+  async function logout() {
+    setBusy(true);
+    const { error: e } = await supabase.auth.signOut();
+    if (e) setError(e.message);
+    else { setAccount(null); setView("login"); setSent(false); setOtp(""); setSection("overview"); }
+    setBusy(false);
+  }
+  useEffect(() => {
+    if (!account || account.status !== "active") { setLiveMetrics({}); return; }
+    let live = true;
+    const allowed = (permissions: string[]) => (accessMode === "super_admin" && (account.roles.includes("super_admin") || account.roles.includes("platform_admin"))) || account.permissions.some(p => permissions.includes(p));
+    setMetricsLoading(true);
+    Promise.all([
+      supabase.from("aasa_members").select("id", { count: "exact", head: true }),
+      supabase.from("aasa_committee_members").select("member_id", { count: "exact", head: true }).is("left_on", null),
+      supabase.from("aasa_elections").select("id", { count: "exact", head: true }).in("status", ["nominations", "voting"]),
+      supabase.from("aasa_meetings").select("id", { count: "exact", head: true }).eq("status", "scheduled"),
+      supabase.from("aasa_finance_entries").select("id", { count: "exact", head: true }).eq("status", "pending"),
+      supabase.from("aasa_welfare_cases").select("id", { count: "exact", head: true }).in("status", ["open", "under_review", "referred"]),
+      supabase.from("aasa_documents").select("id", { count: "exact", head: true }).is("archived_at", null)
+    ]).then(([members, committees, elections, meetings, finance, welfare, documents]) => {
+      if (!live) return;
+      setLiveMetrics({ members: !allowed(["membership.read"]) || members.error ? null : members.count ?? 0, committees: !allowed(["committees.manage"]) || committees.error ? null : committees.count ?? 0, elections: !allowed(["elections.manage", "elections.results.review", "elections.vote"]) || elections.error ? null : elections.count ?? 0, meetings: !allowed(["meetings.manage"]) || meetings.error ? null : meetings.count ?? 0, finance: !allowed(["finance.records.read", "finance.records.create", "finance.transactions.approve"]) || finance.error ? null : finance.count ?? 0, welfare: !allowed(["welfare.cases.read", "welfare.cases.manage"]) || welfare.error ? null : welfare.count ?? 0, documents: !allowed(["documents.manage"]) || documents.error ? null : documents.count ?? 0 });
+      setMetricsLoading(false);
+    }).catch(() => { if (live) setMetricsLoading(false); });
+    return () => { live = false; };
+  }, [accessMode, account?.id, account?.status]);
+  const role = !hasPortalRole ? "" : accessMode === "association_admin" ? "association_admin" : account?.roles.includes("super_admin") ? "super_admin" : "platform_admin";
+  const rtl = lang === "ar";
+  const canAccessSection = (id: Section) => {
+    if (role === "super_admin") return true;
+    if (id === "overview") return Boolean(role);
+    if (id === "administration") return account?.permissions.some(p => ["platform.admins.manage","platform.health.read","platform.recovery.manage","platform.super_admin.bootstrap","system.audit.read","system.users.manage","system.roles.manage","system.settings.manage","system.settings.read"].includes(p)) ?? false;
+    const required: Record<Exclude<Section,"overview"|"administration">, string[]> = {
+      membership: ["membership.read"], id_center: ["cards.read","cards.issue","cards.revoke"], governance: ["executives.manage","committees.manage","committees.assigned.read"], communications: ["announcements.publish","announcements.read","notifications.manage","notifications.send","notifications.self.read"], complaints: ["complaints.review","complaints.manage","complaints.submit"], elections: ["elections.manage","elections.results.review","elections.vote"], meetings: ["meetings.manage","attendance.record","events.manage"], projects: ["projects.manage","projects.approve","tasks.manage"], finance: ["finance.records.read","finance.records.create","finance.transactions.approve","finance.audit.read","finance.reconcile"], payments: ["payments.read","payments.create","payments.obligations.manage","receipts.read","receipts.verify"], welfare: ["welfare.cases.read","welfare.cases.manage","welfare.cases.sensitive.read","welfare.cases.sensitive.manage"], documents: ["documents.manage","reports.read","reports.export"], alumni: ["alumni.read","alumni.manage"], chapters: ["chapters.read","chapters.manage"], dues: ["dues.read","dues.manage"], assets: ["assets.read","assets.manage"], scholarships: ["scholarships.read","scholarships.manage"], volunteers: ["volunteers.read","volunteers.manage"], partnerships: ["partnerships.read","partnerships.manage"], surveys: ["surveys.read","surveys.manage"], assembly: ["assembly.read","assembly.manage"], constitution: ["constitution.read","constitution.manage"], strategy: ["strategy.read","strategy.manage"], publications: ["publications.read","publications.manage"], annual_reports: ["annual_reports.read","annual_reports.manage"]
+    };
+    return account?.permissions.some(p => required[id as Exclude<Section,"overview"|"administration">]?.includes(p)) ?? false;
+  };
+  const visibleSections = moduleSections.filter(item => canAccessSection(item.id));
+  const roleLabel = role === "super_admin" ? copy.super : role === "platform_admin" ? copy.platform : role === "association_admin" ? portalCopy.associationRole : role.replace(/_/g, " ");
+  const label = (item: typeof moduleSections[number]) => lang === "ha" ? item.ha : lang === "ar" ? item.ar : item.en;
+  return <main className={`aasa-admin ${rtl ? "rtl" : ""} ${view === "login" && !account ? "aasa-admin-login-page" : ""}`} dir={rtl ? "rtl" : "ltr"}>
+    <header><div className="aasa-brand"><img className="aasa-brand-logo" src={import.meta.env.BASE_URL + "aasa-logo.svg"} alt="AASA crest" /><div><b>AASA</b><small>ABU-AIMAN STUDENTS' ASSOCIATION</small></div></div><div className="aasa-actions"><nav>{(["en", "ha", "ar"] as const).map(x => <button type="button" key={x} className={lang === x ? "on" : ""} onClick={() => setLang(x)}>{x === "ar" ? "عربي" : x.toUpperCase()}</button>)}</nav>{account && <button type="button" onClick={() => void logout()}>{copy.logout}</button>}</div></header>
+    <section className={`aasa-content ${view === "login" && !account ? "aasa-auth-content" : ""}`}><div className="aasa-auth-heading"><p className="aasa-kicker">العلم نور · SECURE ADMINISTRATION</p><h1>{portalTitle}</h1><p className="aasa-intro">{portalIntro}</p></div>
+      {view === "login" && !account ? <form className="aasa-panel aasa-login aasa-auth-card" onSubmit={sent ? verifyCode : sendCode}><div className="aasa-auth-card-brand"><img className="aasa-login-logo" src={import.meta.env.BASE_URL + "aasa-logo.svg"} alt="AASA association crest" /><span className="aasa-auth-card-seal">العلم نور</span></div><span className={`aasa-auth-role ${accessMode === "super_admin" ? "super" : "association"}`}>{accessMode === "super_admin" ? "SUPER ADMINISTRATOR" : "ASSOCIATION ADMINISTRATOR"}</span><h2>{portalTitle}</h2><p>{portalCopy.loginHint}</p><label htmlFor="aasa-email">{copy.email}</label><input id="aasa-email" type="email" autoComplete="email" required value={email} disabled={sent || busy} onChange={e => setEmail(e.target.value)} />{sent && <><p className="aasa-notice" role="status">{copy.linkSent}</p><label htmlFor="aasa-otp">{copy.codeLabel}</label><input id="aasa-otp" type="text" inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{8}" maxLength={8} minLength={8} required value={otp} disabled={busy} onChange={e => setOtp(e.target.value.replace(/\D/g, "").slice(0, 8))} /><button className="aasa-primary" disabled={busy || otp.length !== 8}>{busy ? copy.wait : copy.verify}</button></>}{!sent && <button className="aasa-primary" disabled={busy}>{busy ? copy.wait : copy.send}</button>}{sent && <button className="aasa-link" type="button" onClick={() => { setSent(false); setOtp(""); setNotice(""); setError(""); }}>{copy.back}</button>}<button className="aasa-secondary" type="button" disabled={busy || passkeyBusy} onClick={() => void signInWithPasskey()}>{passkeyBusy ? passkeyCopy.wait : passkeyCopy.signIn}</button><a className="aasa-link" href={accessMode === "super_admin" ? "?portal=association-admin" : "?portal=super-admin"}>{portalCopy.switchPortal}</a></form> : account ? <>{hasPortalRole && <section className="aasa-panel aasa-passkey-panel"><div><p className="aasa-kicker">ACCOUNT SECURITY · WEBAUTHN</p><h2>{passkeyCopy.title}</h2><p>{passkeyCopy.description}</p></div><button className="aasa-primary" type="button" disabled={passkeyBusy} onClick={() => void registerPasskey()}>{passkeyBusy ? passkeyCopy.wait : passkeyCopy.register}</button>{passkeys.length === 0 ? <p>{passkeyCopy.empty}</p> : <ul>{passkeys.map(passkey => <li key={passkey.id}><span><strong>{passkey.friendly_name || "Passkey"}</strong><small> · {new Date(passkey.created_at).toLocaleDateString()}</small></span><button className="aasa-link" type="button" disabled={passkeyBusy} onClick={() => void removePasskey(passkey.id)}>{passkeyCopy.remove}</button></li>)}</ul>}</section>}{portalMismatch ? <section className="aasa-panel aasa-portal-denied"><h2>{portalCopy.mismatchTitle}</h2><p>{portalCopy.mismatchText}</p><a className="aasa-link" href={accessMode === "super_admin" ? "?portal=association-admin" : "?portal=super-admin"}>{portalCopy.switchPortal}</a><button className="aasa-secondary" type="button" onClick={() => void logout()}>{copy.logout}</button></section> : !role ? <><section className="aasa-welcome"><div><p className="aasa-kicker">AUTHENTICATED ACCOUNT</p><h2>{copy.access}</h2><p>{account.email}</p></div><span className="aasa-pill">{copy.noRole}</span></section><section className="aasa-panel"><h3>{copy.noRole}</h3><p>{copy.locked}</p><p>{copy.status}: <strong>{account.status}</strong></p>{accessMode === "super_admin" && account.email.toLowerCase() === SUPER_ADMIN_EMAIL && <><p>{copy.claimHint}</p><button className="aasa-primary" disabled={busy || account.status === "suspended" || account.status === "disabled"} onClick={() => void claim()}>{busy ? copy.wait : copy.claim}</button></>}</section></> : <div className="aasa-workspace">
+        
+        <div className="aasa-workspace-main">
+          {section === "overview" && <><section className="aasa-dashboard-hero"><div className="aasa-dashboard-hero-copy"><p className="aasa-kicker">AASA · EXECUTIVE CONTROL CENTRE</p><h2>{copy.welcome}</h2><p>{copy.overviewText} One secure view of membership, governance, programmes and accountability.</p><div className="aasa-hero-meta"><span className="aasa-pill active">{roleLabel}</span><span className="aasa-hero-secure"><i/> Secure administrator session</span></div></div><div className="aasa-hero-seal"><img src={import.meta.env.BASE_URL + "aasa-logo.svg"} alt="AASA crest"/><strong>العلم نور</strong><small>ASSOCIATION ADMINISTRATION</small></div></section><div className="aasa-dashboard-section-title"><div><p className="aasa-kicker">LIVE ORGANISATION SNAPSHOT</p><h3>Association at a glance</h3></div><span>Live database counts · permission filtered</span></div><button type="button" className="aasa-membership-shortcut" onClick={() => setSection("membership")}><span className="aasa-shortcut-icon">♙</span><span><strong>{label(moduleSections.find(m => m.id === "membership")!)}</strong><small>Open member register, search and manage member records</small></span><span className="aasa-shortcut-arrow">Open register →</span></button><div className="aasa-overview-cards aasa-live-metrics"><article><span className="aasa-card-icon">♙</span><small>Member records</small><strong>{metricsLoading?"…":liveMetrics.members===null||liveMetrics.members===undefined?"—":liveMetrics.members}</strong><p>Live membership register count</p></article><article><span className="aasa-card-icon">♜</span><small>Serving committee members</small><strong>{metricsLoading?"…":liveMetrics.committees===null||liveMetrics.committees===undefined?"—":liveMetrics.committees}</strong><p>Current committee assignments</p></article><article><span className="aasa-card-icon">☑</span><small>Active elections</small><strong>{metricsLoading?"…":liveMetrics.elections===null||liveMetrics.elections===undefined?"—":liveMetrics.elections}</strong><p>Nominations or voting phase</p></article><article><span className="aasa-card-icon">▤</span><small>Scheduled events</small><strong>{metricsLoading?"…":liveMetrics.meetings===null||liveMetrics.meetings===undefined?"—":liveMetrics.meetings}</strong><p>Scheduled meetings and events</p></article><article><span className="aasa-card-icon">₦</span><small>Finance entries pending</small><strong>{metricsLoading?"…":liveMetrics.finance===null||liveMetrics.finance===undefined?"—":liveMetrics.finance}</strong><p>Awaiting independent review</p></article><article><span className="aasa-card-icon">♡</span><small>Open welfare cases</small><strong>{metricsLoading?"…":liveMetrics.welfare===null||liveMetrics.welfare===undefined?"—":liveMetrics.welfare}</strong><p>Open, under review or referred</p></article><article><span className="aasa-card-icon">▧</span><small>Active documents</small><strong>{metricsLoading?"…":liveMetrics.documents===null||liveMetrics.documents===undefined?"—":liveMetrics.documents}</strong><p>Non-archived official documents</p></article><article><span className="aasa-card-icon">◉</span><small>Account status</small><strong>{account.status}</strong><p>{account.email}</p></article></div><section className="aasa-dashboard-quick"><div className="aasa-dashboard-section-title"><div><p className="aasa-kicker">QUICK ACCESS</p><h3>Move work forward</h3></div><span>Open a secure workspace</span></div><div className="aasa-quick-grid">{visibleSections.filter(m => ["membership","id_center","governance","elections","meetings","projects","finance","payments","welfare","documents","communications","complaints"].includes(m.id)).slice(0,8).map(item => <button type="button" key={item.id} onClick={() => setSection(item.id)}><span>{item.icon}</span><strong>{label(item)}</strong><small>Open workspace <b>↗</b></small></button>)}</div></section><section className="aasa-panel aasa-module-panel"><div className="aasa-section-heading"><div><p className="aasa-kicker">WORKSPACE DIRECTORY</p><h3>{copy.moduleStatus}</h3></div></div><div className="aasa-module-list">{visibleSections.filter(m => m.id !== "overview").map(item => <button type="button" key={item.id} onClick={() => setSection(item.id)}><span className="aasa-module-icon">{item.icon}</span><span className="aasa-module-copy"><strong>{label(item)}</strong><small>{item.state === "available" ? copy.available : copy.coming}</small></span><span className={item.state === "available" ? "aasa-status-available" : "aasa-status-planned"}>{item.state === "available" ? copy.available : copy.planned}</span><span aria-hidden="true">›</span></button>)}</div></section><section className="aasa-panel"><p className="aasa-kicker">{copy.foundation}</p><h3>{copy.platformState}</h3><p>{copy.foundationText}</p></section></>}
+          {section === "elections" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">ELECTIONS · NOMINATIONS</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Manage election phases and nominations, or cast a secret ballot if your verified member account is eligible.</p></div><span className="aasa-pill active">Permission controlled</span></div>{(role === "super_admin" || account.permissions.includes("elections.manage")) ? <ElectionsModule userId={account.id} canReviewResults={role === "super_admin" || account.permissions.includes("elections.results.review")} /> : account.permissions.includes("elections.results.review") ? <ElectionResultsModule /> : <ElectionVotingModule />}</>}
+          {section === "welfare" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">WELFARE · RESTRICTED CASES</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Record and manage confidential welfare requests and cases.</p></div><span className="aasa-pill active">Connected</span></div><WelfareModule userId={account.id} /></>}
+          {section === "complaints" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">COMPLAINTS · CONFIDENTIAL REVIEW</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Review confidential complaints and appeals separately from welfare support.</p></div><span className="aasa-pill active">Restricted access</span></div><ComplaintsModule userId={account.id} lang={lang} canReview={role === "super_admin" || account.permissions.includes("complaints.review") || account.permissions.includes("complaints.manage")} /></>}
+          {section === "documents" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">DOCUMENTS · PRIVATE STORAGE</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Upload, securely open and archive official AASA documents.</p></div><span className="aasa-pill active">Connected</span></div><DocumentsModule userId={account.id} /></>}
+          {section === "meetings" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">MEETINGS · EVENTS</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Schedule, track and close official association meetings and events.</p></div><span className="aasa-pill active">Connected</span></div><MeetingsModule userId={account.id} canManageMeetings={role === "super_admin" || account.permissions.includes("meetings.manage")} canManageEvents={role === "super_admin" || account.permissions.includes("events.manage")} canRecordAttendance={role === "super_admin" || account.permissions.includes("attendance.record") || account.permissions.includes("meetings.manage")} /></>}
+          {section === "projects" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">PROJECTS · DEVELOPMENT · ACCOUNTABILITY</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Manage proposals, budgets, project teams, milestones, assigned tasks, risks and completion approvals.</p></div><span className="aasa-pill active">Connected</span></div><ProjectsModule userId={account.id} lang={lang} canManage={role === "super_admin" || account.permissions.includes("projects.manage")} canApprove={role === "super_admin" || account.permissions.includes("projects.approve")} canLinkDocs={role === "super_admin" || account.permissions.includes("documents.manage")} /></>}
+          {section === "communications" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">COMMUNICATIONS · OFFICIAL MESSAGES</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Publish announcements to all active members, executive officers or a selected committee.</p></div><span className="aasa-pill active">In-app delivery</span></div><CommunicationsModule userId={account.id} lang={lang} /></>}
+          {section === "finance" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">FINANCE · SEPARATION OF DUTIES</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Record financial activity and require independent review.</p></div><span className="aasa-pill active">Connected</span></div><FinanceModule userId={account.id} /></>}
+          {section === "payments" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">PAYMENTS · RECEIPTS · MEMBER ACCOUNTABILITY</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Track member obligations, partial and full payments, and QR-verifiable receipts independently from the Finance Ledger and Dues & Contributions.</p></div><span className="aasa-pill active">Connected</span></div><PaymentsModule userId={account.id} lang={lang} canCreate={role === "super_admin" || account.permissions.includes("payments.create")} canManageObligations={role === "super_admin" || account.permissions.includes("payments.obligations.manage")} /></>}
+          {section === "governance" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">GOVERNANCE · ACCOUNTABILITY</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Manage positions and committees without fabricated records.</p></div><span className="aasa-pill active">Connected</span></div><GovernanceModule userId={account.id} /></>}
+          {section === "membership" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">MEMBERSHIP · VERIFIED RECORDS</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Member register, review status and accountable record updates.</p></div><span className="aasa-pill active">Connected</span></div><MembershipModule userId={account.id} /></>}
+          {section === "id_center" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">IDENTITY · CARDS · VERIFICATION</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Centralised issue, print, reissue and revocation of official AASA membership identity cards.</p></div><span className="aasa-pill active">Connected</span></div><IDCenterModule lang={lang} canIssue={role === "super_admin" || account.permissions.includes("cards.issue")} canRevoke={role === "super_admin" || account.permissions.includes("cards.revoke")} /></>}
+          {section === "administration" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">ACCESS CONTROL</p><h2>{copy.administration}</h2><p>Account controls are validated by database policies and trusted functions.</p></div></div><AdminAccountsPanel currentUserId={account.id} /></>}
+          {section === "alumni" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">ALUMNI · MEMBER RELATIONS</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>Maintain verified alumni profiles linked to the original AASA membership register.</p></div><span className="aasa-pill active">Permission controlled</span></div><AlumniModule userId={account.id} lang={lang} canManage={role === "super_admin" || account.permissions.includes("alumni.manage")} canLookupMembers={role === "super_admin" || account.permissions.includes("membership.read")} /></>}
+          {section !== "overview" && section !== "administration" && moduleSections.find(m => m.id === section)?.state === "planned" && <><div className="aasa-page-heading"><div><p className="aasa-kicker">AASA MODULE</p><h2>{label(moduleSections.find(m => m.id === section)!)}</h2><p>{copy.comingText}</p></div><span className="aasa-status-planned">{copy.planned}</span></div><section className="aasa-panel aasa-coming-panel"><span className="aasa-coming-icon">{moduleSections.find(m => m.id === section)?.icon}</span><h3>{copy.coming}</h3><p>{copy.comingText}</p><button className="aasa-secondary" type="button" onClick={() => setSection("overview")}>← {copy.overview}</button></section></>}
+        </div>
+        <aside className="aasa-sidebar"><div className="aasa-sidebar-account"><span className="aasa-avatar">A</span><div><strong>{account.email}</strong><small>{roleLabel}</small></div></div><p className="aasa-nav-label">WORKSPACE</p><nav aria-label="AASA administration sections">{visibleSections.map(item => <button key={item.id} type="button" className={section === item.id ? "selected" : ""} onClick={() => setSection(item.id)}><span className="aasa-nav-icon">{item.icon}</span><span>{label(item)}</span>{item.state === "planned" && <i>•</i>}</button>)}</nav><div className="aasa-sidebar-foot"><span className="aasa-live-dot" /> {copy.status}: {account.status}</div></aside>
+      </div>}</> : null}
+      {notice && <p className="aasa-notice" role="status">{notice}</p>}{error && <p className="aasa-error" role="alert">{error}</p>}<footer>العلم نور · AASA · Secure · Accountable · Multilingual</footer>
+    </section>
+  </main>;
 }
 
-
-/* Keep the Nigerian Coat of Arms at the upper-right of the front-card header. */
-.aasa-card-front-main{grid-template-columns:26% minmax(0,1fr);gap:12px}
-.aasa-card-front-header{padding-right:9px}
-.aasa-card-national-emblem-wrap{display:flex;align-items:center;justify-content:center;flex:0 0 11mm;width:11mm;height:12mm;min-width:0;padding:0}
-.aasa-card-national-emblem{display:block;width:100%;height:100%;max-width:11mm;max-height:12mm;object-fit:contain}
-@media(max-width:700px){
-  .aasa-card-national-emblem-wrap{flex-basis:9mm;width:9mm;height:10mm}
-  .aasa-card-national-emblem{max-width:9mm;max-height:10mm}
-}
-@media print{
-  .aasa-card-front-main{grid-template-columns:26% minmax(0,1fr)!important;gap:3mm!important}
-  .aasa-card-front-header{padding-right:2mm}
-  .aasa-card-national-emblem-wrap{flex:0 0 9mm;width:9mm;height:10mm;padding:0}
-  .aasa-card-national-emblem{width:9mm;height:10mm;max-width:9mm;max-height:10mm}
-}
-
-/* Clear, touch-friendly module navigation and direct member-register entry */
-.aasa-sidebar nav button{min-height:44px;font-size:12px}
-.aasa-membership-shortcut{width:100%;display:flex;align-items:center;gap:13px;margin:0 0 16px;padding:16px 18px;border:1px solid #b9d8c2;border-radius:14px;background:linear-gradient(105deg,#eaf6ed,#fff);color:#174b37;text-align:left;cursor:pointer;box-shadow:0 6px 18px #153d2a0a}
-.aasa-membership-shortcut:focus-visible,.aasa-sidebar nav button:focus-visible{outline:3px solid #4b9468;outline-offset:2px}
-.aasa-shortcut-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:12px;background:#174b37;color:#fff;font-size:22px}
-.aasa-membership-shortcut>span:nth-child(2){display:grid;gap:5px;flex:1;min-width:0}
-.aasa-membership-shortcut strong{font-size:14px}
-.aasa-membership-shortcut small{font-size:10px;color:#6d8274}
-.aasa-shortcut-arrow{font-size:11px;font-weight:800;white-space:nowrap}
-@media(max-width:900px){.aasa-sidebar nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding:3px 2px 10px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.aasa-sidebar nav button{flex:0 0 auto;width:auto;min-width:128px;justify-content:flex-start;white-space:nowrap;border:1px solid #e2eae4;background:#fbfdfb;scroll-snap-align:start}.aasa-sidebar nav button.selected{border-color:#9fc9aa;background:#eaf4ed}.aasa-sidebar{overflow:hidden}.aasa-nav-label{margin-bottom:6px}}
-@media(max-width:560px){.aasa-membership-shortcut{padding:13px 12px;gap:9px}.aasa-shortcut-icon{flex-basis:36px;height:36px}.aasa-membership-shortcut strong{font-size:12px}.aasa-membership-shortcut small{font-size:9px}.aasa-shortcut-arrow{font-size:9px}}
-
-
-/* AASA Projects & Development workspace */
-.aasa-projects{min-width:0}
-.aasa-projects .aasa-panel{min-width:0}
-.aasa-projects .aasa-register-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px);gap:10px;margin-top:14px}
-.aasa-projects .aasa-register-filters input,.aasa-projects .aasa-register-filters select{min-width:0;width:100%;border:1px solid #dce6df;border-radius:9px;background:#fbfcfb;padding:10px 12px;font:inherit;font-size:12px;color:#263b2f}
-.aasa-project-workspace{border-color:#cbded0;box-shadow:0 12px 32px #153d2a0a}
-.aasa-project-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;margin:12px 0 16px;border-bottom:1px solid #e8eee9;-webkit-overflow-scrolling:touch}
-.aasa-project-tabs button{flex:0 0 auto;border:1px solid #dfe8e1;border-radius:9px;background:#fff;color:#5b6f62;padding:9px 12px;font-size:10px;font-weight:750;white-space:nowrap;cursor:pointer}
-.aasa-project-tabs button.selected{background:#174b37;border-color:#174b37;color:#fff}
-.aasa-project-detail{display:grid;gap:16px}
-.aasa-project-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.aasa-project-summary article{display:grid;gap:7px;min-width:0;padding:14px;border:1px solid #e4ece6;border-radius:11px;background:#f9fcf9}
-.aasa-project-summary small{font-size:9px;color:#788a7e}
-.aasa-project-summary strong{font-size:13px;color:#214a35;overflow-wrap:anywhere}
-.aasa-project-copy{padding:16px;border:1px solid #e8eee9;border-radius:11px;background:#fff}
-.aasa-project-copy h4{margin:0 0 6px;color:#24543a;font-size:11px}
-.aasa-project-copy p{margin:0 0 14px;color:#5e7165;font-size:11px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
-.aasa-project-copy p:last-child{margin-bottom:0}
-.aasa-project-review{display:grid;gap:10px;padding:16px;border:1px solid #e0e9e2;border-radius:11px;background:#f8fbf8}
-.aasa-project-review h4{margin:0;color:#24543a;font-size:12px}
-.aasa-project-review label,.aasa-inline-form label{display:grid;gap:6px;color:#52665a;font-size:10px;font-weight:750;min-width:0}
-.aasa-project-review input,.aasa-project-review textarea,.aasa-inline-form input,.aasa-inline-form select,.aasa-inline-form textarea{width:100%;min-width:0;border:1px solid #dce6df;border-radius:8px;background:#fff;color:#263b2f;padding:10px 11px;font:inherit;font-size:11px}
-.aasa-project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.aasa-inline-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin:14px 0 16px;padding:14px;border:1px solid #e7eee8;border-radius:11px;background:#fbfdfb}
-.aasa-inline-form button{min-height:38px;justify-self:start}
-.aasa-project-report-list{display:grid;gap:10px;margin-top:14px}
-.aasa-project-report-list article{padding:14px;border:1px solid #e4ece6;border-radius:10px;background:#fff}
-.aasa-project-report-list article>div{display:flex;justify-content:space-between;gap:12px;color:#24543a;font-size:11px}
-.aasa-project-report-list article>div span{font-weight:850}
-.aasa-project-report-list p{margin:8px 0 0;color:#5e7165;font-size:11px;line-height:1.7;white-space:pre-wrap}
-.aasa-projects .aasa-table select{max-width:170px;padding:7px;font-size:10px}
-.aasa-projects .aasa-table td{min-width:105px}
-.aasa-projects .aasa-table td:first-child{min-width:145px}
-.aasa-admin.rtl .aasa-project-tabs{direction:rtl}
-.aasa-admin.rtl .aasa-projects .aasa-table{text-align:right}
-@media(max-width:760px){
- .aasa-project-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
- .aasa-projects .aasa-register-filters{grid-template-columns:1fr}
+/* Premium, responsive administrator sign-in experience */
+.aasa-admin-login-page{position:relative;isolation:isolate;min-height:100vh;overflow:hidden;background:#071f18;color:#f7fbf8}
+.aasa-admin-login-page:before,.aasa-admin-login-page:after{content:"";position:fixed;z-index:-1;pointer-events:none;border-radius:50%;filter:blur(2px)}
+.aasa-admin-login-page:before{width:560px;height:560px;top:4%;left:-230px;background:radial-gradient(circle,#1b6548aa 0,transparent 68%)}
+.aasa-admin-login-page:after{width:620px;height:620px;right:-270px;bottom:-220px;background:radial-gradient(circle,#c6a24b38 0,transparent 68%)}
+.aasa-admin-login-page header{height:82px;background:#09271fdd;border-bottom:1px solid #ffffff18;color:#fff;backdrop-filter:blur(18px)}
+.aasa-admin-login-page .aasa-brand b{color:#fff;font:800 20px Manrope,sans-serif;letter-spacing:.16em}
+.aasa-admin-login-page .aasa-brand small{color:#a9c5b6;letter-spacing:.12em}
+.aasa-admin-login-page .aasa-actions nav{border-color:#ffffff24;background:#ffffff08}
+.aasa-admin-login-page .aasa-actions button{color:#c5d8ce}
+.aasa-admin-login-page .aasa-actions button.on{background:#e8f2e9;color:#174a36}
+.aasa-admin-login-page .aasa-content{width:min(1240px,100%);min-height:calc(100vh - 82px);padding:clamp(48px,8vh,92px) clamp(20px,5vw,70px) 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(390px,.92fr);align-items:center;gap:clamp(38px,7vw,100px)}
+.aasa-admin-login-page .aasa-auth-heading{max-width:550px;align-self:center}
+.aasa-admin-login-page .aasa-auth-heading .aasa-kicker{color:#d5bd75;font-size:10px;letter-spacing:.22em}
+.aasa-admin-login-page .aasa-auth-heading h1{font:800 clamp(39px,5.2vw,66px)/1.05 Manrope,'Noto Sans Arabic',sans-serif;letter-spacing:-.055em;color:#fff;margin:22px 0 18px}
+.aasa-admin-login-page .aasa-auth-heading .aasa-intro{max-width:470px;color:#c1d4ca;font-size:15px;line-height:1.95}
+.aasa-auth-feature-list{display:grid;gap:17px;margin-top:42px}
+.aasa-auth-feature-list span{display:flex;align-items:center;gap:16px;color:#e1ece5;font-size:12px;letter-spacing:.02em}
+.aasa-auth-feature-list b{display:grid;place-items:center;width:34px;height:34px;border:1px solid #d5bd7555;border-radius:11px;color:#e1c875;font:700 10px Manrope,sans-serif}
+.aasa-admin-login-page .aasa-login{width:100%;max-width:510px;margin:0 auto;padding:clamp(27px,4vw,46px);border:1px solid #ffffffb8;border-radius:26px;background:linear-gradient(145deg,#fff 0%,#f8fbf8 100%);box-shadow:0 35px 100px #020d0980,0 2px 0 #ffffff inset;color:#183b2b}
+.aasa-admin-login-page .aasa-auth-card-brand{margin-bottom:22px}
+.aasa-admin-login-page .aasa-login-logo{width:104px;height:104px;margin:0 auto 8px;filter:drop-shadow(0 7px 12px #143b2518)}
+.aasa-admin-login-page .aasa-auth-card-seal{display:block;text-align:center;color:#987b39;font:700 18px 'Noto Sans Arabic',serif}
+.aasa-admin-login-page .aasa-auth-role{display:table;margin:18px auto 17px;padding:10px 16px;border:1px solid #d5e7da;border-radius:99px;background:#edf6ef;color:#286447;font-size:9px;font-weight:900;letter-spacing:.16em}
+.aasa-admin-login-page .aasa-auth-role.super{border-color:#e6d7a8;background:#fbf6e7;color:#876b2e}
+.aasa-admin-login-page .aasa-login h2{text-align:center;color:#173b2b;font:800 clamp(23px,3vw,29px)/1.2 Manrope,'Noto Sans Arabic',sans-serif;letter-spacing:-.035em;margin:8px 0 10px}
+.aasa-admin-login-page .aasa-login>p:not(.aasa-notice){max-width:370px;margin:0 auto 25px;text-align:center;color:#738379;font-size:12px;line-height:1.9}
+.aasa-admin-login-page .aasa-login label{display:block;margin:16px 0 8px;color:#405b4b;font-size:11px;font-weight:800}
+.aasa-admin-login-page .aasa-login input{min-height:54px;padding:14px 15px;border:1px solid #dce7df;border-radius:12px;background:#fff;font-size:14px;transition:border-color .18s,box-shadow .18s}
+.aasa-admin-login-page .aasa-login input:focus{outline:0;border-color:#4c8967;box-shadow:0 0 0 4px #2b704a18}
+.aasa-admin-login-page .aasa-primary{min-height:55px;margin-top:17px;border-radius:12px;background:linear-gradient(110deg,#164b37,#226849);box-shadow:0 9px 22px #174b3725;font-size:12px;letter-spacing:.01em;transition:transform .18s,box-shadow .18s}
+.aasa-admin-login-page .aasa-primary:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 13px 27px #174b3735}
+.aasa-admin-login-page .aasa-secondary{width:100%;min-height:52px;margin-top:12px;border-radius:12px;background:#f5f8f5;border-color:#dce7df;color:#285b40;font-size:12px}
+.aasa-admin-login-page .aasa-login .aasa-link{color:#35664b;font-size:11px;text-align:center;text-decoration:none}
+.aasa-admin-login-page .aasa-login .aasa-link:hover{text-decoration:underline}
+.aasa-auth-assurance{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;border-top:1px solid #e7eee8;margin-top:23px;padding-top:17px}
+.aasa-auth-assurance span{color:#718378;font-size:9px;font-weight:700}
+.aasa-admin-login-page .aasa-content footer{grid-column:1/-1;padding:12px 0 0;color:#9ab4a6;font-size:9px;letter-spacing:.13em}
+.aasa-admin-login-page .aasa-notice{margin-top:14px}
+.aasa-admin-login-page .aasa-error{margin-top:14px}
+.aasa-admin-login-page.rtl .aasa-auth-heading{text-align:right}
+.aasa-admin-login-page.rtl .aasa-auth-feature-list span{flex-direction:row}
+.aasa-admin-login-page.rtl .aasa-login{text-align:right}
+@media(max-width:820px){
+ .aasa-admin-login-page .aasa-content{grid-template-columns:minmax(0,1fr);gap:30px;max-width:680px;padding-top:48px}
+ .aasa-admin-login-page .aasa-auth-heading{text-align:center;margin:0 auto}
+ .aasa-admin-login-page .aasa-auth-heading .aasa-intro{margin-left:auto;margin-right:auto}
+ .aasa-auth-feature-list{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin-top:23px}
+ .aasa-auth-feature-list span{font-size:10px;gap:8px}
+ .aasa-auth-feature-list b{width:27px;height:27px;border-radius:8px}
+ .aasa-admin-login-page .aasa-login{max-width:520px}
 }
 @media(max-width:560px){
- .aasa-inline-form{grid-template-columns:1fr;padding:11px}
- .aasa-project-summary{gap:7px}
- .aasa-project-summary article{padding:11px}
- .aasa-project-summary strong{font-size:11px}
- .aasa-project-review{padding:12px}
- .aasa-project-actions{align-items:stretch}
- .aasa-project-actions button{flex:1}
- .aasa-project-tabs button{padding:8px 10px}
+ .aasa-admin-login-page header{height:68px;padding:0 14px}
+ .aasa-admin-login-page .aasa-content{padding:34px 15px 18px;gap:23px}
+ .aasa-admin-login-page .aasa-auth-heading h1{font-size:clamp(34px,9vw,44px);margin:14px 0 10px}
+ .aasa-admin-login-page .aasa-auth-heading .aasa-intro{font-size:12px;line-height:1.75}
+ .aasa-auth-feature-list{gap:8px;margin-top:17px}
+ .aasa-auth-feature-list span{font-size:9px}
+ .aasa-auth-feature-list b{width:24px;height:24px;font-size:8px}
+ .aasa-admin-login-page .aasa-login{padding:25px 20px;border-radius:21px}
+ .aasa-admin-login-page .aasa-login-logo{width:88px;height:88px}
+ .aasa-admin-login-page .aasa-login>p:not(.aasa-notice){font-size:11px;margin-bottom:19px}
+ .aasa-admin-login-page .aasa-login input{min-height:51px}
+ .aasa-auth-assurance{gap:8px 13px}
+ .aasa-auth-assurance span{font-size:8px}
 }
-
-
-/* QR scan reliability: preserve a full four-module quiet zone and a larger physical scan target. */
-.aasa-card-back-main{grid-template-columns:34% minmax(0,1fr)!important;gap:8px}
-.aasa-card-verification .aasa-card-qr-frame{width:100%;max-width:160px;padding:5px}
-.aasa-card-sheet .aasa-card-qr{width:100%;height:100%;image-rendering:auto}
-@media(max-width:700px){
-  .aasa-card-back-main{grid-template-columns:34% minmax(0,1fr)!important;gap:8px}
-  .aasa-card-verification .aasa-card-qr-frame{max-width:160px}
-}
-@media print{
-  .aasa-card-back-main{grid-template-columns:34% minmax(0,1fr)!important;gap:2mm!important;padding:1.5mm 2.5mm!important}
-  .aasa-card-verification .aasa-card-qr-frame{width:24mm;max-width:24mm;padding:1mm}
-  .aasa-card-sheet .aasa-card-qr{width:100%;height:100%}
-}
-
-/* Public AASA QR membership verification */
-.aasa-verify-page{min-height:100vh;background:#f3f7f4;color:#193b2b}
-.aasa-verify-page>header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(20px,calc((100% - 1080px)/2));background:#103b2b;color:#fff}
-.aasa-verify-page .aasa-brand{display:flex;align-items:center;gap:10px}
-.aasa-verify-crest{width:42px;height:42px;object-fit:contain;border-radius:50%;background:#fff;padding:2px}
-.aasa-verify-page .aasa-brand>div{display:grid;gap:3px}
-.aasa-verify-page .aasa-brand small{font-size:9px;letter-spacing:.06em;color:#d9e8dc}
-.aasa-verify-page>header>span{font-size:11px;font-weight:800;color:#e9d28d}
-.aasa-verify-page .aasa-content{width:min(100% - 28px,780px);margin:28px auto;padding:0}
-.aasa-verify-card{padding:clamp(18px,4vw,32px);border:1px solid #dce8df;border-radius:18px;box-shadow:0 16px 44px #123b2910}
-.aasa-verify-card h1{margin:5px 0 20px;color:#173f2c;font-size:clamp(22px,4vw,30px);line-height:1.2}
-.aasa-verify-status{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #b9ddc4;border-radius:12px;background:#eef8f0;color:#175b35}
-.aasa-verify-status>span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#1b7b43;color:#fff;font-weight:900}
-.aasa-verify-status>div{display:grid;gap:3px}.aasa-verify-status small{font-size:10px;color:#52735d}
-.aasa-verify-profile{display:flex;align-items:center;gap:18px;margin:22px 0;padding:18px;border:1px solid #e3ebe5;border-radius:14px;background:#fbfdfb}
-.aasa-verify-profile>img,.aasa-verify-no-photo{width:104px;height:124px;flex:0 0 104px;object-fit:cover;border:2px solid #d7bd72;border-radius:9px;background:#edf3ee}
-.aasa-verify-no-photo{display:grid;place-items:center;padding:8px;text-align:center;color:#74877a;font-size:10px}
-.aasa-verify-profile>div{min-width:0}.aasa-verify-profile small,.aasa-verify-summary small{display:block;margin-bottom:6px;color:#8c743e;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
-.aasa-verify-profile h2{margin:0 0 7px;color:#183e2c;font-size:clamp(18px,3vw,24px);overflow-wrap:anywhere}.aasa-verify-profile p{margin:0;color:#477052;font-size:12px;font-weight:850}
-.aasa-verify-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.aasa-verify-summary>div{min-width:0;padding:13px;border:1px solid #e3ebe5;border-radius:10px;background:#fff}.aasa-verify-summary strong{display:block;color:#254b34;font-size:11px;overflow-wrap:anywhere}
-.aasa-verify-details{margin-top:24px;padding-top:20px;border-top:1px solid #e5ece6}.aasa-verify-details h2{margin:0 0 12px;color:#174a32;font-size:13px;letter-spacing:.08em}
-.aasa-verify-details dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
-.aasa-verify-details dl>div{min-width:0;padding:11px 12px;border:1px solid #e7eee8;border-radius:9px;background:#fbfdfb}
-.aasa-verify-details dt{margin-bottom:5px;color:#8a7445;font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.04em}
-.aasa-verify-details dd{margin:0;color:#294b36;font-size:12px;font-weight:700;overflow-wrap:anywhere;white-space:pre-wrap}
-.aasa-verify-details dl>div:last-child{grid-column:1/-1}
-.aasa-verify-consent{margin-top:20px;padding:14px;border:1px solid #eadfbf;border-radius:10px;background:#fffaf0;color:#715c2d;font-size:11px;line-height:1.7}
-.aasa-verify-card>.aasa-muted{margin-top:18px;font-size:10px;line-height:1.7}
-@media(max-width:560px){.aasa-verify-page>header{padding:13px 16px}.aasa-verify-page .aasa-brand small{font-size:8px}.aasa-verify-page .aasa-content{margin:16px auto}.aasa-verify-profile{gap:12px;padding:12px}.aasa-verify-profile>img,.aasa-verify-no-photo{width:84px;height:104px;flex-basis:84px}.aasa-verify-summary{grid-template-columns:1fr}.aasa-verify-details dl{grid-template-columns:1fr}.aasa-verify-details dl>div:last-child{grid-column:auto}}
-
-/* AASA Pro Max executive dashboard */
-.aasa-dashboard-hero{position:relative;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:220px;margin:2px 0 24px;padding:clamp(22px,3vw,36px);overflow:hidden;border:1px solid #235a40;border-radius:22px;background:radial-gradient(ellipse at 78% 12%,#367957 0,transparent 36%),radial-gradient(ellipse at 12% 110%,#244f3b 0,transparent 42%),linear-gradient(115deg,#0d3024,#174b36 58%,#1c6043);color:#fff;box-shadow:0 18px 42px #123b291f}
-.aasa-dashboard-hero:after{content:"";position:absolute;width:300px;height:300px;right:18%;top:-205px;border:1px solid #ffffff13;border-radius:50%;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff06;pointer-events:none}
-.aasa-dashboard-hero-copy{position:relative;z-index:1;max-width:650px}
-.aasa-dashboard-hero .aasa-kicker{color:#c0dfc9}
-.aasa-dashboard-hero h2{margin:8px 0 10px;font:800 clamp(27px,3.5vw,38px)/1.12 Manrope,sans-serif;letter-spacing:-.045em;color:#fff}
-.aasa-dashboard-hero-copy>p:not(.aasa-kicker){max-width:560px;margin:0;color:#d4e6da;font-size:12px;line-height:1.85}
-.aasa-hero-meta{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:20px}
-.aasa-dashboard-hero .aasa-pill.active{border-color:#a8d5b5;background:#e8f8ed;color:#205e3c}
-.aasa-hero-secure{display:inline-flex;align-items:center;gap:7px;color:#d6e8db;font-size:10px;font-weight:700}
-.aasa-hero-secure i{width:7px;height:7px;border-radius:50%;background:#8ee0a8;box-shadow:0 0 0 4px #8ee0a81d}
-.aasa-hero-seal{position:relative;z-index:1;flex:0 0 155px;display:grid;justify-items:center;gap:8px;padding:15px;border:1px solid #ffffff32;border-radius:17px;background:#ffffff0c;backdrop-filter:blur(8px)}
-.aasa-hero-seal img{width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 6px 12px #061b1280)}
-.aasa-hero-seal strong{color:#f0d995;font:800 16px Manrope,serif}
-.aasa-hero-seal small{color:#c8ddd0;font-size:7px;font-weight:800;letter-spacing:.13em;text-align:center}
-.aasa-dashboard-section-title{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:20px 0 12px}
-.aasa-dashboard-section-title h3{margin:4px 0 0;color:#1c3d2b;font:800 17px Manrope,sans-serif;letter-spacing:-.025em}
-.aasa-dashboard-section-title>span{color:#8a998f;font-size:9px;text-align:right}
-.aasa-dashboard-hero+.aasa-dashboard-section-title{margin-top:0}
-.aasa-live-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.aasa-live-metrics article{position:relative;min-height:150px;padding:17px;border-radius:15px;transition:transform .18s ease,box-shadow .18s ease}
-.aasa-live-metrics article:hover{transform:translateY(-2px);box-shadow:0 13px 28px #153d2a10}
-.aasa-live-metrics article strong{font-size:29px;letter-spacing:-.05em;color:#173f2d}
-.aasa-live-metrics article small{font-weight:750}
-.aasa-live-metrics article p{padding-top:8px;border-top:1px solid #edf2ee}
-.aasa-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.aasa-quick-grid button{display:grid;justify-items:start;gap:9px;min-width:0;min-height:116px;padding:15px;border:1px solid #e0e9e2;border-radius:13px;background:linear-gradient(145deg,#fff,#f8fbf8);color:#244532;text-align:left;cursor:pointer;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.aasa-quick-grid button:hover{transform:translateY(-2px);border-color:#b7d5bf;box-shadow:0 10px 24px #153d2a0d}
-.aasa-quick-grid button>span{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#eaf4ed;color:#236344;font-size:17px}
-.aasa-quick-grid button>strong{font-size:11px;line-height:1.4}
-.aasa-quick-grid button>small{display:flex;justify-content:space-between;gap:10px;width:100%;margin-top:auto;color:#89988e;font-size:9px}
-.aasa-quick-grid button>small b{color:#397654;font-size:12px}
-.aasa-dashboard-quick{margin:22px 0}
-.aasa-membership-shortcut{margin-top:4px}
-.aasa-admin.rtl .aasa-dashboard-hero,.aasa-admin.rtl .aasa-quick-grid button{text-align:right}
-.aasa-admin.rtl .aasa-quick-grid button{justify-items:stretch}
-@media(max-width:1050px){.aasa-live-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.aasa-quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.aasa-dashboard-hero{min-height:0;padding:22px;gap:12px}.aasa-hero-seal{flex-basis:105px;padding:10px}.aasa-hero-seal img{width:62px;height:62px}.aasa-hero-seal strong{font-size:13px}.aasa-live-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.aasa-live-metrics article{min-height:135px;padding:14px}.aasa-live-metrics article strong{font-size:25px}.aasa-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:460px){.aasa-dashboard-hero{align-items:flex-start}.aasa-hero-seal{flex-basis:78px;padding:7px;gap:5px}.aasa-hero-seal img{width:48px;height:48px}.aasa-hero-seal small{font-size:6px}.aasa-hero-seal strong{font-size:11px}.aasa-hero-meta{gap:8px}.aasa-hero-secure{font-size:9px}.aasa-dashboard-section-title{align-items:flex-start;flex-direction:column}.aasa-dashboard-section-title>span{text-align:left}.aasa-live-metrics{gap:8px}.aasa-live-metrics article{min-height:130px;padding:12px}.aasa-live-metrics article strong{font-size:23px}.aasa-quick-grid{gap:8px}.aasa-quick-grid button{min-height:108px;padding:12px}}
-@media(prefers-reduced-motion:reduce){.aasa-live-metrics article,.aasa-quick-grid button{transition:none}.aasa-live-metrics article:hover,.aasa-quick-grid button:hover{transform:none}}
-
-
-/* Navigation placement: dashboard content first, full-width workspace menu underneath. */
-.aasa-workspace{display:flex!important;flex-direction:column;gap:20px;margin-top:22px}
-.aasa-workspace-main{order:0;width:100%}
-.aasa-sidebar{order:1;position:static!important;width:100%;padding:16px 18px}
-.aasa-sidebar-account{padding:2px 4px 13px}
-.aasa-sidebar nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.aasa-sidebar nav button{min-width:0;min-height:46px;padding:10px 12px;border:1px solid #e5ece7;background:#fbfdfb}
-.aasa-sidebar nav button.selected{border-color:#a8cbb1;background:#eaf4ed}
-.aasa-sidebar-foot{margin-top:12px;padding-top:11px}
-@media(max-width:900px){
- .aasa-sidebar nav{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;padding:4px 0}
- .aasa-sidebar nav button{width:100%;min-width:0;white-space:normal;justify-content:flex-start}
-}
-@media(max-width:560px){
- .aasa-sidebar{padding:13px 11px}
- .aasa-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
- .aasa-sidebar nav button{min-height:48px;padding:9px 8px;font-size:10px;gap:7px}
- .aasa-nav-icon{width:17px;flex:0 0 17px}
-}
-
-/* Alumni Management Centre – phase 1 dashboard, directory and verification workspace. */
-.aasa-alumni-year-list{display:grid;gap:12px;margin:14px 0 4px}
-.aasa-alumni-year-row{display:grid;grid-template-columns:58px minmax(0,1fr) 28px;align-items:center;gap:12px;color:#365244;font-size:12px}
-.aasa-alumni-year-row>span{font-weight:800}
-.aasa-alumni-year-row>strong{text-align:right;color:#244b35}
-.aasa-alumni-year-track{height:10px;overflow:hidden;border-radius:99px;background:#edf3ee}
-.aasa-alumni-year-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#276b48,#78ad83)}
-.aasa-alumni-review-card{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 0;border-bottom:1px solid #e8eee9}
-.aasa-alumni-review-card>div:first-child{min-width:0}
-.aasa-alumni-review-card strong,.aasa-alumni-review-card small{display:block}
-.aasa-alumni-review-card small{margin-top:5px;color:#718176;font-size:11px}
-.aasa-alumni-review-card p{margin:8px 0;color:#52665a;font-size:12px;overflow-wrap:anywhere}
-.aasa-alumni-profile{position:relative;margin-top:18px;border:1px solid #bdd5c3;box-shadow:0 14px 32px #163c2812}
-.aasa-alumni-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
-.aasa-alumni-profile-grid>div{display:grid;gap:6px;min-width:0;padding:12px;border:1px solid #e7eee8;border-radius:10px;background:#fbfdfb}
-.aasa-alumni-profile-grid small{color:#75867a;font-size:10px;font-weight:700}
-.aasa-alumni-profile-grid strong{color:#244b35;font-size:12px;overflow-wrap:anywhere}
-.aasa-register-filters select{min-width:150px;padding:11px;border:1px solid #dce7de;border-radius:10px;background:#fff;color:#284936}
-.aasa-alumni-profile .aasa-section-heading{align-items:center}
-@media(max-width:700px){
- .aasa-alumni-review-card{align-items:flex-start;flex-direction:column}
- .aasa-alumni-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .aasa-register-filters select{width:100%}
-}
-@media(max-width:420px){.aasa-alumni-profile-grid{grid-template-columns:1fr}.aasa-alumni-year-row{grid-template-columns:48px minmax(0,1fr) 22px;gap:8px}}
-
-/* Alumni Management Centre operations workspaces */
-.aasa-alumni-ops-tabs{display:flex;gap:7px;flex-wrap:wrap;padding:8px;border:1px solid #e3ebe5;border-radius:12px;background:#fff}
-.aasa-alumni-ops-tabs button{border:1px solid transparent;border-radius:8px;background:transparent;color:#607368;padding:10px 13px;font-size:10px;font-weight:800;cursor:pointer}
-.aasa-alumni-ops-tabs button.selected{background:#eaf4ed;border-color:#d3e5d8;color:#1c5a3d}
-.aasa-alumni-operations .aasa-panel h3{margin:18px 0 10px;color:#234b35}
-.aasa-alumni-operations .aasa-panel h3:first-child{margin-top:0}
-.aasa-alumni-operations .aasa-checkbox-line{display:flex!important;align-items:center;gap:9px;min-height:42px}
-.aasa-alumni-operations .aasa-checkbox-line input{width:17px;min-height:17px;accent-color:#1b6245}
-.aasa-alumni-operations .aasa-table select{max-width:150px}
-.aasa-alumni-operations .aasa-table .aasa-link{white-space:nowrap}
-.aasa-alumni-operations .aasa-member-form .aasa-full-span{grid-column:1/-1}
-@media(max-width:620px){.aasa-alumni-ops-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.aasa-alumni-ops-tabs button{padding:11px 7px}.aasa-alumni-operations .aasa-member-form .aasa-full-span{grid-column:auto}}
-
-
-/* Separate AASA administrator entry portals */
-.aasa-portal-select .aasa-content{width:min(900px,100%);padding-top:clamp(34px,7vh,76px)}
-.aasa-portal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0 22px}
-.aasa-portal-card{display:flex;min-width:0;min-height:270px;flex-direction:column;align-items:flex-start;padding:clamp(20px,3vw,30px);border:1px solid #dce8df;border-radius:18px;background:linear-gradient(150deg,#fff,#f7faf7);color:#20352a;text-decoration:none;box-shadow:0 12px 34px #153d2a0a;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
-.aasa-portal-card:hover,.aasa-portal-card:focus-visible{transform:translateY(-3px);border-color:#86ae94;box-shadow:0 18px 42px #153d2a16;outline:none}
-.aasa-portal-card .aasa-portal-icon{display:grid;width:48px;height:48px;place-items:center;margin-bottom:22px;border-radius:14px;background:#e8f2eb;color:#1c6845;font-size:25px}
-.aasa-portal-card>small{color:#6d927b;font-size:9px;font-weight:850;letter-spacing:.13em}
-.aasa-portal-card h2{margin:9px 0 8px;color:#183e2c;font:800 clamp(20px,3vw,25px) Manrope,sans-serif}
-.aasa-portal-card p{margin:0 0 24px;color:#728278;font-size:12px;line-height:1.8}
-.aasa-portal-card>strong{display:flex;align-items:center;gap:8px;margin-top:auto;color:#1c6845;font-size:11px}
-.aasa-portal-association .aasa-portal-icon{background:#edf1f8;color:#345c89}
-.aasa-portal-association>strong{color:#345c89}
-.aasa-portal-denied .aasa-secondary{margin-top:12px}
-.aasa-portal-denied .aasa-link{display:inline-block;margin:8px 0}
-@media(max-width:650px){.aasa-portal-grid{grid-template-columns:1fr;gap:13px;margin-top:22px}.aasa-portal-card{min-height:220px}.aasa-portal-card .aasa-portal-icon{margin-bottom:15px}}
-
-.aasa-portal-member{text-align:center;color:#77877d;font-size:11px;margin:8px 0 26px}
-.aasa-portal-member a{color:#1c6845;font-weight:800;text-decoration:underline;text-underline-offset:3px;margin-inline-start:5px}
-
-
-/* AASA login experience refresh — isolated to entry and authentication screens */
-.aasa-login-home{min-height:100vh;background:radial-gradient(ellipse at 14% 10%,#285b43 0,transparent 32%),linear-gradient(135deg,#0d2c22 0%,#123d2e 48%,#0b241d 100%);color:#f4f8f4}
-.aasa-login-home header{height:82px;background:transparent;border-bottom:1px solid #ffffff1c;color:#fff}
-.aasa-login-home .aasa-brand b{color:#fff;font-size:17px}
-.aasa-login-home .aasa-brand small{color:#b5cbbd}
-.aasa-login-home .aasa-actions nav{border-color:#ffffff30;background:#ffffff0b}
-.aasa-login-home .aasa-actions button{color:#d4e3d8}
-.aasa-login-home .aasa-actions button.on{background:#f0f6f1;color:#174531}
-.aasa-login-home-content{width:min(1180px,100%);padding:clamp(34px,7vh,78px) 24px 24px}
-.aasa-login-welcome{text-align:center;position:relative;isolation:isolate;overflow:hidden;padding:12px 16px 30px}
-.aasa-login-welcome>img{width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 12px 25px #0005);margin-bottom:14px}
-.aasa-login-welcome .aasa-kicker{color:#c4d9c9}
-.aasa-login-welcome h1{margin:10px 0 12px;color:#fff;font:800 clamp(34px,5vw,52px)/1.1 Manrope,sans-serif;letter-spacing:-.045em}
-.aasa-login-welcome .aasa-intro{max-width:570px;margin:0 auto;color:#d3e1d7;font-size:14px}
-.aasa-login-orbit{position:absolute;z-index:-1;border:1px solid #ffffff12;border-radius:50%;pointer-events:none}
-.aasa-login-orbit-one{width:280px;height:280px;top:-110px;left:calc(50% - 140px)}
-.aasa-login-orbit-two{width:390px;height:390px;top:-165px;left:calc(50% - 195px)}
-.aasa-login-secure{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:9px 14px;border:1px solid #ffffff25;border-radius:99px;background:#ffffff0b;color:#e1ece4;font-size:11px}
-.aasa-login-secure span{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#c6e4ce;color:#174b35;font-weight:900}
-.aasa-login-choice{max-width:850px;margin:0 auto;padding:26px;border:1px solid #ffffff22;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ffffff08);box-shadow:0 24px 70px #061b1480;backdrop-filter:blur(14px)}
-.aasa-login-section-label{text-align:center;color:#d8e6dc;font-size:12px;font-weight:800;letter-spacing:.03em;margin:0 0 18px}
-.aasa-login-home .aasa-portal-grid{margin:0;gap:14px}
-.aasa-login-home .aasa-portal-card{min-height:218px;border-color:#e4eee7;background:linear-gradient(150deg,#fff,#f1f7f2);padding:23px}
-.aasa-login-home .aasa-portal-card:hover{transform:translateY(-4px);box-shadow:0 20px 45px #0003}
-.aasa-login-home .aasa-portal-card h2{font-size:23px}
-.aasa-login-home .aasa-portal-card p{font-size:12px}
-.aasa-login-home .aasa-portal-icon{width:43px;height:43px;margin-bottom:15px}
-.aasa-login-home .aasa-portal-member{color:#d8e5dc;margin:22px 0 0}
-.aasa-login-home .aasa-portal-member a{color:#fff}
-.aasa-login-home footer{color:#afc5b6;padding:25px 0 8px}
-.aasa-admin-login-page{background:radial-gradient(ellipse at 12% 10%,#24553e 0,transparent 33%),linear-gradient(135deg,#0d2c22,#123d2e 52%,#0b241d);color:#f5f8f5}
-.aasa-admin-login-page header{background:transparent;border-color:#ffffff20;color:#fff}
-.aasa-admin-login-page .aasa-brand b{color:#fff}
-.aasa-admin-login-page .aasa-brand small{color:#b5cbbd}
-.aasa-admin-login-page .aasa-actions nav{border-color:#ffffff30;background:#ffffff0b}
-.aasa-admin-login-page .aasa-actions button{color:#d4e3d8}
-.aasa-admin-login-page .aasa-actions button.on{background:#f0f6f1;color:#174531}
-.aasa-admin-login-page .aasa-auth-content{width:min(1040px,100%);padding:clamp(34px,7vh,76px) 22px 30px}
-.aasa-auth-heading{text-align:center;margin-bottom:24px}
-.aasa-auth-heading .aasa-kicker{color:#c4d9c9}
-.aasa-auth-heading h1{color:#fff;font-size:clamp(29px,4vw,40px)}
-.aasa-auth-heading .aasa-intro{color:#d3e1d7;font-size:13px}
-.aasa-auth-card{max-width:490px;margin:0 auto;padding:30px clamp(22px,5vw,40px);border:1px solid #e7eee8;border-radius:22px;box-shadow:0 28px 75px #061b1480}
-.aasa-auth-card-brand{text-align:center}
-.aasa-auth-card .aasa-login-logo{width:76px;height:76px;margin:0 auto 5px}
-.aasa-auth-card-seal{display:block;color:#a17c3d;font-family:serif;font-size:15px;font-weight:800}
-.aasa-auth-role{display:block;width:max-content;max-width:100%;margin:15px auto 4px;padding:7px 11px;border-radius:99px;background:#edf5ef;color:#286344;font-size:9px;font-weight:900;letter-spacing:.1em;text-align:center}
-.aasa-auth-role.association{background:#edf2f8;color:#355b86}
-.aasa-auth-card h2{text-align:center;margin:10px 0 7px;font-size:23px}
-.aasa-auth-card>p{text-align:center;margin:0 0 20px}
-.aasa-auth-card label{margin-top:5px;font-size:11px}
-.aasa-auth-card input{min-height:49px;border-radius:11px;font-size:14px}
-.aasa-auth-card .aasa-primary{min-height:48px;border-radius:11px;font-size:12px}
-.aasa-auth-card .aasa-secondary{min-height:46px;width:100%;margin-top:10px;border-radius:11px;background:#f6f9f6}
-.aasa-auth-card>.aasa-link{text-align:center;text-decoration:none}
-.aasa-admin-login-page .aasa-content footer{color:#b4c8ba}
-.aasa-admin-login-page .aasa-notice,.aasa-admin-login-page .aasa-error{color:initial}
-@media(max-width:650px){
- .aasa-login-home header,.aasa-admin-login-page header{height:68px;padding:0 14px}
- .aasa-login-home-content{padding:32px 13px 18px}
- .aasa-login-welcome{padding:8px 6px 24px}
- .aasa-login-welcome>img{width:82px;height:82px}
- .aasa-login-welcome h1{font-size:34px}
- .aasa-login-welcome .aasa-intro{font-size:12px}
- .aasa-login-choice{padding:15px;border-radius:17px}
- .aasa-login-home .aasa-portal-grid{grid-template-columns:1fr}
- .aasa-login-home .aasa-portal-card{min-height:190px;padding:19px}
- .aasa-admin-login-page .aasa-auth-content{padding:34px 13px 20px}
- .aasa-auth-card{padding:23px 19px}
-}
-@media(prefers-reduced-motion:reduce){.aasa-login-home .aasa-portal-card{transition:none}}
-
-
-/* Three equal AASA access portals */
-.aasa-login-home .aasa-portal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.aasa-login-home .aasa-portal-member-card .aasa-portal-icon{background:#f3f0e7;color:#86662d}
-.aasa-login-home .aasa-portal-member-card>strong{color:#86662d}
-@media(max-width:850px){.aasa-login-home .aasa-portal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:650px){.aasa-login-home .aasa-portal-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.aasa-admin-login-page *{transition:none!important}}
