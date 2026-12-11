@@ -119,3 +119,70 @@
  .aasa-admin .aasa-passkey-panel li{align-items:flex-start;flex-direction:column}
 }
 @media(max-width:380px){.aasa-admin .aasa-quick-grid{grid-template-columns:1fr}.aasa-admin .aasa-dashboard-hero{grid-template-columns:minmax(0,1fr) 62px}.aasa-admin .aasa-hero-seal img{width:60px;height:60px}}
+
+
+/* Responsive dashboard layout hardening — AASA admin workspace */
+.aasa-admin .aasa-workspace,
+.aasa-admin .aasa-workspace-main,
+.aasa-admin .aasa-sidebar,
+.aasa-admin .aasa-dashboard-quick,
+.aasa-admin .aasa-module-panel { min-width:0; }
+.aasa-admin .aasa-sidebar nav { display:grid; gap:5px; }
+.aasa-admin .aasa-sidebar nav button {
+  display:flex; align-items:center; gap:10px; width:100%; min-height:40px;
+  padding:9px 11px; border:1px solid transparent; border-radius:9px;
+  background:transparent; color:#40594b; text-align:left; font-family:inherit; font-size:12px; font-weight:600; line-height:1.4;
+}
+.aasa-admin .aasa-sidebar nav button:hover,
+.aasa-admin .aasa-sidebar nav button.selected { background:#edf5ef; border-color:#dce9df; color:#14563b; }
+.aasa-admin .aasa-sidebar nav button .aasa-nav-icon { flex:0 0 20px; text-align:center; }
+.aasa-admin .aasa-sidebar nav button>span:nth-child(2) { flex:1; min-width:0; overflow-wrap:anywhere; }
+.aasa-admin .aasa-sidebar nav button i { flex:0 0 auto; margin-left:auto; }
+.aasa-admin .aasa-quick-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.aasa-admin .aasa-quick-grid button {
+  display:grid; grid-template-columns:30px minmax(0,1fr); grid-template-rows:auto auto;
+  align-items:center; gap:5px 10px; min-width:0; min-height:76px; padding:12px;
+  border:1px solid var(--aasa-line); border-radius:11px; background:#fff;
+  color:var(--aasa-ink); text-align:left;
+}
+.aasa-admin .aasa-quick-grid button:hover { border-color:#b8d0c0; background:#f8fbf8; }
+.aasa-admin .aasa-quick-grid button>span { grid-row:1 / span 2; display:grid; place-items:center; width:30px; height:30px; border-radius:9px; background:#edf4ef; color:var(--aasa-green); }
+.aasa-admin .aasa-quick-grid button strong { display:block; min-width:0; font-size:12px; line-height:1.4; overflow-wrap:anywhere; }
+.aasa-admin .aasa-quick-grid button small { display:block; min-width:0; color:var(--aasa-muted); font-size:10px; line-height:1.4; }
+.aasa-admin .aasa-quick-grid button small b { color:var(--aasa-green); }
+.aasa-admin .aasa-module-list { display:grid; gap:7px; }
+.aasa-admin .aasa-module-list>button {
+  display:grid; grid-template-columns:32px minmax(0,1fr) auto 12px; align-items:center; gap:10px;
+  width:100%; min-width:0; padding:10px 12px; border:1px solid var(--aasa-line);
+  border-radius:10px; background:#fff; color:var(--aasa-ink); text-align:left;
+}
+.aasa-admin .aasa-module-list>button:hover { border-color:#b8d0c0; background:#f8fbf8; }
+.aasa-admin .aasa-module-icon { display:grid; place-items:center; width:32px; height:32px; border-radius:9px; background:#edf4ef; color:var(--aasa-green); }
+.aasa-admin .aasa-module-copy { display:grid; gap:4px; min-width:0; }
+.aasa-admin .aasa-module-copy strong { display:block; font-size:12px; line-height:1.4; overflow-wrap:anywhere; }
+.aasa-admin .aasa-module-copy small { display:block; color:var(--aasa-muted); font-size:10px; line-height:1.4; }
+.aasa-admin .aasa-status-available,.aasa-admin .aasa-status-planned { display:inline-flex; align-items:center; justify-content:center; }
+.aasa-admin .aasa-overview-cards article { display:flex; flex-direction:column; align-items:flex-start; gap:7px; min-width:0; }
+.aasa-admin .aasa-overview-cards article small,
+.aasa-admin .aasa-overview-cards article strong,
+.aasa-admin .aasa-overview-cards article p { display:block; max-width:100%; line-height:1.5; overflow-wrap:anywhere; }
+.aasa-admin .aasa-overview-cards article strong { font-variant-numeric:tabular-nums; }
+.aasa-admin .aasa-membership-shortcut { min-width:0; }
+.aasa-admin .aasa-membership-shortcut>span { min-width:0; }
+.aasa-admin .aasa-membership-shortcut strong,
+.aasa-admin .aasa-membership-shortcut small { display:block; line-height:1.5; overflow-wrap:anywhere; }
+@media(max-width:720px) {
+ .aasa-admin .aasa-sidebar nav { display:flex; flex-wrap:wrap; gap:6px; }
+ .aasa-admin .aasa-sidebar nav button { width:auto; flex:1 1 145px; min-height:42px; }
+ .aasa-admin .aasa-quick-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .aasa-admin .aasa-quick-grid button { display:grid; grid-template-columns:1fr; grid-template-rows:auto auto auto; gap:6px; min-height:112px; }
+ .aasa-admin .aasa-quick-grid button>span { grid-row:auto; }
+ .aasa-admin .aasa-module-list>button { grid-template-columns:28px minmax(0,1fr) auto 10px; gap:7px; padding:9px; }
+ .aasa-admin .aasa-module-copy strong { font-size:11px; }
+}
+@media(max-width:390px) {
+ .aasa-admin .aasa-overview-cards { grid-template-columns:1fr; }
+ .aasa-admin .aasa-quick-grid { grid-template-columns:1fr; }
+ .aasa-admin .aasa-module-list>button { grid-template-columns:28px minmax(0,1fr) auto 8px; }
+ .aasa-admin .aasa-status-available,.aasa-admin .aasa-status-planned { font-size:8px; padding:4px 6px; }
+}
