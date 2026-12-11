@@ -5,6 +5,34 @@ import "./public-registration.css";
 type DirectoryItem = { id: string; name_en: string; parent_id?: string | null };
 const ADMIN_API = "https://api.openadmindata.org/api/v1/ng";
 const GRID3_QUERY = "https://services3.arcgis.com/BU6Aadhn6tbBEdyk/ArcGIS/rest/services/Settlements_in_Nigeria/FeatureServer/0/query";
+async function readMemberPhoto(file: File): Promise<{ data: string; type: "image/jpeg" | "image/png" }> {
+  if (file.size === 0) throw new Error("The selected photograph is empty. Choose another JPG or PNG image.");
+  if (file.size > 5 * 1024 * 1024) throw new Error("The photograph must be 5 MB or smaller.");
+
+  let buffer: ArrayBuffer;
+  try {
+    // Blob.arrayBuffer avoids Android WebView/FileReader data-URL failures.
+    buffer = await file.arrayBuffer();
+  } catch {
+    throw new Error("Your browser could not access this photograph. Please choose the image again or use a JPG/PNG copy.");
+  }
+
+  const bytes = new Uint8Array(buffer);
+  const isJpeg = bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
+  const isPng = bytes.length >= 8 && bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47 && bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a;
+  if (!isJpeg && !isPng) {
+    throw new Error("This file is not a readable JPG or PNG photograph. Open it in your gallery and save or export a JPG copy, then try again.");
+  }
+
+  // Encode in small chunks to avoid argument-stack limits on mobile browsers.
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+    binary += String.fromCharCode(...bytes.subarray(offset, Math.min(offset + chunkSize, bytes.length)));
+  }
+  return { data: btoa(binary), type: isJpeg ? "image/jpeg" : "image/png" };
+}
+
 const CAPITALS: Record<string,string> = {Abia:"Umuahia",Adamawa:"Yola","Akwa Ibom":"Uyo",Anambra:"Awka",Bauchi:"Bauchi",Bayelsa:"Yenagoa",Benue:"Makurdi",Borno:"Maiduguri","Cross River":"Calabar",Delta:"Asaba",Ebonyi:"Abakaliki",Edo:"Benin City",Ekiti:"Ado-Ekiti",Enugu:"Enugu","Federal Capital Territory (FCT)":"Abuja",Gombe:"Gombe",Imo:"Owerri",Jigawa:"Dutse",Kaduna:"Kaduna",Kano:"Kano",Katsina:"Katsina",Kebbi:"Birnin Kebbi",Kogi:"Lokoja",Kwara:"Ilorin",Lagos:"Ikeja",Nasarawa:"Lafia",Niger:"Minna",Ogun:"Abeokuta",Ondo:"Akure",Osun:"Osogbo",Oyo:"Ibadan",Plateau:"Jos",Rivers:"Port Harcourt",Sokoto:"Sokoto",Taraba:"Jalingo",Yobe:"Damaturu",Zamfara:"Gusau"};
 
 export default function PublicMemberRegistration() {
@@ -27,7 +55,6 @@ export default function PublicMemberRegistration() {
     return()=>{cancelled=true;};},[form.country_of_residence,form.state_of_residence,form.local_government_area,lgas]);
   async function submit(e:FormEvent){e.preventDefault();setBusy(true);setError("");setReceipt("");try{
     if(!photoFile)throw Error("A member passport photograph is required.");
-    if(!["image/jpeg","image/png"].includes(photoFile.type))throw Error("Upload a JPG or PNG photograph.");
     if(photoFile.size>5*1024*1024)throw Error("The photograph must be 5 MB or smaller.");
     if(!form.email.trim()&&!form.phone.trim())throw Error("Provide at least one contact method: email or phone.");
     if(!form.occupation.trim())throw Error("Select your occupation or current status.");
@@ -35,9 +62,8 @@ export default function PublicMemberRegistration() {
     if(emergencyValues.some(Boolean)&&!emergencyValues.every(Boolean))throw Error("Complete all three emergency contact fields, or leave all three blank.");
     const application:any={...form,occupation:form.occupation==="Other"?form.other_occupation.trim():form.occupation,country_of_residence:form.country_of_residence==="Other"?form.other_country.trim():form.country_of_residence,city_of_residence:form.city_of_residence==="Other / not listed"?form.other_city.trim():form.city_of_residence,ward:form.ward==="Other / not listed"?form.other_ward.trim():form.ward};
     delete application.other_country;delete application.other_city;delete application.other_ward;delete application.other_occupation;
-    const photoDataUrl=await new Promise<string>((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>typeof reader.result==="string"?resolve(reader.result):reject(new Error("Could not read the photograph."));reader.onerror=()=>reject(new Error("Could not read the photograph."));reader.readAsDataURL(photoFile);});
-    const photoBase64=photoDataUrl.split(",")[1];if(!photoBase64)throw Error("Could not prepare the photograph for upload.");
-    const {data,error}=await supabase.functions.invoke("aasa-public-member-registration",{body:{application,photo:{name:photoFile.name,type:photoFile.type,data:photoBase64}}});if(error)throw error;const result=data;if(!result?.member_number)throw Error(result?.error||"The application could not be confirmed. Please try again.");setReceipt(result.member_number);
+    const preparedPhoto=await readMemberPhoto(photoFile);
+    const {data,error}=await supabase.functions.invoke("aasa-public-member-registration",{body:{application,photo:{name:photoFile.name,type:preparedPhoto.type,data:preparedPhoto.data}}});if(error)throw error;const result=data;if(!result?.member_number)throw Error(result?.error||"The application could not be confirmed. Please try again.");setReceipt(result.member_number);
   }catch(e){setError(e instanceof Error?e.message:"Unable to submit the application.");}finally{setBusy(false);}}
   const nigeria=form.country_of_residence==="Nigeria";
   return <main className="aasa-public-reg">
