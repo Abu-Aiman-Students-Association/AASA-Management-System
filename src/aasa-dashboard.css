@@ -131,7 +131,7 @@
 .aasa-admin .aasa-sidebar nav button {
   display:flex; align-items:center; gap:10px; width:100%; min-height:40px;
   padding:9px 11px; border:1px solid transparent; border-radius:9px;
-  background:transparent; color:#40594b; text-align:left; font:600 12px/1.4 inherit;
+  background:transparent; color:#40594b; text-align:left; font-family:inherit; font-size:12px; font-weight:600; line-height:1.4;
 }
 .aasa-admin .aasa-sidebar nav button:hover,
 .aasa-admin .aasa-sidebar nav button.selected { background:#edf5ef; border-color:#dce9df; color:#14563b; }
