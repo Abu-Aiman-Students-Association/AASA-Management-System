@@ -111,3 +111,105 @@
 }
 @media(max-width:380px){.aasa-module-work .aasa-overview-cards{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.aasa-module-work *{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* ID Center membership-card preview and print layout */
+.aasa-module-work .aasa-card-overlay {
+  position:fixed; inset:0; z-index:1000; display:flex; align-items:flex-start; justify-content:center;
+  overflow-y:auto; padding:20px; background:rgba(12,29,21,.72); backdrop-filter:blur(5px);
+}
+.aasa-module-work .aasa-card-dialog {
+  width:min(100%,900px); margin:auto; padding:clamp(14px,2.5vw,24px);
+  border:1px solid #dce7df; border-radius:18px; background:#f4f7f5;
+  box-shadow:0 24px 80px rgba(0,0,0,.25); display:grid; gap:16px;
+}
+.aasa-module-work .aasa-card-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.aasa-module-work .aasa-card-sheet { display:grid; gap:18px; min-width:0; }
+.aasa-module-work .aasa-print-card {
+  position:relative; width:100%; aspect-ratio:1.586; min-width:0; overflow:hidden;
+  border:1px solid #d7e1da; border-radius:16px; background:#fff;
+  box-shadow:0 8px 24px rgba(18,54,37,.10); color:#173b2c;
+  font-family:inherit; isolation:isolate;
+}
+.aasa-module-work .aasa-card-front { display:grid; grid-template-rows:auto 1fr auto; padding:clamp(12px,2vw,22px); gap:10px; }
+.aasa-module-work .aasa-card-front-header { display:grid; grid-template-columns:clamp(38px,7vw,70px) minmax(0,1fr) auto; align-items:center; gap:10px; }
+.aasa-module-work .aasa-card-front-header>img { width:100%; max-height:70px; object-fit:contain; }
+.aasa-module-work .aasa-card-brand { display:grid; gap:4px; min-width:0; text-align:center; }
+.aasa-module-work .aasa-card-brand strong { font-size:clamp(8px,1.5vw,14px); line-height:1.25; letter-spacing:.035em; }
+.aasa-module-work .aasa-card-brand span { font-size:clamp(7px,1.1vw,10px); line-height:1.35; overflow-wrap:anywhere; }
+.aasa-module-work .aasa-card-brand small { color:#7a8a80; font-size:clamp(6px,.9vw,9px); }
+.aasa-module-work .aasa-card-kind { align-self:start; padding:5px 8px; border-radius:99px; background:#eaf3ed; color:#1b6545; font-size:clamp(6px,.9vw,9px); font-weight:800; }
+.aasa-module-work .aasa-card-national-emblem-wrap { display:none; }
+.aasa-module-work .aasa-card-front-main { display:grid; grid-template-columns:24% minmax(0,1fr); align-items:center; gap:clamp(10px,2vw,22px); min-height:0; }
+.aasa-module-work .aasa-member-photo { display:block; width:100%; height:100%; max-height:100%; aspect-ratio:3/4; object-fit:cover; border:2px solid #e5d28c; border-radius:9px; background:#f1f4f1; }
+.aasa-module-work .aasa-photo-placeholder { display:grid; place-items:center; color:#77877d; font-size:10px; }
+.aasa-module-work .aasa-card-identity { min-width:0; display:grid; align-content:center; gap:5px; }
+.aasa-module-work .aasa-card-eyebrow { color:#7b8c82; font-size:clamp(6px,.9vw,9px); letter-spacing:.1em; }
+.aasa-module-work .aasa-card-identity h2 { margin:0; color:#173b2c; font-size:clamp(15px,2.6vw,25px); line-height:1.2; overflow-wrap:anywhere; }
+.aasa-module-work .aasa-card-id-label { margin-top:4px; color:#7b8c82; font-size:clamp(6px,.9vw,9px); letter-spacing:.12em; }
+.aasa-module-work .aasa-card-member-number { margin:0; font-size:clamp(11px,1.8vw,17px); letter-spacing:.035em; overflow-wrap:anywhere; }
+.aasa-module-work .aasa-card-meta { display:flex; flex-wrap:wrap; gap:8px 18px; margin-top:6px; }
+.aasa-module-work .aasa-card-meta span { display:grid; gap:3px; min-width:0; }
+.aasa-module-work .aasa-card-meta small { color:#78877e; font-size:clamp(6px,.85vw,9px); }
+.aasa-module-work .aasa-card-meta b { color:#244a37; font-size:clamp(8px,1.2vw,12px); overflow-wrap:anywhere; }
+.aasa-module-work .aasa-card-front-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; border-top:1px solid #e7ede8; font-size:clamp(7px,1vw,10px); }
+.aasa-module-work .aasa-card-front-footer strong { letter-spacing:.08em; }
+.aasa-module-work .aasa-card-front-footer .is-active { color:#176b43; }
+.aasa-module-work .aasa-card-front-footer .is-inactive { color:#a53c34; }
+.aasa-module-work .aasa-card-front-footer span { color:#61756a; overflow-wrap:anywhere; text-align:right; }
+.aasa-module-work .aasa-card-back { display:grid; grid-template-rows:auto 1fr auto; gap:10px; padding:clamp(12px,2vw,22px); }
+.aasa-module-work .aasa-card-back-header { display:flex; align-items:center; gap:10px; padding-bottom:8px; border-bottom:2px solid #d7bd69; }
+.aasa-module-work .aasa-card-back-header img { width:clamp(30px,5vw,48px); height:clamp(30px,5vw,48px); object-fit:contain; }
+.aasa-module-work .aasa-card-back-header>div { display:grid; gap:3px; min-width:0; }
+.aasa-module-work .aasa-card-back-header strong { font-size:clamp(8px,1.3vw,13px); line-height:1.3; }
+.aasa-module-work .aasa-card-back-header small { color:#78877e; font-size:clamp(6px,.9vw,9px); }
+.aasa-module-work .aasa-card-back-main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(10px,2vw,20px); min-height:0; }
+.aasa-module-work .aasa-card-verification { display:grid; grid-template-columns:minmax(76px,42%) minmax(0,1fr); align-items:center; gap:10px; min-width:0; }
+.aasa-module-work .aasa-card-qr-frame { display:grid; place-items:center; padding:5px; border:1px solid #e4eae5; border-radius:8px; background:#fff; }
+.aasa-module-work .aasa-card-qr { display:block; width:100%; max-width:150px; aspect-ratio:1; object-fit:contain; }
+.aasa-module-work .aasa-card-back-copy { display:grid; align-content:center; gap:4px; min-width:0; }
+.aasa-module-work .aasa-card-back-copy strong { color:#18583d; font-size:clamp(8px,1.3vw,13px); line-height:1.3; }
+.aasa-module-work .aasa-card-back-copy p { margin:0 0 3px; color:#62746a; font-size:clamp(6px,.9vw,9px); line-height:1.4; }
+.aasa-module-work .aasa-card-back-copy small { margin-top:3px; color:#7c8b82; font-size:clamp(6px,.8vw,8px); }
+.aasa-module-work .aasa-card-back-copy b { color:#1e4030; font-size:clamp(7px,1vw,10px); overflow-wrap:anywhere; }
+.aasa-module-work .aasa-card-member-details { min-width:0; padding-left:10px; border-left:1px solid #e5ebe6; }
+.aasa-module-work .aasa-card-details-title { display:block; margin-bottom:7px; color:#18583d; font-size:clamp(8px,1.2vw,12px); }
+.aasa-module-work .aasa-card-details-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 10px; }
+.aasa-module-work .aasa-card-details-grid>span { display:grid; align-content:start; gap:2px; min-width:0; }
+.aasa-module-work .aasa-card-details-grid small { color:#7a8980; font-size:clamp(6px,.8vw,8px); line-height:1.2; }
+.aasa-module-work .aasa-card-details-grid b { color:#304d3c; font-size:clamp(7px,1vw,10px); line-height:1.25; overflow-wrap:anywhere; }
+.aasa-module-work .aasa-card-details-grid .aasa-card-detail-address { grid-column:1/-1; }
+.aasa-module-work .aasa-card-back footer { padding-top:6px; border-top:1px solid #e7ede8; color:#6d7d73; font-size:clamp(6px,.8vw,8px); line-height:1.3; }
+.aasa-module-work .aasa-card-dialog>.aasa-primary { justify-self:end; min-width:180px; }
+@media(max-width:620px) {
+ .aasa-module-work .aasa-card-overlay { padding:8px; }
+ .aasa-module-work .aasa-card-dialog { padding:10px; border-radius:13px; }
+ .aasa-module-work .aasa-card-sheet { gap:12px; }
+ .aasa-module-work .aasa-print-card { aspect-ratio:auto; min-height:230px; }
+ .aasa-module-work .aasa-card-front { min-height:260px; }
+ .aasa-module-work .aasa-card-back { min-height:300px; }
+ .aasa-module-work .aasa-card-back-main { grid-template-columns:1fr; }
+ .aasa-module-work .aasa-card-verification { grid-template-columns:100px minmax(0,1fr); }
+ .aasa-module-work .aasa-card-qr { max-width:90px; }
+ .aasa-module-work .aasa-card-member-details { padding:10px 0 0; border-left:0; border-top:1px solid #e5ebe6; }
+ .aasa-module-work .aasa-card-details-grid { gap:8px 12px; }
+ .aasa-module-work .aasa-card-details-grid small { font-size:9px; }
+ .aasa-module-work .aasa-card-details-grid b { font-size:11px; }
+ .aasa-module-work .aasa-card-back-copy strong { font-size:11px; }
+ .aasa-module-work .aasa-card-back-copy p { font-size:9px; }
+}
+@media print {
+ @page { size:A4 landscape; margin:10mm; }
+ body * { visibility:hidden!important; }
+ .aasa-module-work .aasa-card-overlay,
+ .aasa-module-work .aasa-card-overlay * { visibility:visible!important; }
+ .aasa-module-work .aasa-card-overlay { position:absolute!important; inset:0!important; display:block!important; overflow:visible!important; padding:0!important; background:#fff!important; backdrop-filter:none!important; }
+ .aasa-module-work .aasa-card-dialog { width:100%!important; max-width:none!important; margin:0!important; padding:0!important; border:0!important; box-shadow:none!important; background:#fff!important; }
+ .aasa-module-work .aasa-card-actions,
+ .aasa-module-work .aasa-card-dialog>.aasa-primary { display:none!important; }
+ .aasa-module-work .aasa-card-sheet { display:grid!important; grid-template-columns:1fr 1fr!important; gap:8mm!important; align-items:start!important; }
+ .aasa-module-work .aasa-print-card { width:100%!important; aspect-ratio:1.586!important; min-height:0!important; border-radius:3mm!important; box-shadow:none!important; break-inside:avoid!important; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+ .aasa-module-work .aasa-card-back-main { grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)!important; }
+ .aasa-module-work .aasa-card-member-details { padding-left:8px!important; padding-top:0!important; border-left:1px solid #e5ebe6!important; border-top:0!important; }
+ .aasa-module-work .aasa-card-qr { max-width:110px!important; }
+}
