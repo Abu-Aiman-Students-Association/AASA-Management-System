@@ -4,6 +4,7 @@ import PublicHome from "./PublicHome";
 import PublicPolicies from "./PublicPolicies";
 import MemberLogin from "./MemberLogin";
 import MemberDashboard from "./MemberDashboard";
+import PresidentDashboard from "./PresidentDashboard";
 import VerifyMemberCard from "./VerifyMemberCard";
 import PublicMemberRegistration from "./PublicMemberRegistration";
 import { supabase } from "./lib/supabase";
@@ -11,7 +12,7 @@ import "./aasa-dashboard.css";
 import "./super-admin-login-redesign.css";
 import "./super-admin-reference-layout.css";
 
-type Route = "loading" | "choose" | "admin" | "member_login" | "member";
+type Route = "loading" | "choose" | "admin" | "member_login" | "member" | "president";
 type AdminAccessMode = "super_admin" | "association_admin";
 
 export default function App() {
@@ -29,7 +30,7 @@ export default function App() {
     async function resolveAccount(session: Awaited<ReturnType<typeof supabase.auth.getSession>>["data"]["session"]) {
       if (!alive) return;
       if (!session?.user) {
-        if (requestedPortal === "member") { setRoute("member_login"); }
+        if (requestedPortal === "member" || requestedPortal === "president") { setRoute("member_login"); }
         else if (params.has("portal")) {
           setAdminMode(params.get("portal") === "super-admin" ? "super_admin" : "association_admin");
           setRoute("admin");
@@ -70,6 +71,11 @@ export default function App() {
             ? "super_admin" : "association_admin";
           if (alive) { setAdminMode(mode); setRoute("admin"); }
           return;
+        }
+        if (profile?.account_status === "active" && activeRoleKeys.includes("president")) {
+          const { data: presidentMember, error: presidentMemberError } = await supabase.from("aasa_members").select("id")
+            .eq("auth_user_id", userId).eq("status", "active").maybeSingle();
+          if (!presidentMemberError && presidentMember) { if (alive) setRoute("president"); return; }
         }
       } catch {
         // A member must never gain administrator access from a failed role lookup.
@@ -141,5 +147,6 @@ export default function App() {
   if (route === "loading") return <main className="aasa-admin"><section className="aasa-content"><p className="aasa-kicker">AASA · SECURE ACCESS</p><h1>Checking your account…</h1></section></main>;
   if (route === "choose") return <PublicHome />;
   if (route === "member_login") return <MemberLogin />;
+  if (route === "president") return <PresidentDashboard />;
   return route === "member" ? <MemberDashboard /> : <AdminDashboard accessMode={adminMode} />;
 }
