@@ -6,7 +6,7 @@ type Language = "en" | "ha" | "ar";
 type Leader = { id: string; name: string; role: string; term: string };
 type Stats = { members: number | null; leaders: number | null; committees: number | null };
 
-const copy = {
+export const copy = {
   en: {
     nav: ["Home", "About", "Leadership", "Membership", "News", "Impact", "Policies", "Governance", "Contact"],
     eyebrow: "KNOWLEDGE · UNITY · SERVICE",
@@ -35,7 +35,7 @@ const copy = {
     project2: "Orphan care", project2P: "Supporting the wellbeing and development of orphaned children through responsible initiatives.",
     project3: "Scholarships", project3P: "Promoting access to learning and skills development through scholarship opportunities.",
     project4: "Community service", project4P: "Mobilising members to contribute time, knowledge and resources to community needs.",
-    policyK: "OUR PUBLIC POLICIES", policyH: "Our commitments, priorities and standards of care.", policyP: "AASA’s policies explain how the association intends to serve students, alumni and the wider community. Support is delivered through approved programmes, available resources and accountable procedures—not as an automatic promise of individual assistance.",
+    policyK: "OUR PUBLIC POLICIES", policyH: "Our commitments, priorities and standards of care.", policyRead: "Read our policies", policyP: "AASA’s policies explain how the association intends to serve students, alumni and the wider community. Support is delivered through approved programmes, available resources and accountable procedures—not as an automatic promise of individual assistance.",
     policy1: "Comprehensive orphan care", policy1P: "Long-term, needs-based support for orphaned children, including sponsorship of religious and formal education, healthcare and essential daily needs, with attention to their safety, dignity and development.",
     policy2: "Education for all", policy2P: "Promoting access to Qur’anic and Islamic learning, formal schooling, learning materials, mentoring and practical skills that help learners continue their education.",
     policy3: "Healthcare and wellbeing", policy3P: "Supporting access to appropriate healthcare, health awareness, referrals and urgent assistance for eligible beneficiaries, guided by assessed needs and available resources.",
@@ -80,7 +80,7 @@ const copy = {
     project2: "Kula da marayu", project2P: "Tallafa wa walwala da ci gaban marayu ta hanyoyin da suka dace.",
     project3: "Tallafin karatu", project3P: "Ƙarfafa samun damar karatu da koyon ƙwarewa ta shirye-shiryen tallafi.",
     project4: "Hidimar al’umma", project4P: "Hada membobi domin bayar da lokaci, ilimi da kayan tallafi ga al’umma.",
-    policyK: "MANUFOFINMU NA JAMA’A", policyH: "Alƙawuranmu, abubuwan da muka sa gaba da ƙa’idojin kulawa.", policyP: "Manufofin AASA suna bayyana yadda ƙungiyar ke da niyyar hidima ga ɗalibai, tsofaffin ɗalibai da al’umma. Ana aiwatar da tallafi ne ta shirye-shiryen da aka amince da su, bisa wadatar kuɗi da tsare-tsaren riƙon amana; ba wai alƙawarin ba kowane mutum tallafi kai tsaye ba.",
+    policyK: "MANUFOFINMU NA JAMA’A", policyH: "Alƙawuranmu, abubuwan da muka sa gaba da ƙa’idojin kulawa.", policyRead: "Karanta manufofinmu", policyP: "Manufofin AASA suna bayyana yadda ƙungiyar ke da niyyar hidima ga ɗalibai, tsofaffin ɗalibai da al’umma. Ana aiwatar da tallafi ne ta shirye-shiryen da aka amince da su, bisa wadatar kuɗi da tsare-tsaren riƙon amana; ba wai alƙawarin ba kowane mutum tallafi kai tsaye ba.",
     policy1: "Cikakkiyar kulawa da marayu", policy1P: "Tallafi na dogon lokaci bisa buƙata, wanda ya haɗa da ɗaukar nauyin karatun addini da na boko, kula da lafiya da muhimman buƙatun yau da kullum, tare da kare mutunci, tsaro da ci gaban marayu.",
     policy2: "Ilimi ga kowa", policy2P: "Ƙarfafa damar samun karatun Alƙur’ani da ilimin Musulunci, karatun boko, littattafan karatu, jagoranci da koyon sana’o’i domin taimaka wa ɗalibai su ci gaba da karatu.",
     policy3: "Lafiya da walwala", policy3P: "Taimaka wa waɗanda suka cancanta samun kulawar lafiya, wayar da kai, tura su wuraren jinya da tallafin gaggawa bisa tantance buƙata da wadatar albarkatu.",
@@ -125,7 +125,7 @@ const copy = {
     project2: "رعاية الأيتام", project2P: "دعم رفاه الأطفال الأيتام وتنميتهم من خلال مبادرات مسؤولة.",
     project3: "المنح الدراسية", project3P: "تعزيز فرص التعلم وتنمية المهارات من خلال برامج المنح.",
     project4: "خدمة المجتمع", project4P: "حشد الأعضاء لتقديم الوقت والمعرفة والموارد لتلبية احتياجات المجتمع.",
-    policyK: "سياساتنا العامة", policyH: "التزاماتنا وأولوياتنا ومعايير الرعاية.", policyP: "توضح سياسات الجمعية كيف تعتزم خدمة الطلاب والخريجين والمجتمع. ويكون تقديم الدعم من خلال برامج معتمدة وموارد متاحة وإجراءات خاضعة للمساءلة، وليس وعدًا تلقائيًا بتقديم مساعدة فردية لكل شخص.",
+    policyK: "سياساتنا العامة", policyH: "التزاماتنا وأولوياتنا ومعايير الرعاية.", policyRead: "اقرأ سياساتنا", policyP: "توضح سياسات الجمعية كيف تعتزم خدمة الطلاب والخريجين والمجتمع. ويكون تقديم الدعم من خلال برامج معتمدة وموارد متاحة وإجراءات خاضعة للمساءلة، وليس وعدًا تلقائيًا بتقديم مساعدة فردية لكل شخص.",
     policy1: "الرعاية الشاملة للأيتام", policy1P: "دعم طويل الأمد قائم على الاحتياج، يشمل رعاية التعليم الديني والنظامي والرعاية الصحية والاحتياجات الأساسية اليومية، مع صون سلامة الأطفال وكرامتهم ونموهم.",
     policy2: "التعليم للجميع", policy2P: "تعزيز فرص تعلم القرآن والعلوم الإسلامية والتعليم النظامي والمواد الدراسية والإرشاد واكتساب المهارات العملية لمساعدة المتعلمين على مواصلة تعليمهم.",
     policy3: "الصحة والرفاه", policy3P: "دعم الوصول إلى الرعاية الصحية المناسبة والتوعية والإحالة والمساعدة العاجلة للمستفيدين المؤهلين، وفق تقييم الاحتياجات والموارد المتاحة.",
@@ -150,7 +150,8 @@ const adminUrl = "?portal=association-admin";
 const electionUrl = "?portal=association-admin";
 
 export default function PublicHome() {
-  const [lang, setLang] = useState<Language>("ha");
+  const [lang, setLang] = useState<Language>(() => { const requested = new URLSearchParams(window.location.search).get("lang"); const saved = window.localStorage.getItem("aasa-language"); return (requested === "en" || requested === "ha" || requested === "ar" ? requested : saved === "en" || saved === "ha" || saved === "ar" ? saved : "ha") as Language; });
+  useEffect(() => { window.localStorage.setItem("aasa-language", lang); }, [lang]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [leaders, setLeaders] = useState<Leader[]>([]);
   const [stats, setStats] = useState<Stats>({ members: null, leaders: null, committees: null });
@@ -195,7 +196,7 @@ export default function PublicHome() {
         <span><b>AASA</b><small>ABU-AIMAN STUDENTS’ ASSOCIATION</small></span>
       </a>
       <nav className={menuOpen ? "aasa-v2-nav open" : "aasa-v2-nav"} aria-label="Main navigation">
-        {t.nav.map((label, i) => <a key={navIds[i]} href={"#" + navIds[i]} onClick={() => setMenuOpen(false)}>{label}</a>)}
+        {t.nav.map((label, i) => <a key={navIds[i]} href={i === 6 ? `?policies=1&lang=${lang}` : "#" + navIds[i]} onClick={() => setMenuOpen(false)}>{label}</a>)}
       </nav>
       <div className="aasa-v2-actions">
         <div className="aasa-v2-languages" aria-label="Choose language">
@@ -274,17 +275,10 @@ export default function PublicHome() {
       </div>
     </section>
 
-    <section className="aasa-v2-policies" id="policies">
+    <section className="aasa-v2-policy-teaser" id="policies">
       <div className="aasa-v2-container">
-        <div className="aasa-v2-section-heading">
-          <span className="aasa-v2-label">{t.policyK}</span>
-          <h2>{t.policyH}</h2>
-          <p>{t.policyP}</p>
-        </div>
-        <div className="aasa-v2-policy-grid">
-          {[{ n: "01", title: t.policy1, body: t.policy1P, icon: "♡" }, { n: "02", title: t.policy2, body: t.policy2P, icon: "✧" }, { n: "03", title: t.policy3, body: t.policy3P, icon: "✚" }, { n: "04", title: t.policy4, body: t.policy4P, icon: "✦" }, { n: "05", title: t.policy5, body: t.policy5P, icon: "◇" }, { n: "06", title: t.policy6, body: t.policy6P, icon: "◎" }].map(item => <article key={item.n}><div className="aasa-v2-policy-card-top"><span>{item.icon}</span><small>{item.n} / AASA POLICY</small></div><h3>{item.title}</h3><p>{item.body}</p></article>)}
-        </div>
-        <div className="aasa-v2-policy-note"><b>{t.policyNote}</b><p>{t.policyNoteP}</p></div>
+        <div><span className="aasa-v2-label">{t.policyK}</span><h2>{t.policyH}</h2><p>{t.policyP}</p></div>
+        <a className="aasa-v2-btn green" href={`?policies=1&lang=${lang}`}>{t.policyRead}<span>↗</span></a>
       </div>
     </section>
 

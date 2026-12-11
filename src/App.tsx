@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import AdminDashboard from "./AdminDashboard";
 import PublicHome from "./PublicHome";
+import PublicPolicies from "./PublicPolicies";
 import MemberLogin from "./MemberLogin";
 import MemberDashboard from "./MemberDashboard";
 import VerifyMemberCard from "./VerifyMemberCard";
@@ -13,6 +14,7 @@ type AdminAccessMode = "super_admin" | "association_admin";
 
 export default function App() {
   const params = new URLSearchParams(window.location.search);
+  if (params.has("policies")) return <PublicPolicies />;
   if (params.has("register")) return <PublicMemberRegistration />;
   const requestedPortal = params.get("portal");
   const initialMode: AdminAccessMode = requestedPortal === "super-admin" ? "super_admin" : "association_admin";
