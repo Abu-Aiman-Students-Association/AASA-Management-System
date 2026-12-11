@@ -7,7 +7,7 @@ import MemberDashboard from "./MemberDashboard";
 import VerifyMemberCard from "./VerifyMemberCard";
 import PublicMemberRegistration from "./PublicMemberRegistration";
 import { supabase } from "./lib/supabase";
-import "./admin.css";
+import "./aasa-dashboard.css";
 import "./super-admin-login-redesign.css";
 import "./super-admin-reference-layout.css";
 
