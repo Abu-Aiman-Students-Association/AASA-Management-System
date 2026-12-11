@@ -7,6 +7,7 @@ import MemberDashboard from "./MemberDashboard";
 import PresidentDashboard from "./PresidentDashboard";
 import VerifyMemberCard from "./VerifyMemberCard";
 import PublicMemberRegistration from "./PublicMemberRegistration";
+import PresidentEmailChange from "./PresidentEmailChange";
 import { supabase } from "./lib/supabase";
 import "./aasa-dashboard.css";
 import "./super-admin-login-redesign.css";
@@ -19,6 +20,7 @@ export default function App() {
   const params = new URLSearchParams(window.location.search);
   if (params.has("policies")) return <PublicPolicies />;
   if (params.has("register")) return <PublicMemberRegistration />;
+  if (params.has("president-email-update")) return <PresidentEmailChange />;
   const requestedPortal = params.get("portal");
   const initialMode: AdminAccessMode = requestedPortal === "super-admin" ? "super_admin" : "association_admin";
   const [route, setRoute] = useState<Route>("loading");
