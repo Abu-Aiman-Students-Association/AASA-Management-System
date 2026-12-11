@@ -1,0 +1,113 @@
+/* AASA Shared Module Design System
+   Shared presentation layer for authenticated association workspaces.
+   Deliberately presentation-only: no data, permission, or workflow changes. */
+.aasa-module-work{
+  --am-ink:#18372c;--am-muted:#718178;--am-line:#e3ebe6;--am-green:#176044;
+  --am-green-dark:#104632;--am-soft:#f4f8f5;--am-gold:#c5a45a;
+  display:grid;gap:20px;min-width:0;width:100%;color:var(--am-ink);font-family:inherit;
+}
+.aasa-module-work *{box-sizing:border-box;min-width:0}
+.aasa-module-work h2,.aasa-module-work h3,.aasa-module-work h4{color:var(--am-ink);font-family:Manrope,'DM Sans',sans-serif;line-height:1.3}
+.aasa-module-work h3{font-size:clamp(17px,2vw,21px);font-weight:800;margin:0 0 12px}
+.aasa-module-work p{line-height:1.65}
+.aasa-module-work .aasa-kicker{margin:0 0 7px;color:#72877a;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.aasa-module-work .aasa-muted,.aasa-module-work small{color:var(--am-muted)}
+.aasa-module-work .aasa-governance-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;padding:clamp(20px,3vw,30px);
+  border:1px solid #dce9df;border-radius:18px;background:radial-gradient(circle at 90% 5%,#e0eee4 0,transparent 34%),linear-gradient(120deg,#f7faf7,#edf5ef);
+  box-shadow:0 8px 24px rgba(22,68,46,.045)
+}
+.aasa-module-work .aasa-governance-hero>div{flex:1}
+.aasa-module-work .aasa-governance-hero h3{font-size:clamp(20px,2.6vw,27px);margin:0 0 7px}
+.aasa-module-work .aasa-governance-hero p:not(.aasa-kicker){max-width:760px;margin:0;color:#65776d;font-size:13px}
+.aasa-module-work .aasa-panel{
+  min-width:0;padding:clamp(17px,2.4vw,25px);border:1px solid var(--am-line);border-radius:16px;
+  background:#fff;box-shadow:0 7px 22px rgba(24,55,44,.045)
+}
+.aasa-module-work .aasa-panel>h3{margin-top:0}
+.aasa-module-work .aasa-section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.aasa-module-work .aasa-section-heading h3{margin:0}
+.aasa-module-work .aasa-section-heading .aasa-kicker{margin-bottom:5px}
+.aasa-module-work .aasa-overview-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:13px}
+.aasa-module-work .aasa-overview-cards article{
+  min-width:0;padding:17px 18px;border:1px solid var(--am-line);border-radius:14px;
+  background:linear-gradient(150deg,#fff,#f8fbf9);display:flex;flex-direction:column;gap:7px
+}
+.aasa-module-work .aasa-overview-cards article small{font-size:11px;font-weight:700;line-height:1.5}
+.aasa-module-work .aasa-overview-cards article strong{color:var(--am-green-dark);font:800 clamp(21px,3vw,28px) Manrope,'DM Sans',sans-serif;overflow-wrap:anywhere}
+.aasa-module-work .aasa-overview-cards article p{margin:0;color:var(--am-muted);font-size:11px}
+.aasa-module-work .aasa-member-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 17px;align-items:end}
+.aasa-module-work .aasa-member-form>label{display:flex;flex-direction:column;gap:7px;color:#40584b;font-size:12px;font-weight:700}
+.aasa-module-work .aasa-member-form input,.aasa-module-work .aasa-member-form select,.aasa-module-work .aasa-member-form textarea,
+.aasa-module-work .aasa-register-filters input,.aasa-module-work .aasa-register-filters select,
+.aasa-module-work input:not([type=checkbox]):not([type=radio]),.aasa-module-work select,.aasa-module-work textarea{
+  width:100%;min-height:43px;padding:10px 12px;border:1px solid #d8e2dc;border-radius:9px;background:#fff;color:#243b30;font-family:inherit;font-size:13px;font-weight:500;outline:none;transition:border-color .15s,box-shadow .15s
+}
+.aasa-module-work textarea{min-height:100px;resize:vertical}
+.aasa-module-work input:focus,.aasa-module-work select:focus,.aasa-module-work textarea:focus{border-color:#579477;box-shadow:0 0 0 3px rgba(35,119,78,.11)}
+.aasa-module-work .aasa-full-span{grid-column:1/-1}
+.aasa-module-work .aasa-register-filters{display:flex;align-items:end;flex-wrap:wrap;gap:11px;margin:14px 0 16px}
+.aasa-module-work .aasa-register-filters label{display:grid;gap:6px;min-width:150px;flex:1;color:#53675b;font-size:11px;font-weight:700}
+.aasa-module-work button{font-family:inherit;font-size:12px;font-weight:700;transition:background .15s,border-color .15s,transform .15s,box-shadow .15s}
+.aasa-module-work button:focus-visible{outline:3px solid rgba(36,121,80,.25);outline-offset:2px}
+.aasa-module-work .aasa-primary,.aasa-module-work .aasa-secondary,.aasa-module-work .aasa-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:9px 15px;border-radius:9px;text-decoration:none
+}
+.aasa-module-work .aasa-primary{border:1px solid var(--am-green);background:var(--am-green);color:#fff}
+.aasa-module-work .aasa-primary:hover{background:var(--am-green-dark);box-shadow:0 5px 13px #155a3a24}
+.aasa-module-work .aasa-secondary{border:1px solid #d5e2d9;background:#fff;color:#245b40}
+.aasa-module-work .aasa-secondary:hover{background:#f0f7f2;border-color:#9dbca8}
+.aasa-module-work .aasa-link{min-height:32px;padding:6px 9px;border:0;background:transparent;color:#276d4b}
+.aasa-module-work button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.aasa-module-work .aasa-pill{display:inline-flex;align-items:center;justify-content:center;max-width:100%;width:max-content;padding:5px 9px;border:1px solid #dce8df;border-radius:999px;background:#f1f7f2;color:#356449;font-size:10px;font-weight:800;line-height:1.35;overflow-wrap:anywhere}
+.aasa-module-work .aasa-pill.active{border-color:#b9dfc6;background:#eaf7ee;color:#17633d}
+.aasa-module-work .aasa-notice,.aasa-module-work .aasa-error{padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.6}
+.aasa-module-work .aasa-notice{border:1px solid #cfe5d5;background:#f0f8f1;color:#285c3c}
+.aasa-module-work .aasa-error{border:1px solid #f0cccc;background:#fff5f4;color:#a43d39}
+.aasa-module-work .aasa-table-wrap{width:100%;max-width:100%;overflow-x:auto;border:1px solid var(--am-line);border-radius:12px;background:#fff;-webkit-overflow-scrolling:touch}
+.aasa-module-work .aasa-table{width:100%;min-width:680px;border-collapse:separate;border-spacing:0;text-align:left;font-size:12px}
+.aasa-module-work .aasa-table th{position:sticky;top:0;z-index:1;padding:12px 13px;background:#f2f7f3;color:#486354;font-size:10px;font-weight:800;letter-spacing:.035em;white-space:nowrap;border-bottom:1px solid #dfe9e2}
+.aasa-module-work .aasa-table td{padding:12px 13px;color:#40554a;vertical-align:middle;border-bottom:1px solid #edf1ee;line-height:1.55}
+.aasa-module-work .aasa-table tbody tr:last-child td{border-bottom:0}
+.aasa-module-work .aasa-table tbody tr:hover{background:#f9fcfa}
+.aasa-module-work .aasa-table td strong{color:#203e2f}
+.aasa-module-work .aasa-table td small{font-size:10px;line-height:1.6}
+.aasa-module-work .aasa-results-block,.aasa-module-work .aasa-project-workspace{padding:17px;border:1px solid var(--am-line);border-radius:13px;background:#fbfdfb}
+.aasa-module-work .aasa-result-list{display:grid;gap:9px}
+.aasa-module-work .aasa-case-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.aasa-module-work .aasa-minutes-details{padding:12px;border:1px solid var(--am-line);border-radius:10px;background:#fbfdfb}
+.aasa-module-work .aasa-alumni-ops-tabs,.aasa-module-work .aasa-project-tabs{display:flex;gap:7px;flex-wrap:wrap;padding:6px;border:1px solid var(--am-line);border-radius:12px;background:#f7faf8}
+.aasa-module-work .aasa-alumni-ops-tabs button,.aasa-module-work .aasa-project-tabs button{min-height:37px;padding:8px 13px;border:1px solid transparent;border-radius:8px;background:transparent;color:#5b7064}
+.aasa-module-work .aasa-alumni-ops-tabs button.selected,.aasa-module-work .aasa-project-tabs button.selected{border-color:#d6e6db;background:#fff;color:#18583b;box-shadow:0 2px 7px #173d2b0b}
+.aasa-module-work .aasa-alumni-year-list{display:grid;gap:10px}
+.aasa-module-work .aasa-alumni-year-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.aasa-module-work .aasa-alumni-year-track{height:9px;flex:1;min-width:80px;overflow:hidden;border-radius:99px;background:#e9f0eb}
+.aasa-module-work .aasa-alumni-year-track>*{display:block;height:100%;border-radius:inherit;background:#3c8a61}
+.aasa-module-work .aasa-project-detail,.aasa-module-work .aasa-project-summary,.aasa-module-work .aasa-project-copy,.aasa-module-work .aasa-project-review{min-width:0}
+.aasa-module-work .aasa-receipt-body{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.aasa-module-work .aasa-receipt-body img{max-width:150px;height:auto;object-fit:contain}
+.aasa-module-work .aasa-checkbox-line{display:flex;align-items:center;gap:9px;color:#486052;font-size:12px}
+.aasa-module-work input[type=checkbox],.aasa-module-work input[type=radio]{width:17px;height:17px;accent-color:var(--am-green)}
+.aasa-module-work [role=status]{padding:10px 12px;border-radius:9px;background:#f2f8f3;color:#356449}
+.aasa-module-work .aasa-module-list{display:grid;gap:10px}
+.aasa-module-work .aasa-communication-item{padding:14px;border:1px solid var(--am-line);border-radius:12px;background:#fff}
+.aasa-module-work img{max-width:100%;height:auto}
+.aasa-module-work pre,.aasa-module-work code{max-width:100%;overflow-x:auto}
+.aasa-module-work a{color:#236b49}
+.aasa-module-work.rtl,.aasa-module-work[dir=rtl]{direction:rtl}
+.aasa-module-work.rtl .aasa-table,.aasa-module-work[dir=rtl] .aasa-table{text-align:right}
+@media(max-width:700px){
+ .aasa-module-work{gap:14px}
+ .aasa-module-work .aasa-governance-hero{align-items:flex-start;flex-direction:column;gap:14px;padding:18px}
+ .aasa-module-work .aasa-panel{padding:15px;border-radius:13px}
+ .aasa-module-work .aasa-member-form{grid-template-columns:minmax(0,1fr);gap:12px}
+ .aasa-module-work .aasa-overview-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .aasa-module-work .aasa-overview-cards article{padding:13px}
+ .aasa-module-work .aasa-section-heading{align-items:flex-start;flex-wrap:wrap}
+ .aasa-module-work .aasa-register-filters{align-items:stretch;flex-direction:column}
+ .aasa-module-work .aasa-register-filters label{width:100%}
+ .aasa-module-work .aasa-full-span{grid-column:auto}
+ .aasa-module-work .aasa-table{min-width:620px}
+}
+@media(max-width:380px){.aasa-module-work .aasa-overview-cards{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.aasa-module-work *{transition:none!important;scroll-behavior:auto!important}}
