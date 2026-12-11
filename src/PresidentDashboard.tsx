@@ -51,7 +51,6 @@ export default function PresidentDashboard() {
   }
   useEffect(()=>{void load()},[]);
   async function logout(){await supabase.auth.signOut();window.location.assign(window.location.pathname)}
-  const name=(id:string)=>"";
   const rtl=lang==="ar";
   return <main className="aasa-admin aasa-president" dir={rtl?"rtl":"ltr"}>
     <header><a className="aasa-brand" href={window.location.pathname}><img src={import.meta.env.BASE_URL+"aasa-logo.svg"} alt="AASA crest"/><span><b>AASA</b><small>ABU-AIMAN STUDENTS’ ASSOCIATION</small></span></a><div className="aasa-actions"><nav>{(["en","ha","ar"] as const).map(x=><button key={x} className={lang===x?"on":""} onClick={()=>setLang(x)}>{x==="ar"?"عربي":x.toUpperCase()}</button>)}</nav><button onClick={()=>void load()}>{copy.refresh}</button><button onClick={()=>void logout()}>{copy.logout}</button></div></header>
