@@ -122,6 +122,17 @@ export default function AdminDashboard({ accessMode }: { accessMode: "super_admi
     const now = Date.now();
     const activeRoleRows = status === "active" ? (r.data ?? []).filter((x: any) => !x.expires_at || Date.parse(x.expires_at) > now) : [];
     const roles = activeRoleRows.map((x: any) => x.roles?.role_key).filter((x: unknown): x is string => typeof x === "string");
+    // If an authenticated administrator opens the wrong portal URL, route them
+    // to the portal granted by their database role instead of showing a confusing denial page.
+    const isSuperAdmin = roles.includes("super_admin") || roles.includes("platform_admin");
+    const isAssociationAdmin = roles.includes("association_admin");
+    const assignedMode: "super_admin" | "association_admin" | null = isSuperAdmin
+      ? "super_admin" : isAssociationAdmin ? "association_admin" : null;
+    if (assignedMode && assignedMode !== accessMode) {
+      const target = assignedMode === "super_admin" ? "super-admin" : "association-admin";
+      window.location.replace(`${window.location.pathname}?portal=${target}`);
+      return;
+    }
     const portalRoleRows = activeRoleRows.filter((x: any) => {
       const roleKey = x.roles?.role_key;
       return accessMode === "super_admin"
