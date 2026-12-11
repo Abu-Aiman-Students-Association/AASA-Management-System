@@ -30,7 +30,7 @@ export default function App() {
     async function resolveAccount(session: Awaited<ReturnType<typeof supabase.auth.getSession>>["data"]["session"]) {
       if (!alive) return;
       if (!session?.user) {
-        if (requestedPortal === "member") { setRoute("member_login"); }
+        if (requestedPortal === "member" || requestedPortal === "president") { setRoute("member_login"); }
         else if (params.has("portal")) {
           setAdminMode(params.get("portal") === "super-admin" ? "super_admin" : "association_admin");
           setRoute("admin");
