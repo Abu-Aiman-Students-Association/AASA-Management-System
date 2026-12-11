@@ -42,7 +42,7 @@ const copy = {
     policy4: "Scholarships and learning support", policy4P: "Developing fair, transparent scholarship and educational assistance opportunities, with clear eligibility criteria and selection based on documented need and merit where appropriate.",
     policy5: "Humanitarian and community welfare", policy5P: "Providing responsible assistance to vulnerable people and families, including basic necessities and emergency relief, while encouraging members to contribute time, knowledge and service.",
     policy6: "Stewardship of charitable funds", policy6P: "Managing Zakat, Sadaqah, orphan support, healthcare, education, emergency assistance and Waqf as separately identified funds, with proper records, oversight and Shariah-based eligibility controls for Zakat.",
-    policyNote: "PUBLIC COMMITMENT · RESPONSIBLE DELIVERY", policyNoteP: "Programmes are subject to formal approval, funding, beneficiary assessment and safeguarding procedures. AASA will protect beneficiaries’ privacy and publish appropriate reports on activities and the use of funds."
+    policyNote: "PUBLIC COMMITMENT · RESPONSIBLE DELIVERY", policyNoteP: "Programmes are subject to formal approval, funding, beneficiary assessment and safeguarding procedures. AASA will protect beneficiaries’ privacy and publish appropriate reports on activities and the use of funds.",
     governanceK: "TRUST · ACCOUNTABILITY · TRANSPARENCY", governanceH: "Good governance protects the association’s future.",
     governanceP: "AASA is guided by defined responsibilities, fair participation, accountable leadership and constitutional processes. Members can access official governance, election and association information through the secure workspace.",
     governanceBtn: "Association governance", elections: "Election information",
@@ -132,7 +132,7 @@ const copy = {
     policy4: "المنح والمساندة التعليمية", policy4P: "تطوير فرص عادلة وشفافة للمنح والمساعدة التعليمية، بمعايير أهلية واضحة واختيار يستند إلى الاحتياج الموثق والاستحقاق عند الاقتضاء.",
     policy5: "الإغاثة الإنسانية ورعاية المجتمع", policy5P: "تقديم المساعدة المسؤولة للأفراد والأسر المحتاجة، بما في ذلك الاحتياجات الأساسية والإغاثة الطارئة، وتشجيع الأعضاء على تقديم الوقت والمعرفة والخدمة.",
     policy6: "إدارة أموال الخير", policy6P: "إدارة أموال الزكاة والصدقات ورعاية الأيتام والصحة والتعليم والطوارئ والوقف كصناديق منفصلة محددة، مع السجلات والرقابة وضوابط أهلية الزكاة وفق أحكام الشريعة.",
-    policyNote: "التزام عام · تنفيذ مسؤول", policyNoteP: "تخضع البرامج للموافقة الرسمية والتمويل وتقييم المستفيدين وإجراءات الحماية. وستحافظ الجمعية على خصوصية المستفيدين وتنشر تقارير مناسبة عن الأنشطة واستخدام الأموال."
+    policyNote: "التزام عام · تنفيذ مسؤول", policyNoteP: "تخضع البرامج للموافقة الرسمية والتمويل وتقييم المستفيدين وإجراءات الحماية. وستحافظ الجمعية على خصوصية المستفيدين وتنشر تقارير مناسبة عن الأنشطة واستخدام الأموال.",
     governanceK: "الثقة · المساءلة · الشفافية", governanceH: "الحوكمة الرشيدة تحمي مستقبل الجمعية.",
     governanceP: "تسترشد الجمعية بوضوح المسؤوليات والمشاركة العادلة والقيادة المسؤولة والإجراءات الدستورية. ويمكن للأعضاء الوصول إلى معلومات الحوكمة والانتخابات عبر المساحة الآمنة.",
     governanceBtn: "حوكمة الجمعية", elections: "معلومات الانتخابات",
