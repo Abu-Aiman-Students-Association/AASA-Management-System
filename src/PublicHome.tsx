@@ -8,7 +8,7 @@ type Stats = { members: number | null; leaders: number | null; committees: numbe
 
 const copy = {
   en: {
-    nav: ["Home", "About", "Leadership", "Membership", "News", "Impact", "Governance", "Contact"],
+    nav: ["Home", "About", "Leadership", "Membership", "News", "Impact", "Policies", "Governance", "Contact"],
     eyebrow: "KNOWLEDGE · UNITY · SERVICE",
     title: "Once Abu-Aiman, always connected.",
     lead: "A lifelong community of students and alumni, united by knowledge, strengthened by friendship and committed to serving society.",
@@ -35,6 +35,14 @@ const copy = {
     project2: "Orphan care", project2P: "Supporting the wellbeing and development of orphaned children through responsible initiatives.",
     project3: "Scholarships", project3P: "Promoting access to learning and skills development through scholarship opportunities.",
     project4: "Community service", project4P: "Mobilising members to contribute time, knowledge and resources to community needs.",
+    policyK: "OUR PUBLIC POLICIES", policyH: "Our commitments, priorities and standards of care.", policyP: "AASA’s policies explain how the association intends to serve students, alumni and the wider community. Support is delivered through approved programmes, available resources and accountable procedures—not as an automatic promise of individual assistance.",
+    policy1: "Comprehensive orphan care", policy1P: "Long-term, needs-based support for orphaned children, including sponsorship of religious and formal education, healthcare and essential daily needs, with attention to their safety, dignity and development.",
+    policy2: "Education for all", policy2P: "Promoting access to Qur’anic and Islamic learning, formal schooling, learning materials, mentoring and practical skills that help learners continue their education.",
+    policy3: "Healthcare and wellbeing", policy3P: "Supporting access to appropriate healthcare, health awareness, referrals and urgent assistance for eligible beneficiaries, guided by assessed needs and available resources.",
+    policy4: "Scholarships and learning support", policy4P: "Developing fair, transparent scholarship and educational assistance opportunities, with clear eligibility criteria and selection based on documented need and merit where appropriate.",
+    policy5: "Humanitarian and community welfare", policy5P: "Providing responsible assistance to vulnerable people and families, including basic necessities and emergency relief, while encouraging members to contribute time, knowledge and service.",
+    policy6: "Stewardship of charitable funds", policy6P: "Managing Zakat, Sadaqah, orphan support, healthcare, education, emergency assistance and Waqf as separately identified funds, with proper records, oversight and Shariah-based eligibility controls for Zakat.",
+    policyNote: "PUBLIC COMMITMENT · RESPONSIBLE DELIVERY", policyNoteP: "Programmes are subject to formal approval, funding, beneficiary assessment and safeguarding procedures. AASA will protect beneficiaries’ privacy and publish appropriate reports on activities and the use of funds."
     governanceK: "TRUST · ACCOUNTABILITY · TRANSPARENCY", governanceH: "Good governance protects the association’s future.",
     governanceP: "AASA is guided by defined responsibilities, fair participation, accountable leadership and constitutional processes. Members can access official governance, election and association information through the secure workspace.",
     governanceBtn: "Association governance", elections: "Election information",
@@ -45,7 +53,7 @@ const copy = {
     menu: "Open navigation", close: "Close navigation"
   },
   ha: {
-    nav: ["Farko", "Game da mu", "Shugabanci", "Membobi", "Labarai", "Tasiri", "Gudanarwa", "Tuntuɓa"],
+    nav: ["Farko", "Game da mu", "Shugabanci", "Membobi", "Labarai", "Tasiri", "Manufofi", "Gudanarwa", "Tuntuɓa"],
     eyebrow: "ILIMI · HAƊIN KAI · HIDIMA",
     title: "Da zarar ka zama ɗan Abu-Aiman, haɗin kai zai dawwama.",
     lead: "Al’umma ce ta ɗalibai da tsofaffin ɗalibai da ilimi ya haɗa, zumunci ya ƙarfafa, kuma hidimar al’umma ta zama manufarta.",
@@ -72,6 +80,14 @@ const copy = {
     project2: "Kula da marayu", project2P: "Tallafa wa walwala da ci gaban marayu ta hanyoyin da suka dace.",
     project3: "Tallafin karatu", project3P: "Ƙarfafa samun damar karatu da koyon ƙwarewa ta shirye-shiryen tallafi.",
     project4: "Hidimar al’umma", project4P: "Hada membobi domin bayar da lokaci, ilimi da kayan tallafi ga al’umma.",
+    policyK: "MANUFOFINMU NA JAMA’A", policyH: "Alƙawuranmu, abubuwan da muka sa gaba da ƙa’idojin kulawa.", policyP: "Manufofin AASA suna bayyana yadda ƙungiyar ke da niyyar hidima ga ɗalibai, tsofaffin ɗalibai da al’umma. Ana aiwatar da tallafi ne ta shirye-shiryen da aka amince da su, bisa wadatar kuɗi da tsare-tsaren riƙon amana; ba wai alƙawarin ba kowane mutum tallafi kai tsaye ba.",
+    policy1: "Cikakkiyar kulawa da marayu", policy1P: "Tallafi na dogon lokaci bisa buƙata, wanda ya haɗa da ɗaukar nauyin karatun addini da na boko, kula da lafiya da muhimman buƙatun yau da kullum, tare da kare mutunci, tsaro da ci gaban marayu.",
+    policy2: "Ilimi ga kowa", policy2P: "Ƙarfafa damar samun karatun Alƙur’ani da ilimin Musulunci, karatun boko, littattafan karatu, jagoranci da koyon sana’o’i domin taimaka wa ɗalibai su ci gaba da karatu.",
+    policy3: "Lafiya da walwala", policy3P: "Taimaka wa waɗanda suka cancanta samun kulawar lafiya, wayar da kai, tura su wuraren jinya da tallafin gaggawa bisa tantance buƙata da wadatar albarkatu.",
+    policy4: "Tallafin karatu da ilimi", policy4P: "Samar da damar tallafin karatu bisa adalci da gaskiya, tare da ƙa’idojin cancanta bayyanannu da zaɓi bisa buƙata da ƙwarewa idan ya dace.",
+    policy5: "Agajin jinƙai da walwalar al’umma", policy5P: "Bayar da taimako cikin tsari ga mabukata da iyalai masu rauni, ciki har da kayan masarufi da agajin gaggawa, tare da ƙarfafa membobi su bayar da lokaci, ilimi da hidima.",
+    policy6: "Amincewa da kula da kuɗaɗen tallafi", policy6P: "Gudanar da kuɗaɗen Zakka, Sadaka, kula da marayu, lafiya, ilimi, agajin gaggawa da Waqafi a matsayin asusu daban-daban, tare da cikakkun bayanai, sa ido da tabbatar da cancantar masu karɓar Zakka bisa Shari’a.",
+    policyNote: "ALƘAWARIN JAMA’A · AIWATARWA CIKIN RIƘON AMANA", policyNoteP: "Aiwatar da shirye-shirye ya danganta da amincewar hukuma, wadatar kuɗi, tantance waɗanda suka cancanta da hanyoyin kare masu cin gajiyar tallafi. AASA za ta kiyaye sirrinsu tare da fitar da rahotannin ayyuka da yadda aka yi amfani da kuɗi yadda ya dace."
     governanceK: "AMANA · RIƘON ALHAKI · BAYYANANNIYAR GUDANARWA", governanceH: "Kyakkyawar gudanarwa tana kare makomar ƙungiya.",
     governanceP: "AASA tana tafiya bisa fayyace nauyi, adalci, shugabanci mai ɗaukar alhaki da bin kundin tsarin mulki. Membobi za su iya samun bayanan gudanarwa, zaɓe da sauran bayanan ƙungiya ta hanyar sashen shiga mai tsaro.",
     governanceBtn: "Gudanarwar ƙungiya", elections: "Bayanan zaɓe",
@@ -82,7 +98,7 @@ const copy = {
     menu: "Buɗe menu", close: "Rufe menu"
   },
   ar: {
-    nav: ["الرئيسية", "من نحن", "القيادة", "الأعضاء", "الأخبار", "الأثر", "الحوكمة", "اتصل بنا"],
+    nav: ["الرئيسية", "من نحن", "القيادة", "الأعضاء", "الأخبار", "الأثر", "السياسات", "الحوكمة", "اتصل بنا"],
     eyebrow: "العلم · الوحدة · الخدمة",
     title: "من خريجي أبو أيمن، ويبقى التواصل دائمًا.",
     lead: "مجتمع من الطلاب والخريجين يجمعهم العلم، وتقويهم الأخوة، وتوحدهم خدمة المجتمع.",
@@ -109,6 +125,14 @@ const copy = {
     project2: "رعاية الأيتام", project2P: "دعم رفاه الأطفال الأيتام وتنميتهم من خلال مبادرات مسؤولة.",
     project3: "المنح الدراسية", project3P: "تعزيز فرص التعلم وتنمية المهارات من خلال برامج المنح.",
     project4: "خدمة المجتمع", project4P: "حشد الأعضاء لتقديم الوقت والمعرفة والموارد لتلبية احتياجات المجتمع.",
+    policyK: "سياساتنا العامة", policyH: "التزاماتنا وأولوياتنا ومعايير الرعاية.", policyP: "توضح سياسات الجمعية كيف تعتزم خدمة الطلاب والخريجين والمجتمع. ويكون تقديم الدعم من خلال برامج معتمدة وموارد متاحة وإجراءات خاضعة للمساءلة، وليس وعدًا تلقائيًا بتقديم مساعدة فردية لكل شخص.",
+    policy1: "الرعاية الشاملة للأيتام", policy1P: "دعم طويل الأمد قائم على الاحتياج، يشمل رعاية التعليم الديني والنظامي والرعاية الصحية والاحتياجات الأساسية اليومية، مع صون سلامة الأطفال وكرامتهم ونموهم.",
+    policy2: "التعليم للجميع", policy2P: "تعزيز فرص تعلم القرآن والعلوم الإسلامية والتعليم النظامي والمواد الدراسية والإرشاد واكتساب المهارات العملية لمساعدة المتعلمين على مواصلة تعليمهم.",
+    policy3: "الصحة والرفاه", policy3P: "دعم الوصول إلى الرعاية الصحية المناسبة والتوعية والإحالة والمساعدة العاجلة للمستفيدين المؤهلين، وفق تقييم الاحتياجات والموارد المتاحة.",
+    policy4: "المنح والمساندة التعليمية", policy4P: "تطوير فرص عادلة وشفافة للمنح والمساعدة التعليمية، بمعايير أهلية واضحة واختيار يستند إلى الاحتياج الموثق والاستحقاق عند الاقتضاء.",
+    policy5: "الإغاثة الإنسانية ورعاية المجتمع", policy5P: "تقديم المساعدة المسؤولة للأفراد والأسر المحتاجة، بما في ذلك الاحتياجات الأساسية والإغاثة الطارئة، وتشجيع الأعضاء على تقديم الوقت والمعرفة والخدمة.",
+    policy6: "إدارة أموال الخير", policy6P: "إدارة أموال الزكاة والصدقات ورعاية الأيتام والصحة والتعليم والطوارئ والوقف كصناديق منفصلة محددة، مع السجلات والرقابة وضوابط أهلية الزكاة وفق أحكام الشريعة.",
+    policyNote: "التزام عام · تنفيذ مسؤول", policyNoteP: "تخضع البرامج للموافقة الرسمية والتمويل وتقييم المستفيدين وإجراءات الحماية. وستحافظ الجمعية على خصوصية المستفيدين وتنشر تقارير مناسبة عن الأنشطة واستخدام الأموال."
     governanceK: "الثقة · المساءلة · الشفافية", governanceH: "الحوكمة الرشيدة تحمي مستقبل الجمعية.",
     governanceP: "تسترشد الجمعية بوضوح المسؤوليات والمشاركة العادلة والقيادة المسؤولة والإجراءات الدستورية. ويمكن للأعضاء الوصول إلى معلومات الحوكمة والانتخابات عبر المساحة الآمنة.",
     governanceBtn: "حوكمة الجمعية", elections: "معلومات الانتخابات",
@@ -132,7 +156,7 @@ export default function PublicHome() {
   const [stats, setStats] = useState<Stats>({ members: null, leaders: null, committees: null });
   const t = copy[lang];
   const rtl = lang === "ar";
-  const navIds = ["top", "about", "leadership", "membership", "news", "impact", "governance", "contact"];
+  const navIds = ["top", "about", "leadership", "membership", "news", "impact", "policies", "governance", "contact"];
 
   useEffect(() => {
     let alive = true;
@@ -247,6 +271,20 @@ export default function PublicHome() {
         <div className="aasa-v2-impact-grid">
           {[{ n: "01", title: t.project1, body: t.project1P, icon: "✧" }, { n: "02", title: t.project2, body: t.project2P, icon: "♡" }, { n: "03", title: t.project3, body: t.project3P, icon: "✦" }, { n: "04", title: t.project4, body: t.project4P, icon: "↗" }].map(item => <article key={item.n}><span className="impact-icon">{item.icon}</span><small>{item.n} / AASA IMPACT</small><h3>{item.title}</h3><p>{item.body}</p></article>)}
         </div>
+      </div>
+    </section>
+
+    <section className="aasa-v2-policies" id="policies">
+      <div className="aasa-v2-container">
+        <div className="aasa-v2-section-heading">
+          <span className="aasa-v2-label">{t.policyK}</span>
+          <h2>{t.policyH}</h2>
+          <p>{t.policyP}</p>
+        </div>
+        <div className="aasa-v2-policy-grid">
+          {[{ n: "01", title: t.policy1, body: t.policy1P, icon: "♡" }, { n: "02", title: t.policy2, body: t.policy2P, icon: "✧" }, { n: "03", title: t.policy3, body: t.policy3P, icon: "✚" }, { n: "04", title: t.policy4, body: t.policy4P, icon: "✦" }, { n: "05", title: t.policy5, body: t.policy5P, icon: "◇" }, { n: "06", title: t.policy6, body: t.policy6P, icon: "◎" }].map(item => <article key={item.n}><div className="aasa-v2-policy-card-top"><span>{item.icon}</span><small>{item.n} / AASA POLICY</small></div><h3>{item.title}</h3><p>{item.body}</p></article>)}
+        </div>
+        <div className="aasa-v2-policy-note"><b>{t.policyNote}</b><p>{t.policyNoteP}</p></div>
       </div>
     </section>
 
