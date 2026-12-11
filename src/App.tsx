@@ -64,9 +64,10 @@ export default function App() {
         const hasAdminPortalRole = profile?.account_status === "active" &&
           activeRoleKeys.some((key: string) => key === "super_admin" || key === "platform_admin" || key === "association_admin");
         if (hasAdminPortalRole) {
-          const mode: AdminAccessMode = requestedPortal === "super-admin" ? "super_admin"
-            : requestedPortal === "association-admin" ? "association_admin"
-            : activeRoleKeys.includes("super_admin") || activeRoleKeys.includes("platform_admin") ? "super_admin" : "association_admin";
+          // The database role is authoritative. A stale/wrong portal URL must never
+          // force an administrator into the wrong workspace.
+          const mode: AdminAccessMode = activeRoleKeys.includes("super_admin") || activeRoleKeys.includes("platform_admin")
+            ? "super_admin" : "association_admin";
           if (alive) { setAdminMode(mode); setRoute("admin"); }
           return;
         }
