@@ -70,3 +70,48 @@
 .aasa-v2-policy-page .aasa-v2-policy-grid p{font-size:12px}
 .aasa-v2-policy-page[dir=rtl] .aasa-v2-policy-page-title h1{letter-spacing:0}
 @media(max-width:700px){.aasa-v2-policy-teaser>.aasa-v2-container{align-items:flex-start;flex-direction:column;gap:22px}.aasa-v2-policy-page-header{padding:15px 5%}.aasa-v2-policy-page-main{padding-top:45px;padding-bottom:60px}}
+
+
+/* Mobile-safe layout for the dedicated policy page */
+.aasa-v2-policy-page,
+.aasa-v2-policy-page *{min-width:0}
+.aasa-v2-policy-page{width:100%;max-width:100%;overflow-x:hidden}
+.aasa-v2-policy-page-main{width:100%;max-width:1200px;margin-inline:auto}
+.aasa-v2-policy-page .aasa-v2-policy-page-title{
+  display:block!important;
+  width:100%!important;
+  max-width:850px!important;
+  margin:0 auto 38px!important;
+  float:none!important;
+  grid-column:auto!important;
+}
+.aasa-v2-policy-page .aasa-v2-policy-page-title .aasa-v2-label{
+  display:block;
+  width:100%;
+  white-space:normal;
+}
+.aasa-v2-policy-page .aasa-v2-policy-page-title h1,
+.aasa-v2-policy-page .aasa-v2-policy-page-title>p{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin-inline:0!important;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.aasa-v2-policy-page .aasa-v2-policy-grid{
+  display:grid;
+  width:100%;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+@media(max-width:900px){
+  .aasa-v2-policy-page .aasa-v2-policy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .aasa-v2-policy-page-main{padding:38px 6% 55px!important}
+  .aasa-v2-policy-page .aasa-v2-policy-page-title{margin-bottom:26px!important}
+  .aasa-v2-policy-page .aasa-v2-policy-page-title h1{font-size:clamp(30px,8vw,40px);line-height:1.2}
+  .aasa-v2-policy-page .aasa-v2-policy-page-title>p{font-size:13px;line-height:1.9}
+  .aasa-v2-policy-page .aasa-v2-policy-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .aasa-v2-policy-page .aasa-v2-policy-grid article{min-height:0;padding:22px}
+}
