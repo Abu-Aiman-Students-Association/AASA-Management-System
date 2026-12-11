@@ -6,7 +6,7 @@ const NEW_EMAIL = "alimusagalamaji87@gmail.com";
 
 export default function PresidentEmailChange() {
   const [code, setCode] = useState("");
-  const [verified, setVerified] = useState(false);
+  const [verified, setVerified] = useState(false);\n  const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -15,7 +15,7 @@ export default function PresidentEmailChange() {
     event.preventDefault(); setBusy(true); setError(""); setMessage("");
     const result = await supabase.auth.signInWithOtp({ email: OLD_EMAIL, options: { shouldCreateUser: false } });
     if (result.error) setError(result.error.message);
-    else setMessage("An OTP code has been sent to the current President email.");
+    else { setSent(true); setMessage("An OTP code has been sent to the current President email."); }
     setBusy(false);
   }
 
@@ -51,11 +51,11 @@ export default function PresidentEmailChange() {
     <p className="aasa-kicker">AASA · SECURE ACCOUNT RECOVERY</p>
     <h1>President account email update</h1>
     <p>Verify the current email first. The change is completed only after Supabase email confirmation.</p>
-    <form className="aasa-panel aasa-login" onSubmit={verified ? changeEmail : code ? verify : sendCode}>
+    <form className="aasa-panel aasa-login" onSubmit={verified ? changeEmail : sent ? verify : sendCode}>
       <label>Current email</label><input type="email" value={OLD_EMAIL} readOnly />
-      {!verified && code.length > 0 && <><label>8-digit verification code</label><input value={code} onChange={e => setCode(e.target.value.replace(/\D/g,"").slice(0,8))} inputMode="numeric" autoComplete="one-time-code" required /></>}
+      {!verified && sent && <><label>8-digit verification code</label><input value={code} onChange={e => setCode(e.target.value.replace(/\D/g,"").slice(0,8))} inputMode="numeric" autoComplete="one-time-code" required /></>}
       {verified && <><label>New email</label><input type="email" value={NEW_EMAIL} readOnly /></>}
-      <button className="aasa-primary" disabled={busy || (!verified && code.length > 0 && code.length !== 8)}>{busy ? "Please wait…" : verified ? "Request email change" : code ? "Verify current account" : "Send code to current email"}</button>
+      <button className="aasa-primary" disabled={busy || (!verified && sent && code.length !== 8)}>{busy ? "Please wait…" : verified ? "Request email change" : sent ? "Verify current account" : "Send code to current email"}</button>
       {message && <p className="aasa-notice" role="status">{message}</p>}
       {error && <p className="aasa-error" role="alert">{error}</p>}
       <a className="aasa-link" href="./">Back to AASA</a>
