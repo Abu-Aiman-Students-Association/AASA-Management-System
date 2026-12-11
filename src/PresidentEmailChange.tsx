@@ -6,7 +6,8 @@ const NEW_EMAIL = "alimusagalamaji87@gmail.com";
 
 export default function PresidentEmailChange() {
   const [code, setCode] = useState("");
-  const [verified, setVerified] = useState(false);\n  const [sent, setSent] = useState(false);
+  const [verified, setVerified] = useState(false);
+  const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
