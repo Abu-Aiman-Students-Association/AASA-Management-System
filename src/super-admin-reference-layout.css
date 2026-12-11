@@ -75,3 +75,52 @@
  .aasa-super-admin-login .aasa-actions button{padding:6px 7px!important;font-size:10px!important}
  .aasa-super-admin-login .aasa-auth-feature-list span{font-size:9px!important}
 }
+
+/* Mobile correction: keep the entire green masthead above the ivory login form. */
+@media(max-width:700px){
+ .aasa-super-admin-login{overflow-x:hidden!important;overflow-y:visible!important;background:#faf7ef!important}
+ .aasa-super-admin-login:before{height:430px!important;clip-path:polygon(0 0,100% 0,100% 88%,82% 93%,60% 97%,38% 99%,16% 97%,0 91%)!important}
+ .aasa-super-admin-login:after{height:438px!important;background:linear-gradient(transparent 0 88%,#c9a64d 88.1%,#f0d88b 89.2%,transparent 90%)!important}
+ .aasa-super-admin-login>header{box-sizing:border-box!important;width:100%!important;min-height:104px!important;height:104px!important;padding:12px 14px 8px!important;position:relative!important;z-index:3!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+ .aasa-super-admin-login>header .aasa-brand{flex:0 1 auto!important;min-width:0!important;gap:8px!important}
+ .aasa-super-admin-login>header .aasa-brand-logo{width:58px!important;height:58px!important;min-width:58px!important;max-width:58px!important;min-height:58px!important;max-height:58px!important;flex:0 0 58px!important}
+ .aasa-super-admin-login>header .aasa-brand>div{padding-left:9px!important}
+ .aasa-super-admin-login>header .aasa-brand b{font-size:25px!important;line-height:1!important}
+ .aasa-super-admin-login>header .aasa-brand small{max-width:150px!important;margin-top:5px!important;font-size:7px!important;line-height:1.35!important;letter-spacing:.07em!important}
+ .aasa-super-admin-login .aasa-actions{flex:0 0 auto!important}
+ .aasa-super-admin-login .aasa-actions nav{gap:0!important;padding:2px!important}
+ .aasa-super-admin-login .aasa-actions button{padding:6px 7px!important;font-size:9px!important;line-height:1.2!important}
+ .aasa-super-admin-login .aasa-content{box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-height:0!important;margin:0 auto!important;padding:3px 18px 34px!important;position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:0!important}
+ .aasa-super-admin-login .aasa-auth-heading{width:100%!important;max-width:100%!important;margin:0 auto!important}
+ .aasa-super-admin-login .aasa-auth-heading h1{max-width:100%!important;margin:5px auto 8px!important;font-size:clamp(29px,7.5vw,36px)!important;line-height:1.08!important;letter-spacing:-.035em!important;white-space:normal!important}
+ .aasa-super-admin-login .aasa-auth-heading .aasa-intro{max-width:340px!important;margin:0 auto!important;font-size:12px!important;line-height:1.45!important}
+ .aasa-super-admin-login .aasa-auth-feature-list{width:100%!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:center!important;gap:clamp(7px,2vw,14px)!important;margin:19px auto 18px!important}
+ .aasa-super-admin-login .aasa-auth-feature-list span{min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;flex:1 1 0!important;text-align:center!important;font-size:9px!important;line-height:1.2!important}
+ .aasa-super-admin-login .aasa-auth-feature-list b{width:30px!important;height:30px!important;min-width:30px!important;flex:0 0 30px!important;font-size:9px!important}
+ .aasa-super-admin-login .aasa-auth-card{box-sizing:border-box!important;width:min(100%,520px)!important;max-width:520px!important;margin:10px auto 0!important;padding:9px 4px 24px!important;background:transparent!important;position:relative!important;z-index:2!important}
+ .aasa-super-admin-login .aasa-auth-card-brand{margin:0 0 4px!important}
+ .aasa-super-admin-login .aasa-auth-card-seal{font-size:28px!important;line-height:1.25!important}
+ .aasa-super-admin-login .aasa-auth-role{margin:5px auto 10px!important;font-size:9px!important;letter-spacing:.2em!important}
+ .aasa-super-admin-login .aasa-login h2{margin:4px 0 5px!important;font-size:clamp(30px,7.5vw,36px)!important;line-height:1.12!important}
+ .aasa-super-admin-login .aasa-login>p:not(.aasa-notice){max-width:330px!important;margin:0 auto 15px!important;font-size:12px!important;line-height:1.45!important}
+ .aasa-super-admin-login .aasa-login label{margin:15px 0 4px!important;font-size:12px!important}
+ .aasa-super-admin-login .aasa-login input{min-height:47px!important;padding:9px 4px!important;font-size:15px!important}
+ .aasa-super-admin-login .aasa-login button.aasa-primary{min-height:54px!important;margin:19px 0 10px!important;font-size:14px!important}
+ .aasa-super-admin-login .aasa-login button.aasa-secondary{min-height:50px!important;margin:9px 0 0!important;font-size:13px!important}
+ .aasa-super-admin-login .aasa-login .aasa-link{margin:15px auto 0!important;font-size:12px!important}
+ .aasa-super-admin-login .aasa-auth-assurance{flex-wrap:wrap!important;gap:7px 14px!important;margin-top:19px!important;padding-top:13px!important}
+ .aasa-super-admin-login .aasa-auth-assurance span{font-size:9px!important}
+}
+@media(max-width:390px){
+ .aasa-super-admin-login:before{height:418px!important}
+ .aasa-super-admin-login:after{height:426px!important}
+ .aasa-super-admin-login>header{min-height:96px!important;height:96px!important;padding:10px 10px 6px!important}
+ .aasa-super-admin-login>header .aasa-brand-logo{width:52px!important;height:52px!important;min-width:52px!important;max-width:52px!important;min-height:52px!important;max-height:52px!important;flex-basis:52px!important}
+ .aasa-super-admin-login>header .aasa-brand b{font-size:22px!important}
+ .aasa-super-admin-login>header .aasa-brand small{max-width:132px!important;font-size:6.5px!important}
+ .aasa-super-admin-login .aasa-actions button{padding:5px 6px!important;font-size:8px!important}
+ .aasa-super-admin-login .aasa-auth-heading h1{font-size:29px!important}
+ .aasa-super-admin-login .aasa-auth-feature-list span{font-size:8px!important}
+ .aasa-super-admin-login .aasa-auth-feature-list{margin:16px auto 14px!important}
+ .aasa-super-admin-login .aasa-auth-card{margin-top:7px!important}
+}
