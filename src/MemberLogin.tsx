@@ -80,7 +80,10 @@ export default function MemberLogin() {
       setNotice(t.success);
       // Reload only after the membership link and active-member check finish.
       // This lets the app resolve the authenticated member against the completed database state.
-      window.location.assign("./");
+      const requestedPortal = new URLSearchParams(window.location.search).get("portal");
+      if (requestedPortal === "president") window.location.assign("./?portal=president");
+      else if (requestedPortal === "member") window.location.assign("./?portal=member");
+      else window.location.assign("./");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not verify this member account.");
     } finally { setBusy(false); }
