@@ -47,7 +47,7 @@ export default function PresidentDashboard() {
       if(a.error||p.error)throw a.error??p.error;
       setAppointments((a.data??[]) as Appointment[]);setPositions((p.data??[]) as Position[]);
       setMeetings(mt.error?[]:(mt.data??[]) as Meeting[]);setProjects(pr.error?[]:(pr.data??[]) as Project[]);
-      setAvailable({members:!mc.error,committees:!cc.error,activeProjects:!pc.error,meetings:!mt.error});
+      setAvailable({members:!mc.error,committees:!cc.error,activeProjects:!pc.error&&!pr.error,meetings:!mt.error});
       setCounts({members:mc.count??0,committees:cc.count??0,activeProjects:pc.count??0});
     }catch(e){setError(e instanceof Error?e.message:copy.error)}
     finally{setLoading(false)}
