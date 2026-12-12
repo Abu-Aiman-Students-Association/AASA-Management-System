@@ -52,14 +52,14 @@ export default function PresidentEmailChange() {
     <p className="aasa-kicker">AASA · SECURE ACCOUNT RECOVERY</p>
     <h1>President account email update</h1>
     <p>Verify the current email first. The change is completed only after Supabase email confirmation.</p>
-    <form className="aasa-panel aasa-login" onSubmit={verified ? changeEmail : sent ? verify : sendCode}>
-      <label>Current email</label><input type="email" value={OLD_EMAIL} readOnly />
+    <form className="aasa-panel aasa-login" style={{ width: "100%", maxWidth: 520, boxSizing: "border-box", marginInline: "auto", padding: "clamp(16px, 4vw, 28px)", overflow: "hidden" }} onSubmit={verified ? changeEmail : sent ? verify : sendCode}>
+      <label style={{ display: "block", marginBottom: 8 }}>Current email</label><input style={{ display: "block", width: "100%", maxWidth: "100%", minWidth: 0, boxSizing: "border-box", marginBottom: 16 }} type="email" value={OLD_EMAIL} readOnly />
       {!verified && sent && <><label>8-digit verification code</label><input value={code} onChange={e => setCode(e.target.value.replace(/\D/g,"").slice(0,8))} inputMode="numeric" autoComplete="one-time-code" required /></>}
-      {verified && <><label>New email</label><input type="email" value={NEW_EMAIL} readOnly /></>}
-      <button className="aasa-primary" disabled={busy || (!verified && sent && code.length !== 8)}>{busy ? "Please wait…" : verified ? "Request email change" : sent ? "Verify current account" : "Send code to current email"}</button>
+      {verified && <><label style={{ display: "block", marginBottom: 8 }}>New email</label><input style={{ display: "block", width: "100%", maxWidth: "100%", minWidth: 0, boxSizing: "border-box", marginBottom: 16 }} type="email" value={NEW_EMAIL} readOnly /></>}
+      <button className="aasa-primary" style={{ display: "block", width: "100%", maxWidth: "100%", boxSizing: "border-box", whiteSpace: "normal", overflowWrap: "anywhere", marginTop: 8 }} disabled={busy || (!verified && sent && code.length !== 8)}>{busy ? "Please wait…" : verified ? "Request email change" : sent ? "Verify current account" : "Send code to current email"}</button>
       {message && <p className="aasa-notice" role="status">{message}</p>}
       {error && <p className="aasa-error" role="alert">{error}</p>}
-      <a className="aasa-link" href="./">Back to AASA</a>
+      <a className="aasa-link" style={{ display: "inline-block", marginTop: 18, maxWidth: "100%", overflowWrap: "anywhere" }} href="./">Back to AASA</a>
     </form>
   </section></main>;
 }
