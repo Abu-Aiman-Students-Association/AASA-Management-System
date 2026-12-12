@@ -45,7 +45,10 @@ export default function PresidentDashboard() {
       ]);
       const [a,p,mt,pr,pc,mc,cc]=results;
       if(a.error||p.error)throw a.error??p.error;
-      const activeAppointments=(a.data??[]) as Appointment[];const activePositions=(p.data??[]) as Position[];\n      const hasVerifiedPresidentAppointment=activeAppointments.some(x=>x.member_id===m.id&&activePositions.some(y=>y.id===x.position_id&&y.title.trim().toLowerCase()==="president"&&y.status==="filled"));\n      if(!hasVerifiedPresidentAppointment)throw new Error("Verified President appointment required");\n      setAppointments(activeAppointments);setPositions(activePositions);
+      const activeAppointments=(a.data??[]) as Appointment[];const activePositions=(p.data??[]) as Position[];
+      const hasVerifiedPresidentAppointment=activeAppointments.some(x=>x.member_id===m.id&&activePositions.some(y=>y.id===x.position_id&&y.title.trim().toLowerCase()==="president"&&y.status==="filled"));
+      if(!hasVerifiedPresidentAppointment)throw new Error("Verified President appointment required");
+      setAppointments(activeAppointments);setPositions(activePositions);
       setMeetings(mt.error?[]:(mt.data??[]) as Meeting[]);setProjects(pr.error?[]:(pr.data??[]) as Project[]);
       setAvailable({members:!mc.error,committees:!cc.error,activeProjects:!pc.error&&!pr.error,meetings:!mt.error});
       setCounts({members:mc.count??0,committees:cc.count??0,activeProjects:pc.count??0});
