@@ -35,9 +35,9 @@ export default function PresidentDashboard() {
       if(memberError)throw memberError;if(!m)throw new Error("No active linked member");
       setMember(m as Member);
       const results=await Promise.all([
-        supabase.from("aasa_leadership_appointments").select("id,position_id,member_id,start_date,end_date,status").eq("status","active").is("end_date",null).order("start_date",{ascending:false}).limit(100),
+        supabase.from("aasa_leadership_appointments").select("id,position_id,member_id,start_date,end_date,status").eq("status","active").eq("approval_status","APPROVED").eq("is_test_record",false).is("end_date",null).order("start_date",{ascending:false}).limit(100),
         supabase.from("aasa_positions").select("id,title,status").order("title"),
-        supabase.from("aasa_meetings").select("id,title,starts_at,venue,status").in("status",["scheduled","published","approved"]).gte("starts_at",new Date().toISOString()).order("starts_at").limit(6),
+        supabase.from("aasa_meetings").select("id,title,starts_at,venue,status").eq("status","scheduled").gte("starts_at",new Date().toISOString()).order("starts_at").limit(6),
         supabase.from("aasa_projects").select("id,project_code,title,status,approval_status").in("status",["approved","active"]).order("created_at",{ascending:false}).limit(6),
         supabase.from("aasa_projects").select("id",{count:"exact",head:true}).in("status",["approved","active"]),
         supabase.from("aasa_members").select("id",{count:"exact",head:true}).eq("status","active"),
@@ -45,7 +45,7 @@ export default function PresidentDashboard() {
       ]);
       const [a,p,mt,pr,pc,mc,cc]=results;
       if(a.error||p.error)throw a.error??p.error;
-      setAppointments((a.data??[]) as Appointment[]);setPositions((p.data??[]) as Position[]);
+      const activeAppointments=(a.data??[]) as Appointment[];const activePositions=(p.data??[]) as Position[];\n      const hasVerifiedPresidentAppointment=activeAppointments.some(x=>x.member_id===m.id&&activePositions.some(y=>y.id===x.position_id&&y.title.trim().toLowerCase()==="president"&&y.status==="filled"));\n      if(!hasVerifiedPresidentAppointment)throw new Error("Verified President appointment required");\n      setAppointments(activeAppointments);setPositions(activePositions);
       setMeetings(mt.error?[]:(mt.data??[]) as Meeting[]);setProjects(pr.error?[]:(pr.data??[]) as Project[]);
       setAvailable({members:!mc.error,committees:!cc.error,activeProjects:!pc.error&&!pr.error,meetings:!mt.error});
       setCounts({members:mc.count??0,committees:cc.count??0,activeProjects:pc.count??0});
