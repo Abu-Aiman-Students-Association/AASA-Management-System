@@ -42,7 +42,8 @@ export default function PresidentEmailChange() {
       setError("Please verify the current President account first.");
       setBusy(false); return;
     }
-    const result = await supabase.auth.updateUser({ email: NEW_EMAIL });
+    const emailRedirectTo = `${window.location.origin}${window.location.pathname}?president-email-update=1`;
+    const result = await supabase.auth.updateUser({ email: NEW_EMAIL }, { emailRedirectTo });
     if (result.error) setError(result.error.message);
     else setMessage("Email-change request submitted. Open the confirmation email sent to the new address to finish. Existing account roles and membership are unchanged.");
     setBusy(false);
