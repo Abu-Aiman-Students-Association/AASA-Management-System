@@ -482,3 +482,19 @@ test("administrator login supports OTP and Supabase WebAuthn passkeys without by
   assert.match(dashboardSource, /window\.isSecureContext/);
   assert.match(dashboardSource, /PublicKeyCredential/);
 });
+
+
+const presidentDashboardSource = await readFile(new URL("../src/PresidentDashboard.tsx", import.meta.url), "utf8");
+test("President Executive Office requires an active, approved, non-test President appointment linked to the signed-in member", () => {
+  assert.match(presidentDashboardSource, /eq\("approval_status","APPROVED"\)/);
+  assert.match(presidentDashboardSource, /eq\("is_test_record",false\)/);
+  assert.match(presidentDashboardSource, /hasVerifiedPresidentAppointment/);
+  assert.match(presidentDashboardSource, /x\.member_id===m\.id/);
+  assert.match(presidentDashboardSource, /y\.title\.trim\(\)\.toLowerCase\(\)==="president"/);
+  assert.match(presidentDashboardSource, /y\.status==="filled"/);
+});
+
+test("President dashboard lists only scheduled future meetings and does not mutate governance records", () => {
+  assert.match(presidentDashboardSource, /from\("aasa_meetings"\)[\s\S]*?eq\("status","scheduled"\)[\s\S]*?gte\("starts_at"/);
+  assert.doesNotMatch(presidentDashboardSource, /from\(["']aasa_(meetings|committees)["']\)\.(insert|update|upsert|delete)\s*\(/);
+});
