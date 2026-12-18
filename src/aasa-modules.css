@@ -288,3 +288,23 @@
 .aasa-module-work .aasa-card-kind-external {
   border:1px solid #bdcfc5;background:#e8f0eb;color:#315d4b;
 }
+
+
+/* Machine-readable Code 128 barcode for the official card number. */
+.aasa-module-work .aasa-code128-label {
+  margin-top:7px;color:#60756a;font-size:clamp(6px,.8vw,8px);
+  font-weight:800;letter-spacing:.08em;
+}
+.aasa-module-work .aasa-card-code128 {
+  display:block;width:100%;max-width:230px;height:48px;overflow:visible;
+  background:#fff;shape-rendering:crispEdges;
+}
+.aasa-module-work .aasa-card-code128 text {
+  fill:#18372c;font-family:Arial,sans-serif;font-size:10px;
+}
+@media(max-width:620px) {
+  .aasa-module-work .aasa-card-code128 {max-width:250px;height:48px}
+}
+@media print {
+  .aasa-module-work .aasa-card-code128 {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
