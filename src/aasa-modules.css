@@ -247,3 +247,44 @@
     print-color-adjust:exact; -webkit-print-color-adjust:exact;
   }
 }
+
+
+/* Three approved AASA identity-card classes: Executive, School and External.
+   Presentation only; membership classification is read from existing records. */
+.aasa-module-work .aasa-card-executive {
+  border:2px solid #c9a64f;
+  background:linear-gradient(145deg,#fdfbf3 0%,#fff 48%,#f4f8f4 100%);
+}
+.aasa-module-work .aasa-card-executive .aasa-card-front-header,
+.aasa-module-work .aasa-card-executive .aasa-card-back-header {
+  border-bottom-color:#c7a34b;
+}
+.aasa-module-work .aasa-card-kind-executive {
+  border:1px solid #d4b65f;
+  background:linear-gradient(135deg,#164f39,#082f22);
+  color:#f9e9ae;
+}
+.aasa-module-work .aasa-card-school {
+  border:2px solid #315f91;
+  background:linear-gradient(145deg,#f3f8ff 0%,#fff 52%,#edf4fc 100%);
+  color:#173b60;
+}
+.aasa-module-work .aasa-card-school .aasa-card-back-header {border-bottom-color:#4c78a8}
+.aasa-module-work .aasa-card-school .aasa-card-back-header strong,
+.aasa-module-work .aasa-card-school .aasa-card-back-copy strong,
+.aasa-module-work .aasa-card-school .aasa-card-details-title {color:#1d5487}
+.aasa-module-work .aasa-card-kind-school {
+  border:1px solid #b8cce2;background:#e7f0fa;color:#194e7d;
+}
+.aasa-module-work .aasa-card-external {
+  border:2px solid #829b91;
+  background:linear-gradient(145deg,#f3f8f5 0%,#fff 52%,#edf3f0 100%);
+  color:#23483b;
+}
+.aasa-module-work .aasa-card-external .aasa-card-back-header {border-bottom-color:#91a99e}
+.aasa-module-work .aasa-card-external .aasa-card-back-header strong,
+.aasa-module-work .aasa-card-external .aasa-card-back-copy strong,
+.aasa-module-work .aasa-card-external .aasa-card-details-title {color:#315d4b}
+.aasa-module-work .aasa-card-kind-external {
+  border:1px solid #bdcfc5;background:#e8f0eb;color:#315d4b;
+}
