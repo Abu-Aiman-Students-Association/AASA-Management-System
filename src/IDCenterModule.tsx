@@ -11,7 +11,7 @@ type Member = {
   occupation: string | null;
 };
 type Card = { id: string; member_id: string; card_number: string; qr_token: string; status: string; issued_at: string; revoked_at: string | null };
-type LeadershipRole = { member_id: string; position_id: string; start_date: string; end_date: string | null; status: string };
+type LeadershipRole = { member_id: string; position_id: string; start_date: string; end_date: string | null; status: string; approval_status: string };
 type LeadershipPosition = { id: string; title: string };
 type CardClass = "executive" | "school" | "external";
 type Preview = { member: Member; card: Card; photoUrl: string; qrUrl: string; rank: string; cardClass: CardClass; termStart: string | null; termEnd: string | null };
@@ -39,7 +39,7 @@ export default function IDCenterModule({ lang, canIssue, canRevoke }: { lang: "e
     const [m,c,a,p] = await Promise.all([
       supabase.rpc("aasa_list_id_center_members"),
       supabase.from("aasa_member_cards").select("id,member_id,card_number,qr_token,status,issued_at,revoked_at").order("issued_at",{ascending:false}).limit(1000),
-      supabase.from("aasa_leadership_appointments").select("member_id,position_id,start_date,end_date,status").eq("status","active").is("end_date",null).order("start_date",{ascending:false}),
+      supabase.from("aasa_leadership_appointments").select("member_id,position_id,start_date,end_date,status,approval_status").eq("status","active").eq("approval_status","APPROVED").eq("is_test_record",false).is("end_date",null).order("start_date",{ascending:false}),
       supabase.from("aasa_positions").select("id,title")
     ]);
     if(m.error) throw m.error;
