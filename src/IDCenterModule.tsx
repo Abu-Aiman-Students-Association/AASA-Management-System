@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import JsBarcode from "jsbarcode";
 import { supabase } from "./lib/supabase";
 import QRCode from "qrcode";
 
@@ -27,6 +28,7 @@ export default function IDCenterModule({ lang, canIssue, canRevoke }: { lang: "e
   const [error,setError] = useState("");
   const [notice,setNotice] = useState("");
   const [preview,setPreview] = useState<Preview|null>(null);
+  const barcodeRef = useRef<SVGSVGElement|null>(null);
   const t = {
     en:{intro:"Issue, manage, print and verify official AASA membership identity cards.",total:"Total cards",active:"Active cards",revoked:"Revoked / expired",eligible:"Members eligible",register:"OFFICIAL ID REGISTER",search:"Search member name, member number or card number…",all:"All card statuses",activeFilter:"Active",revokedFilter:"Revoked",expired:"Expired",member:"Member",memberNo:"ID number",cardNo:"Card number",issued:"Issued",status:"Status",actions:"Actions",issue:"Issue ID card",view:"View / print",revoke:"Revoke card",none:"No ID card records found.",refresh:"Refresh",print:"Print membership card",close:"Close",confirm:"Revoke this identity card? The QR verification will no longer show it as valid.",loadError:"Could not load ID records. Check membership read permissions.",issuedNotice:"Identity card issued.",revokedNotice:"Identity card revoked.",eligibleNote:"Active members without an active ID card",front:"OFFICIAL MEMBERSHIP CARD",back:"AASA · MEMBER VERIFICATION",verify:"VERIFY MEMBERSHIP",scan:"Scan to confirm current membership status against the official AASA register.",details:"MEMBER DETAILS",notGovernment:"This card belongs to the named member. Not a government-issued identity document.",activeMember:"ACTIVE MEMBER",notActive:"NOT ACTIVE",memberType:"MEMBERSHIP TYPE",nationality:"NATIONALITY",country:"COUNTRY",state:"STATE",capital:"STATE CAPITAL",lga:"LGA",ward:"WARD",occupation:"OCCUPATION",phone:"PHONE",address:"ADDRESS",noPhoto:"PHOTO"},
     ha:{intro:"Samar da katin shaidar memba na AASA, sarrafawa, bugawa da tabbatarwa.",total:"Jimillar katuna",active:"Katuna masu aiki",revoked:"An soke / sun ƙare",eligible:"Membobin da suka cancanta",register:"JERIN KATUNAN SHAIDA",search:"Nemi suna, lambar memba ko lambar kati…",all:"Dukkan matsayi",activeFilter:"Mai aiki",revokedFilter:"An soke",expired:"Ya ƙare",member:"Memba",memberNo:"Lambar shaida",cardNo:"Lambar kati",issued:"An bayar",status:"Matsayi",actions:"Ayyuka",issue:"Bayar da katin shaida",view:"Duba / buga",revoke:"Soke kati",none:"Ba a sami katin shaida ba.",refresh:"Sabunta",print:"Buga katin memba",close:"Rufe",confirm:"A soke wannan kati? QR ɗinsa ba zai sake nuna shi a matsayin ingantacce ba.",loadError:"An kasa loda bayanan kati. Duba izinin karanta membobi.",issuedNotice:"An bayar da katin shaida.",revokedNotice:"An soke katin shaida.",eligibleNote:"Membobin da suke aiki amma ba su da kati mai aiki",front:"KATIN SHAIDAR MEMBA",back:"AASA · TABBATAR DA MEMBA",verify:"TABBATAR DA MEMBA",scan:"Duba QR domin tabbatar da matsayin membobinsa a rajistar AASA ta hukuma.",details:"BAYANAN MEMBA",notGovernment:"Katin na wanda aka rubuta sunansa ne. Ba katin shaidar gwamnati ba ne.",activeMember:"MEMBA MAI AIKI",notActive:"BA YA AIKI",memberType:"NAU'IN MEMBA",nationality:"ƘASA",country:"Ƙasar zama",state:"JIHA",capital:"BABBAR BIRNI",lga:"KARAMAR HUKUMA",ward:"UNGUWA",occupation:"SANA'A",phone:"WAYA",address:"ADIRESHI",noPhoto:"HOTO"},
@@ -107,6 +109,10 @@ export default function IDCenterModule({ lang, canIssue, canRevoke }: { lang: "e
     finally{setBusy(false);}
   }
   const date=(value:string)=>new Date(value).toLocaleDateString();
+  useEffect(()=>{
+    if(!preview || !barcodeRef.current) return;
+    JsBarcode(barcodeRef.current, preview.card.card_number, {format:"CODE128",width:1.35,height:34,displayValue:true,fontSize:10,margin:0,lineColor:"#18372c",background:"#ffffff"});
+  },[preview]);
   return <div className="aasa-module-work">
     <section className="aasa-overview-cards aasa-live-metrics">
       <article><span className="aasa-card-icon">▣</span><small>{t.total}</small><strong>{cards.length}</strong><p>AASA identity card register</p></article>
