@@ -127,12 +127,76 @@ export default function IDCenterModule({ lang, canIssue, canRevoke }: { lang: "e
     </section>
     {canIssue&&<section className="aasa-panel"><div className="aasa-section-heading"><div><p className="aasa-kicker">ISSUANCE · ACTIVE MEMBERS ONLY</p><h3>{t.eligible}</h3></div></div><div className="aasa-table-wrap"><table className="aasa-table"><thead><tr><th>{t.member}</th><th>OFFICE / RANK</th><th>{t.memberNo}</th><th>{t.status}</th><th>{t.actions}</th></tr></thead><tbody>{members.filter(m=>m.status==="active"&&!cards.some(c=>c.member_id===m.id&&c.status==="active")).map(m=><tr key={m.id}><td><strong>{m.full_name}</strong></td><td><span className={leadershipByMember.has(m.id)?"aasa-pill aasa-leadership-pill":"aasa-pill"}>{rankFor(m.id)}</span></td><td>{m.member_number}</td><td><span className="aasa-pill active">{m.status}</span></td><td>{m.photo_path?<button type="button" className="aasa-primary" disabled={busy} onClick={()=>void issue(m)}>{t.issue}</button>:<span className="aasa-muted">Upload member photo first</span>}</td></tr>)}</tbody></table></div>{eligible===0&&<p className="aasa-muted">{t.eligibleNote}: 0</p>}</section>}
     {notice&&<p className="aasa-notice" role="status">{notice}</p>}{error&&<p className="aasa-error" role="alert">{error}</p>}
-    {preview&&<div className="aasa-card-overlay" role="dialog" aria-modal="true" aria-label="Membership card preview"><div className="aasa-card-dialog"><div className="aasa-card-actions"><strong>{t.view}</strong><button type="button" className="aasa-secondary" onClick={()=>setPreview(null)}>{t.close}</button></div><div className="aasa-card-sheet">
-      <article className={"aasa-print-card aasa-card-front aasa-card-"+preview.cardClass}><div className="aasa-card-front-header"><img src={import.meta.env.BASE_URL+"aasa-logo.svg"} alt="Official AASA crest"/><div className="aasa-card-brand"><strong>ABU-AIMAN STUDENTS’ ASSOCIATION</strong><span>رابطة طلاب مدرسة أبوأيمن لتحفيظ القرآن الكريم والدراسات الإسلامية</span><small>العلم نور</small></div><span className={"aasa-card-kind aasa-card-kind-"+preview.cardClass}>{cardClassLabel(preview.cardClass)}</span><div className="aasa-card-national-emblem-wrap"><img className="aasa-card-national-emblem" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Coat_of_arms_of_Nigeria.svg" alt="Coat of Arms of the Federal Republic of Nigeria"/></div></div>
-      <div className="aasa-card-front-main">{preview.photoUrl?<img className="aasa-member-photo" src={preview.photoUrl} alt={preview.member.full_name}/>:<div className="aasa-member-photo aasa-photo-placeholder">{t.noPhoto}</div>}<div className="aasa-card-identity"><small className="aasa-card-eyebrow">{t.front} · {cardClassLabel(preview.cardClass)}</small><h2>{preview.member.full_name}</h2><div className={"aasa-card-rank "+(preview.rank!=="MEMBER"?"is-leadership":"")}>{preview.rank.toUpperCase()}</div><small className="aasa-card-id-label">{t.memberNo}</small><p className="aasa-card-member-number">{preview.member.member_number}</p><div className="aasa-card-meta"><span><small>{t.memberType}</small><b>{preview.member.membership_type.toUpperCase()}</b></span><span><small>{t.issued}</small><b>{date(preview.card.issued_at)}</b></span><span><small>EXPIRY DATE</small><b>—</b></span></div>{preview.termStart&&<small className="aasa-card-term">TERM: {date(preview.termStart)}{preview.termEnd?" – "+date(preview.termEnd):" – PRESENT"}</small>}</div><div className="aasa-card-front-qr"><img src={preview.qrUrl} alt="QR code to verify membership"/><strong>VERIFY MEMBER</strong></div></div>
-      <div className="aasa-card-front-footer"><strong className={preview.member.status==="active"&&preview.card.status==="active"?"is-active":"is-inactive"}>{preview.member.status==="active"&&preview.card.status==="active"?t.activeMember:t.notActive}</strong><span>Card No. {preview.card.card_number}</span></div></article>
-      <article className={"aasa-print-card aasa-card-back aasa-card-"+preview.cardClass}><div className="aasa-card-back-header"><img src={import.meta.env.BASE_URL+"aasa-logo.svg"} alt="Official AASA crest"/><div><strong>{t.back}</strong><small>{cardClassLabel(preview.cardClass)} · UNITY · KNOWLEDGE · SERVICE</small></div></div><div className="aasa-card-back-main"><div className="aasa-card-verification"><div className="aasa-card-back-copy"><strong>{t.verify}</strong><p>{t.scan}</p><small>{t.memberNo}</small><b>{preview.member.member_number}</b><small>{t.cardNo}</small><b>{preview.card.card_number}</b><small className="aasa-code128-label">CODE 128 · CARD NUMBER</small><svg ref={barcodeRef} className="aasa-card-code128" role="img" aria-label={"Code 128 barcode for "+preview.card.card_number}/></div></div>
-      <div className="aasa-card-member-details"><strong className="aasa-card-details-title">{t.details}</strong><div className="aasa-card-details-grid">{[[t.nationality,preview.member.nationality],[t.country,preview.member.country_of_residence],[t.state,preview.member.state_of_residence],[t.capital,preview.member.country_of_residence==="Nigeria"?capitals[preview.member.state_of_residence||""]:null],[t.lga,preview.member.local_government_area],[t.ward,preview.member.ward],[t.occupation,preview.member.occupation],[t.phone,preview.member.phone],[t.address,preview.member.address,"address"]].filter(x=>Boolean(x[1]?.trim())).map(([label,value,extra])=><span key={String(label)} className={extra==="address"?"aasa-card-detail-address":""}><small>{label}</small><b>{value}</b></span>)}</div></div></div><footer>{t.notGovernment}</footer></article>
+    {preview&&<div className="aasa-card-overlay" role="dialog" aria-modal="true" aria-label="Membership card preview"><div className="aasa-card-dialog"><div className="aasa-card-actions"><strong>{t.view}</strong><button type="button" className="aasa-secondary" onClick={()=>setPreview(null)}>{t.close}</button></div><div className="aasa-card-sheet aasa-reference-card-sheet">
+      <article className={"aasa-print-card aasa-card-front aasa-card-"+preview.cardClass+" aasa-reference-front"}>
+        <header className="aasa-reference-front-banner">
+          <img src={import.meta.env.BASE_URL+"aasa-logo.svg"} alt="Official AASA crest"/>
+          <div className="aasa-reference-brand">
+            <strong>ABU-AIMAN STUDENTS’ ASSOCIATION</strong>
+            <span>رابطة طلاب مدرسة أبوأيمن لتحفيظ القرآن والدراسات الإسلامية</span>
+            <b>A A S A</b>
+            <small>UNITY · KNOWLEDGE · SERVICE</small>
+          </div>
+          <svg className="aasa-reference-mosque" viewBox="0 0 100 90" role="img" aria-label="Decorative mosque emblem">
+            <path d="M12 70h76M20 70V43l30-20 30 20v27M32 70V48h36v22M43 70V53h14v17M50 23V9m-5 6h10M50 9l-5 7h10zM20 43l-7-7m67 7 7-7" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M50 23c-7 0-12 5-12 12h24c0-7-5-12-12-12z" fill="currentColor"/>
+          </svg>
+        </header>
+        <div className="aasa-reference-front-body">
+          {preview.photoUrl?<img className="aasa-member-photo aasa-reference-photo" src={preview.photoUrl} alt={preview.member.full_name}/>:<div className="aasa-member-photo aasa-photo-placeholder">{t.noPhoto}</div>}
+          <div className="aasa-reference-identity">
+            <small className="aasa-card-eyebrow">{t.front}</small>
+            <h2>{preview.member.full_name}</h2>
+            <span className="aasa-reference-membership-type">{preview.member.membership_type.toUpperCase()}</span>
+            {preview.rank!=="MEMBER"&&<span className="aasa-reference-rank">{preview.rank.toUpperCase()}</span>}
+            <small className="aasa-card-id-label">{t.memberNo}</small>
+            <strong className="aasa-reference-member-number">{preview.member.member_number}</strong>
+            <div className="aasa-reference-front-meta">
+              <span><small>{t.issued}</small><b>{date(preview.card.issued_at)}</b></span>
+              <span><small>EXPIRY DATE</small><b>—</b></span>
+            </div>
+          </div>
+          <div className="aasa-reference-front-qr">
+            <img src={preview.qrUrl} alt="QR code to verify AASA membership"/>
+            <strong>VERIFY MEMBER</strong>
+          </div>
+        </div>
+        <footer className="aasa-reference-front-footer">
+          <strong className={preview.member.status==="active"&&preview.card.status==="active"?"is-active":"is-inactive"}>{preview.member.status==="active"&&preview.card.status==="active"?t.activeMember:t.notActive}</strong>
+          <span>Card No. {preview.card.card_number}</span>
+        </footer>
+      </article>
+      <article className={"aasa-print-card aasa-card-back aasa-card-"+preview.cardClass+" aasa-reference-back"}>
+        <header className="aasa-reference-back-banner">
+          <div className="aasa-reference-back-brand"><img src={import.meta.env.BASE_URL+"aasa-logo.svg"} alt="AASA crest"/><strong>AASA</strong></div>
+          <div className="aasa-reference-back-title"><strong>MEMBERSHIP VERIFICATION</strong><small>Official AASA Member · Verify Authenticity</small></div>
+          <span className="aasa-reference-card-number">Card No. {preview.card.card_number}</span>
+        </header>
+        <div className="aasa-reference-back-body">
+          <section className="aasa-reference-details">
+            <strong className="aasa-card-details-title">{t.details}</strong>
+            <div className="aasa-reference-detail-list">
+              <span><small>{t.nationality}</small><b>{preview.member.nationality||"—"}</b></span>
+              <span><small>STATE / LGA</small><b>{[preview.member.state_of_residence,preview.member.local_government_area].filter(Boolean).join(" / ")||"—"}</b></span>
+              <span><small>{t.occupation}</small><b>{preview.member.occupation||"—"}</b></span>
+            </div>
+            <div className="aasa-reference-watermark"><img src={import.meta.env.BASE_URL+"aasa-logo.svg"} alt=""/></div>
+          </section>
+          <section className="aasa-reference-verification">
+            <strong>✓ VERIFICATION</strong>
+            <p>Scan the QR code on the front or use the official AASA verification portal.</p>
+            <span>✓ Scan the QR code on the front.</span>
+            <span>✓ Enter the Membership ID or Card No.</span>
+            <span>✓ Confirm the member’s current status.</span>
+            <small>OFFICIAL AASA MEMBERSHIP REGISTER</small>
+          </section>
+        </div>
+        <footer className="aasa-reference-back-footer">
+          <div className="aasa-reference-signature"><span></span><strong>Association President</strong></div>
+          <div className="aasa-reference-seal"><img src={import.meta.env.BASE_URL+"aasa-logo.svg"} alt="AASA official seal"/><b>AASA</b></div>
+          <div className="aasa-reference-barcode"><small>CODE 128 · CARD NUMBER</small><svg ref={barcodeRef} className="aasa-card-code128" role="img" aria-label={"Code 128 barcode for "+preview.card.card_number}/></div>
+        </footer>
+      </article>
     </div><button type="button" className="aasa-primary" onClick={()=>window.print()}>{t.print}</button></div></div>}
   </div>;
 }
