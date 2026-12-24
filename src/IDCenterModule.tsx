@@ -15,7 +15,6 @@ type LeadershipRole = { member_id: string; position_id: string; start_date: stri
 type LeadershipPosition = { id: string; title: string };
 type CardClass = "executive" | "school" | "external";
 type Preview = { member: Member; card: Card; photoUrl: string; qrUrl: string; rank: string; cardClass: CardClass; termStart: string | null; termEnd: string | null };
-const capitals: Record<string,string> = { Abia:"Umuahia",Adamawa:"Yola","Akwa Ibom":"Uyo",Anambra:"Awka",Bauchi:"Bauchi",Bayelsa:"Yenagoa",Benue:"Makurdi",Borno:"Maiduguri","Cross River":"Calabar",Delta:"Asaba",Ebonyi:"Abakaliki",Edo:"Benin City",Ekiti:"Ado-Ekiti",Enugu:"Enugu","Federal Capital Territory (FCT)":"Abuja",Gombe:"Gombe",Imo:"Owerri",Jigawa:"Dutse",Kaduna:"Kaduna",Kano:"Kano",Katsina:"Katsina",Kebbi:"Birnin Kebbi",Kogi:"Lokoja",Kwara:"Ilorin",Lagos:"Ikeja",Nasarawa:"Lafia",Niger:"Minna",Ogun:"Abeokuta",Ondo:"Akure",Osun:"Osogbo",Oyo:"Ibadan",Plateau:"Jos",Rivers:"Port Harcourt",Sokoto:"Sokoto",Taraba:"Jalingo",Yobe:"Damaturu",Zamfara:"Gusau" };
 const memberPhotoBucket = (path: string) => path.startsWith("members/") || path.startsWith("applications/") ? "aasa-member-photos" : "aasa-documents";
 export default function IDCenterModule({ lang, canIssue, canRevoke }: { lang: "en"|"ha"|"ar"; canIssue: boolean; canRevoke: boolean }) {
   const [members,setMembers] = useState<Member[]>([]);
@@ -70,7 +69,6 @@ export default function IDCenterModule({ lang, canIssue, canRevoke }: { lang: "e
     const kind = member.membership_type.trim().toLowerCase().replace(/[ _-]+/g," ");
     return kind.includes("student") || kind.includes("school") ? "school" : "external";
   };
-  const cardClassLabel = (kind:CardClass) => kind==="executive" ? "EXECUTIVE MEMBER" : kind==="school" ? "SCHOOL MEMBER" : "EXTERNAL MEMBER";
   const activeCount = cards.filter(c=>c.status==="active").length;
   const revokedCount = cards.filter(c=>c.status==="revoked"||c.status==="expired").length;
   const eligible = members.filter(m=>m.status==="active"&&Boolean(m.photo_path)&&!cards.some(c=>c.member_id===m.id&&c.status==="active")).length;
