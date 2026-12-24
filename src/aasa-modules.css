@@ -450,3 +450,125 @@
  .aasa-module-work .aasa-card-rank{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
  .aasa-module-work .aasa-card-front-qr{border-color:#d5b45a!important}
 }
+
+
+/* AASA approved green, gold and white front/back card reference.
+   Visual-only replacement: member data, QR token and Code 128 value remain system-generated. */
+.aasa-module-work .aasa-reference-card-sheet{gap:18px}
+.aasa-module-work .aasa-print-card.aasa-reference-front,
+.aasa-module-work .aasa-print-card.aasa-reference-back{
+  border:2px solid #087044!important;border-radius:18px!important;background:#fffefa!important;
+  color:#173d2d!important;box-shadow:0 8px 24px rgba(10,55,35,.12)!important;
+  padding:0!important;display:grid!important;overflow:hidden!important;gap:0!important;
+}
+.aasa-module-work .aasa-reference-front{grid-template-rows:34% 1fr auto!important}
+.aasa-module-work .aasa-reference-front-banner{
+  display:grid;grid-template-columns:clamp(42px,8%,76px) minmax(0,1fr) clamp(42px,8%,76px);
+  align-items:center;gap:12px;padding:8px 18px;color:#fff;
+  background:linear-gradient(110deg,#06452e,#087044 58%,#063d2a);
+  border-bottom:4px solid #d5b45a;position:relative;isolation:isolate;
+}
+.aasa-module-work .aasa-reference-front-banner:after{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:.18;
+  background-image:radial-gradient(circle at 15% 20%,#e4c96d 1px,transparent 2px),radial-gradient(circle at 80% 60%,#e4c96d 1px,transparent 2px);
+  background-size:18px 18px,24px 24px;
+}
+.aasa-module-work .aasa-reference-front-banner>img{width:100%;max-height:76px;object-fit:contain;border-radius:50%;background:#fff}
+.aasa-module-work .aasa-reference-brand{display:grid;gap:3px;text-align:center;min-width:0}
+.aasa-module-work .aasa-reference-brand strong{font-size:clamp(9px,1.55vw,16px);line-height:1.15;letter-spacing:.035em}
+.aasa-module-work .aasa-reference-brand span{font-size:clamp(7px,1vw,10px);line-height:1.25}
+.aasa-module-work .aasa-reference-brand b{color:#e8cb69;font-size:clamp(11px,1.8vw,18px);letter-spacing:.42em}
+.aasa-module-work .aasa-reference-brand small{font-size:clamp(6px,.85vw,9px);letter-spacing:.2em;color:#f4e9c2}
+.aasa-module-work .aasa-reference-mosque{width:100%;max-height:68px;color:#e8cb69}
+.aasa-module-work .aasa-reference-front-body{
+  min-height:0;display:grid;grid-template-columns:19% minmax(0,1fr) 17%;
+  align-items:center;gap:clamp(8px,1.6vw,18px);padding:clamp(9px,1.6vw,18px);
+  background:linear-gradient(135deg,#fff 0%,#fffefa 62%,#f5f8f4 100%);
+}
+.aasa-module-work .aasa-reference-photo{height:100%;max-height:100%;aspect-ratio:3/4;border:2px solid #d5b45a;border-radius:12px}
+.aasa-module-work .aasa-reference-identity{display:grid;align-content:center;gap:5px;min-width:0}
+.aasa-module-work .aasa-reference-identity h2{margin:0;color:#075638;font-size:clamp(15px,2.7vw,27px);line-height:1.12;overflow-wrap:anywhere}
+.aasa-module-work .aasa-reference-membership-type{justify-self:start;padding:5px 13px;border-radius:6px;background:linear-gradient(110deg,#0d6844,#087044);color:#fff;font-size:clamp(7px,1vw,11px);font-weight:900;letter-spacing:.07em}
+.aasa-module-work .aasa-reference-rank{color:#8a6c27;font-size:clamp(6px,.85vw,9px);font-weight:800}
+.aasa-module-work .aasa-reference-member-number{justify-self:start;padding:5px 12px;border:1px solid #d5b45a;border-radius:8px;background:#fff6d9;color:#152f23;font-size:clamp(10px,1.65vw,17px);overflow-wrap:anywhere}
+.aasa-module-work .aasa-reference-front-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:4px}
+.aasa-module-work .aasa-reference-front-meta span{display:grid;gap:3px}
+.aasa-module-work .aasa-reference-front-meta small{color:#728278;font-size:clamp(6px,.8vw,8px)}
+.aasa-module-work .aasa-reference-front-meta b{color:#183d2c;font-size:clamp(8px,1.1vw,11px)}
+.aasa-module-work .aasa-reference-front-qr{display:grid;justify-items:center;gap:4px;padding:6px;border:1px solid #d5b45a;border-radius:10px;background:#fff}
+.aasa-module-work .aasa-reference-front-qr img{width:100%;max-width:128px;aspect-ratio:1;object-fit:contain}
+.aasa-module-work .aasa-reference-front-qr strong{font-size:clamp(7px,.95vw,10px);color:#183d2c}
+.aasa-module-work .aasa-reference-front-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 16px;border-top:2px solid #d5b45a;background:#f9fbf8;font-size:clamp(7px,1vw,10px)}
+.aasa-module-work .aasa-reference-front-footer strong{letter-spacing:.08em}
+.aasa-module-work .aasa-reference-front-footer .is-active{color:#087044}
+.aasa-module-work .aasa-reference-front-footer .is-inactive{color:#a53c34}
+.aasa-module-work .aasa-reference-front-footer span{color:#294b39;overflow-wrap:anywhere;text-align:right}
+.aasa-module-work .aasa-reference-back{grid-template-rows:auto 1fr auto!important}
+.aasa-module-work .aasa-reference-back-banner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 14px;min-height:22%;color:#fff;background:linear-gradient(110deg,#06452e,#087044 58%,#063d2a);border-bottom:4px solid #d5b45a}
+.aasa-module-work .aasa-reference-back-brand{display:flex;align-items:center;gap:7px}
+.aasa-module-work .aasa-reference-back-brand img{width:clamp(30px,5vw,48px);height:clamp(30px,5vw,48px);object-fit:contain;background:#fff;border-radius:50%}
+.aasa-module-work .aasa-reference-back-brand strong{font-size:clamp(15px,2vw,22px);letter-spacing:.08em}
+.aasa-module-work .aasa-reference-back-title{display:grid;gap:3px;min-width:0}
+.aasa-module-work .aasa-reference-back-title strong{font-size:clamp(9px,1.35vw,14px);letter-spacing:.06em}
+.aasa-module-work .aasa-reference-back-title small{font-size:clamp(6px,.9vw,9px);color:#f4e9c2}
+.aasa-module-work .aasa-reference-card-number{padding:5px 8px;border:1px solid #d5b45a;border-radius:7px;background:#fff;color:#1b3426;font-size:clamp(6px,.9vw,9px);font-weight:800;overflow-wrap:anywhere}
+.aasa-module-work .aasa-reference-back-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:12px;padding:12px 16px;min-height:0}
+.aasa-module-work .aasa-reference-details{position:relative;overflow:hidden;padding:5px 12px 5px 0;border-right:1px solid #d8bd6b}
+.aasa-module-work .aasa-reference-detail-list{display:grid;gap:0}
+.aasa-module-work .aasa-reference-detail-list span{display:grid;grid-template-columns:38% minmax(0,1fr);gap:8px;padding:7px 6px;border-bottom:1px solid #e4eae5}
+.aasa-module-work .aasa-reference-detail-list small{color:#61766a;font-size:clamp(7px,.95vw,10px)}
+.aasa-module-work .aasa-reference-detail-list b{color:#1e4030;font-size:clamp(8px,1.1vw,11px);overflow-wrap:anywhere}
+.aasa-module-work .aasa-reference-watermark{position:absolute;right:12%;bottom:0;width:32%;opacity:.09;pointer-events:none}
+.aasa-module-work .aasa-reference-watermark img{width:100%;height:auto}
+.aasa-module-work .aasa-reference-verification{display:grid;align-content:center;gap:7px;padding:7px 4px}
+.aasa-module-work .aasa-reference-verification>strong{display:block;padding:7px 10px;border-radius:7px;background:#087044;color:#fff;font-size:clamp(9px,1.3vw,13px)}
+.aasa-module-work .aasa-reference-verification p{margin:0;color:#294b39;font-size:clamp(7px,.95vw,10px);line-height:1.4}
+.aasa-module-work .aasa-reference-verification span{color:#1d4934;font-size:clamp(7px,.95vw,10px);line-height:1.35}
+.aasa-module-work .aasa-reference-verification small{color:#8a6c27;font-size:clamp(6px,.8vw,8px);font-weight:800;letter-spacing:.05em}
+.aasa-module-work .aasa-reference-back-footer{display:grid;grid-template-columns:1fr auto 1.2fr;align-items:end;gap:14px;padding:7px 14px 10px;border-top:2px solid #d5b45a;background:linear-gradient(0deg,#f0f6f1,#fff)}
+.aasa-module-work .aasa-reference-signature{display:grid;align-content:end;gap:4px}
+.aasa-module-work .aasa-reference-signature span{height:22px;border-bottom:1px solid #315c43}
+.aasa-module-work .aasa-reference-signature strong{color:#1d4934;font-size:clamp(7px,.95vw,10px)}
+.aasa-module-work .aasa-reference-seal{display:grid;justify-items:center;align-content:center;width:clamp(42px,6vw,66px);height:clamp(42px,6vw,66px);border:3px double #d5b45a;border-radius:50%;background:#0a6843;color:#f5e7ad}
+.aasa-module-work .aasa-reference-seal img{width:48%;height:48%;object-fit:contain;filter:brightness(0) invert(1)}
+.aasa-module-work .aasa-reference-seal b{font-size:clamp(6px,.8vw,8px);letter-spacing:.08em}
+.aasa-module-work .aasa-reference-barcode{display:grid;justify-items:end;gap:2px;min-width:0}
+.aasa-module-work .aasa-reference-barcode small{color:#60756a;font-size:clamp(6px,.8vw,8px);font-weight:800}
+.aasa-module-work .aasa-reference-barcode .aasa-card-code128{max-width:100%;height:42px;background:#fff}
+@media(max-width:620px){
+ .aasa-module-work .aasa-reference-front-banner{grid-template-columns:34px minmax(0,1fr) 34px;padding:5px 8px;gap:5px}
+ .aasa-module-work .aasa-reference-front-banner>img{max-height:42px}
+ .aasa-module-work .aasa-reference-brand strong{font-size:clamp(7px,2vw,10px)}
+ .aasa-module-work .aasa-reference-brand span{font-size:6px}
+ .aasa-module-work .aasa-reference-brand b{font-size:10px}
+ .aasa-module-work .aasa-reference-brand small{font-size:5px}
+ .aasa-module-work .aasa-reference-front-body{grid-template-columns:19% minmax(0,1fr) 17%;gap:5px;padding:6px}
+ .aasa-module-work .aasa-reference-identity h2{font-size:clamp(11px,3vw,16px)}
+ .aasa-module-work .aasa-reference-membership-type{font-size:6px;padding:4px 6px}
+ .aasa-module-work .aasa-reference-member-number{font-size:9px;padding:4px 6px}
+ .aasa-module-work .aasa-reference-front-meta{gap:5px}
+ .aasa-module-work .aasa-reference-front-meta b{font-size:6px}
+ .aasa-module-work .aasa-reference-front-qr{padding:3px}
+ .aasa-module-work .aasa-reference-front-qr strong{font-size:5px}
+ .aasa-module-work .aasa-reference-back-banner{grid-template-columns:auto minmax(0,1fr);gap:6px;padding:5px 8px}
+ .aasa-module-work .aasa-reference-card-number{grid-column:1/-1;justify-self:end;font-size:6px;padding:3px 5px}
+ .aasa-module-work .aasa-reference-back-body{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:6px;padding:6px}
+ .aasa-module-work .aasa-reference-details{padding-right:5px}
+ .aasa-module-work .aasa-reference-detail-list span{grid-template-columns:38% minmax(0,1fr);gap:4px;padding:5px 2px}
+ .aasa-module-work .aasa-reference-detail-list small{font-size:6px}
+ .aasa-module-work .aasa-reference-detail-list b{font-size:7px}
+ .aasa-module-work .aasa-reference-verification{gap:4px;padding:3px 0}
+ .aasa-module-work .aasa-reference-verification>strong{font-size:7px;padding:4px}
+ .aasa-module-work .aasa-reference-verification p,.aasa-module-work .aasa-reference-verification span{font-size:6px}
+ .aasa-module-work .aasa-reference-back-footer{grid-template-columns:1fr auto 1.2fr;gap:5px;padding:5px 7px}
+ .aasa-module-work .aasa-reference-signature span{height:13px}
+ .aasa-module-work .aasa-reference-signature strong{font-size:6px}
+ .aasa-module-work .aasa-reference-seal{width:36px;height:36px}
+ .aasa-module-work .aasa-reference-barcode small{font-size:5px}
+ .aasa-module-work .aasa-reference-barcode .aasa-card-code128{height:25px}
+}
+@media print{
+ .aasa-module-work .aasa-reference-front-banner,.aasa-module-work .aasa-reference-back-banner,
+ .aasa-module-work .aasa-reference-membership-type,.aasa-module-work .aasa-reference-verification>strong,
+ .aasa-module-work .aasa-reference-seal{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
+}
