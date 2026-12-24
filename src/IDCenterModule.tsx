@@ -146,7 +146,7 @@ export default function IDCenterModule({ lang, canIssue, canRevoke }: { lang: "e
             <h2>{preview.member.full_name}</h2>
             <div className="aasa-reference-type-row"><span className="aasa-reference-membership-type">{preview.member.membership_type.toUpperCase()}</span>{preview.rank!=="MEMBER"&&<span className="aasa-reference-rank">{preview.rank.toUpperCase()}</span>}</div>
             <div className="aasa-reference-id-status">
-              <div className="aasa-reference-id-block"><small>MEMBERSHIP ID</small><strong><span aria-hidden="true">▤</span>{preview.member.member_number}</strong></div>
+              <div className="aasa-reference-id-block"><small className="aasa-card-id-label">MEMBERSHIP ID</small><strong><span aria-hidden="true">▤</span>{preview.member.member_number}</strong></div>
               <div className="aasa-reference-status-block"><small>STATUS</small><b className={preview.member.status==="active"&&preview.card.status==="active"?"is-active":"is-inactive"}><span>✓</span>{preview.member.status==="active"&&preview.card.status==="active"?"ACTIVE":"INACTIVE"}</b></div>
             </div>
             <div className="aasa-reference-front-meta">
