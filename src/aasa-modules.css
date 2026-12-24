@@ -567,3 +567,25 @@
  .aasa-module-work .aasa-print-card{width:100%!important;aspect-ratio:1.586!important;min-height:0!important;break-inside:avoid!important;print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
  .aasa-module-work .aasa-card-front-header,.aasa-module-work .aasa-card-back-header,.aasa-module-work .aasa-card-rank,.aasa-module-work .aasa-card-front-fields .aasa-status-active{print-color-adjust:exact!important;-webkit-print-color-adjust:exact!important}
 }
+
+
+/* Reference geometry correction: the supplied AASA card is a wide 2.30:1 ID layout,
+   not a standard 1.586:1 bank-card proportion. Keep this ratio on screen and print. */
+.aasa-module-work .aasa-print-card.aasa-card-front,
+.aasa-module-work .aasa-print-card.aasa-card-back {
+  aspect-ratio:2.30!important;
+  min-height:0!important;
+}
+@media(max-width:620px) {
+  .aasa-module-work .aasa-print-card.aasa-card-front,
+  .aasa-module-work .aasa-print-card.aasa-card-back {
+    aspect-ratio:2.30!important;
+    min-height:0!important;
+  }
+}
+@media print {
+  .aasa-module-work .aasa-print-card {
+    aspect-ratio:2.30!important;
+    min-height:0!important;
+  }
+}
