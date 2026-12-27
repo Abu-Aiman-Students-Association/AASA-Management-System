@@ -589,3 +589,140 @@
     min-height:0!important;
   }
 }
+
+
+/* Final mobile/desktop composition fix: allocate real room to each reference element. */
+.aasa-module-work .aasa-print-card.aasa-card-front,
+.aasa-module-work .aasa-print-card.aasa-card-back{
+  aspect-ratio:2.30!important;min-height:0!important;height:auto!important;
+  overflow:hidden!important;box-sizing:border-box!important;
+}
+.aasa-module-work .aasa-card-front{
+  grid-template-rows:27% 61% 12%!important;
+}
+.aasa-module-work .aasa-card-front-header{
+  grid-template-columns:13% minmax(0,1fr) auto!important;
+  padding:clamp(6px,1.1vw,13px) clamp(8px,1.5vw,18px)!important;
+  gap:clamp(5px,1vw,12px)!important;min-height:0!important;
+}
+.aasa-module-work .aasa-card-front-header>img{max-height:100%!important;width:100%!important;object-fit:contain!important}
+.aasa-module-work .aasa-card-brand{gap:clamp(2px,.35vw,4px)!important}
+.aasa-module-work .aasa-card-brand strong{font-size:clamp(11px,1.65vw,22px)!important;line-height:1.12!important}
+.aasa-module-work .aasa-card-brand span{font-size:clamp(7px,.9vw,12px)!important;line-height:1.15!important}
+.aasa-module-work .aasa-card-brand .aasa-card-brand-acronym{font-size:clamp(11px,1.8vw,23px)!important;line-height:1!important}
+.aasa-module-work .aasa-card-brand small{font-size:clamp(6px,.72vw,9px)!important;line-height:1.1!important}
+.aasa-module-work .aasa-card-kind{font-size:clamp(7px,.85vw,11px)!important;padding:6px 9px!important;max-width:150px!important}
+.aasa-module-work .aasa-card-front-main{
+  grid-template-columns:18% minmax(0,1fr) 18%!important;
+  gap:clamp(7px,1.25vw,15px)!important;padding:clamp(7px,1.15vw,14px)!important;
+  min-height:0!important;align-items:stretch!important;
+}
+.aasa-module-work .aasa-member-photo{height:100%!important;max-height:none!important;min-height:0!important;object-fit:cover!important}
+.aasa-module-work .aasa-card-identity{
+  display:grid!important;grid-template-rows:auto auto auto 1fr!important;
+  align-content:stretch!important;align-items:start!important;gap:clamp(3px,.5vw,6px)!important;
+  min-width:0!important;min-height:0!important;overflow:hidden!important;
+}
+.aasa-module-work .aasa-card-identity h2{
+  font-size:clamp(13px,2.2vw,29px)!important;line-height:1.05!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;margin:0!important;
+}
+.aasa-module-work .aasa-card-rank{font-size:clamp(7px,.9vw,12px)!important;padding:4px 10px!important}
+.aasa-module-work .aasa-card-front-fields{
+  display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,.8fr)!important;
+  grid-auto-rows:min-content!important;gap:clamp(5px,.8vw,10px) clamp(8px,1.4vw,16px)!important;
+  width:100%!important;min-height:0!important;margin:0!important;align-content:start!important;
+}
+.aasa-module-work .aasa-card-front-fields>span{display:grid!important;gap:2px!important;min-width:0!important}
+.aasa-module-work .aasa-card-front-fields small{font-size:clamp(7px,.78vw,10px)!important;line-height:1.05!important}
+.aasa-module-work .aasa-card-front-fields b{font-size:clamp(9px,1.15vw,15px)!important;line-height:1.1!important;overflow-wrap:anywhere!important}
+.aasa-module-work .aasa-card-front-fields .aasa-status-active{padding:3px 10px!important}
+.aasa-module-work .aasa-card-front-qr{
+  align-self:center!important;justify-self:stretch!important;display:grid!important;
+  grid-template-rows:1fr auto!important;align-items:center!important;justify-items:center!important;
+  gap:3px!important;padding:5px!important;max-height:100%!important;min-height:0!important;
+}
+.aasa-module-work .aasa-card-front-qr img{width:100%!important;height:auto!important;max-width:100%!important;max-height:calc(100% - 15px)!important;aspect-ratio:1!important;object-fit:contain!important}
+.aasa-module-work .aasa-card-front-qr strong{font-size:clamp(7px,.9vw,11px)!important;line-height:1.05!important}
+.aasa-module-work .aasa-card-front-footer{
+  align-self:stretch!important;min-height:0!important;margin:0 clamp(8px,1.2vw,15px) clamp(3px,.5vw,6px)!important;
+  padding:4px 3px 0!important;display:flex!important;align-items:center!important;
+  font-size:clamp(7px,.8vw,10px)!important;line-height:1.1!important;
+}
+.aasa-module-work .aasa-card-back{grid-template-rows:22% 1fr 10%!important}
+.aasa-module-work .aasa-card-back-header{
+  grid-template-columns:10% minmax(0,1fr) auto!important;
+  padding:5px clamp(8px,1.2vw,15px)!important;gap:clamp(6px,1vw,12px)!important;min-height:0!important;
+}
+.aasa-module-work .aasa-card-back-header img{max-height:100%!important;width:100%!important;object-fit:contain!important}
+.aasa-module-work .aasa-card-back-header strong{font-size:clamp(10px,1.45vw,19px)!important;line-height:1.1!important}
+.aasa-module-work .aasa-card-back-header small{font-size:clamp(6px,.75vw,10px)!important;line-height:1.1!important}
+.aasa-module-work .aasa-card-back-number{font-size:clamp(7px,.85vw,11px)!important;padding:5px 8px!important}
+.aasa-module-work .aasa-card-back-main{
+  grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important;
+  gap:clamp(8px,1.5vw,18px)!important;padding:clamp(8px,1.25vw,15px)!important;
+  min-height:0!important;overflow:hidden!important;
+}
+.aasa-module-work .aasa-card-member-details{min-height:0!important;overflow:hidden!important;padding-right:clamp(6px,1vw,12px)!important}
+.aasa-module-work .aasa-card-details-title{font-size:clamp(9px,1vw,13px)!important;margin:0 0 6px!important}
+.aasa-module-work .aasa-card-details-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:clamp(4px,.65vw,8px) clamp(7px,1vw,12px)!important;
+}
+.aasa-module-work .aasa-card-details-grid>span{min-width:0!important;gap:2px!important}
+.aasa-module-work .aasa-card-details-grid small{font-size:clamp(6px,.7vw,9px)!important;line-height:1.05!important}
+.aasa-module-work .aasa-card-details-grid b{font-size:clamp(8px,.9vw,12px)!important;line-height:1.12!important;overflow-wrap:anywhere!important}
+.aasa-module-work .aasa-card-verification{min-height:0!important;overflow:hidden!important}
+.aasa-module-work .aasa-card-back-copy{gap:clamp(3px,.55vw,7px)!important;min-height:0!important}
+.aasa-module-work .aasa-card-back-copy strong{font-size:clamp(9px,1.1vw,14px)!important;line-height:1.1!important}
+.aasa-module-work .aasa-card-back-copy p{font-size:clamp(7px,.75vw,10px)!important;line-height:1.2!important;margin:0!important}
+.aasa-module-work .aasa-card-back-copy small{font-size:clamp(6px,.68vw,9px)!important;line-height:1.05!important}
+.aasa-module-work .aasa-card-back-copy b{font-size:clamp(8px,.85vw,11px)!important;line-height:1.1!important;overflow-wrap:anywhere!important}
+.aasa-module-work .aasa-card-code128{height:clamp(22px,3.2vw,38px)!important;max-width:100%!important;margin:1px 0 0!important}
+.aasa-module-work .aasa-card-back footer{
+  align-self:stretch!important;margin:0 clamp(8px,1.1vw,14px) 4px!important;
+  padding:3px 0 0!important;font-size:clamp(6px,.65vw,8px)!important;line-height:1.1!important;
+}
+@media(max-width:620px){
+ .aasa-module-work .aasa-card-front{grid-template-rows:27% 61% 12%!important}
+ .aasa-module-work .aasa-card-front-header{grid-template-columns:12% minmax(0,1fr) auto!important;padding:4px 6px!important;gap:4px!important}
+ .aasa-module-work .aasa-card-front-header>img{max-height:100%!important}
+ .aasa-module-work .aasa-card-brand{gap:2px!important}
+ .aasa-module-work .aasa-card-brand strong{font-size:clamp(8px,2vw,12px)!important}
+ .aasa-module-work .aasa-card-brand span{font-size:clamp(5px,1.15vw,7px)!important}
+ .aasa-module-work .aasa-card-brand .aasa-card-brand-acronym{font-size:clamp(8px,1.8vw,11px)!important}
+ .aasa-module-work .aasa-card-brand small{font-size:5px!important}
+ .aasa-module-work .aasa-card-kind{font-size:5px!important;padding:3px 4px!important;max-width:76px!important}
+ .aasa-module-work .aasa-card-front-main{grid-template-columns:18% minmax(0,1fr) 18%!important;gap:5px!important;padding:5px!important}
+ .aasa-module-work .aasa-card-identity{gap:3px!important}
+ .aasa-module-work .aasa-card-identity h2{font-size:clamp(10px,2.7vw,16px)!important}
+ .aasa-module-work .aasa-card-rank{font-size:6px!important;padding:3px 6px!important}
+ .aasa-module-work .aasa-card-front-fields{gap:5px 6px!important}
+ .aasa-module-work .aasa-card-front-fields small{font-size:6px!important}
+ .aasa-module-work .aasa-card-front-fields b{font-size:clamp(7px,1.6vw,9px)!important}
+ .aasa-module-work .aasa-card-front-fields .aasa-status-active{padding:2px 5px!important}
+ .aasa-module-work .aasa-card-front-qr{padding:3px!important;gap:2px!important}
+ .aasa-module-work .aasa-card-front-qr strong{font-size:5px!important}
+ .aasa-module-work .aasa-card-front-footer{margin:0 6px 3px!important;padding-top:2px!important;font-size:5px!important}
+ .aasa-module-work .aasa-card-back{grid-template-rows:22% 1fr 10%!important}
+ .aasa-module-work .aasa-card-back-header{grid-template-columns:10% minmax(0,1fr) auto!important;gap:4px!important;padding:3px 6px!important}
+ .aasa-module-work .aasa-card-back-header strong{font-size:clamp(7px,1.7vw,10px)!important}
+ .aasa-module-work .aasa-card-back-header small{font-size:5px!important}
+ .aasa-module-work .aasa-card-back-number{font-size:5px!important;padding:3px 4px!important;max-width:110px!important}
+ .aasa-module-work .aasa-card-back-main{gap:5px!important;padding:5px!important}
+ .aasa-module-work .aasa-card-member-details{padding-right:5px!important}
+ .aasa-module-work .aasa-card-details-title{font-size:6px!important;margin-bottom:4px!important}
+ .aasa-module-work .aasa-card-details-grid{gap:4px 5px!important}
+ .aasa-module-work .aasa-card-details-grid small{font-size:5px!important}
+ .aasa-module-work .aasa-card-details-grid b{font-size:clamp(6px,1.35vw,8px)!important}
+ .aasa-module-work .aasa-card-back-copy{gap:3px!important}
+ .aasa-module-work .aasa-card-back-copy strong{font-size:6px!important}
+ .aasa-module-work .aasa-card-back-copy p{font-size:5px!important;line-height:1.15!important}
+ .aasa-module-work .aasa-card-back-copy small{font-size:5px!important}
+ .aasa-module-work .aasa-card-back-copy b{font-size:clamp(6px,1.25vw,8px)!important}
+ .aasa-module-work .aasa-card-code128{height:20px!important}
+ .aasa-module-work .aasa-card-back footer{font-size:5px!important;margin:0 6px 3px!important;padding-top:2px!important}
+}
+@media print{
+ .aasa-module-work .aasa-print-card{aspect-ratio:2.30!important;min-height:0!important;break-inside:avoid!important}
+}
